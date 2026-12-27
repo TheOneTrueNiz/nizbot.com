@@ -26,7 +26,8 @@
 <meta name="twitter:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
 <link rel="icon" href="icon.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0a0910">
-<link rel="stylesheet" href="nizbot-touch.css"><link rel="stylesheet" href="nizbot-door.css">
+<link rel="stylesheet" href="nizbot-touch.css"><link rel="stylesheet" href="nizbot-case.css"><link rel="stylesheet" href="nizbot-look-robot.css"><link rel="stylesheet" href="nizbot-look-glass.css">
+<link rel="stylesheet" href="nizbot-look-brass.css"><link rel="stylesheet" href="nizbot-look-walnut.css"><link rel="stylesheet" href="nizbot-door.css">
 <script src="nizbot-touch.js"></script>
 <script src="nizbot-open.js"></script>
 </head>
@@ -45,8 +46,6 @@
   document.addEventListener("load", () => { if (typeof EmulatorJS === "function") Object.assign(EmulatorJS.prototype, { checkForUpdates() {}, getCores: () => ({ gba: ["mgba"], nes: ["nestopia"], segaMS: ["smsplus"] }) }); }, true);
   // a browser may refuse to keep the screen awake; the core does not expect a no, and nothing depends on it
   addEventListener("unhandledrejection", ev => { if (ev.reason && ev.reason.name === "NotAllowedError" && /wake lock/i.test(ev.reason.message)) ev.preventDefault(); });
-  // on the home screen, and without a network: only where the browser allows it (https, or this computer itself)
-  if (window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 <script src="nizbot-store.js"></script><script src="nizbot-words.js"></script><script src="nizbot-keep.js"></script><script src="nizbot-door.js"></script>
 </body>

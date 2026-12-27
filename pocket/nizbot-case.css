@@ -1,0 +1,113 @@
+/* NizBot Pocket: the case. SPDX-License-Identifier: GPL-3.0-or-later
+   Loaded after nizbot-touch.css. Says WHERE things are; a look file (look-*.css) says what they are made of. Works only with a look that sets
+   data-nizbot-skin="case-NAME" on <html>. Class names and touch areas are those of nizbot-touch.css. --ar, the shape of the picture, comes from there too (v0.4.0). */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on {
+  --lines: 144; --cross: 164px; --key: 78px; --rim: 14px; --foot: 34px; --side: 10px; --top: 10px;
+  --w: min(100cqw - 2 * (var(--side) + var(--rim)) - var(--l) - var(--r), (100cqh - 372px - var(--t) - var(--b)) * var(--ar));
+  --ph: calc(var(--w) / var(--ar)); --px: calc((100cqw - var(--w)) / 2); --py: calc(var(--t) + var(--top) + var(--rim));
+  --strip: calc(var(--py) + var(--ph) + var(--foot) + 12px); --box: calc((var(--strip) + 44px + 100cqh - var(--b) - 70px - var(--cross)) / 2); background: #000;
+}
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="nes"] { --lines: 224; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="gba"] { --lines: 160; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas { left: var(--px); top: var(--py); height: var(--ph) !important; border-radius: 3px; image-rendering: pixelated; }
+/* the case is the box behind the picture; ::before the plate around the picture, ::after the glass on top of it */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas_parent { background: var(--case); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas_parent::before {
+  content: ""; position: absolute; box-sizing: border-box; left: calc(var(--px) - var(--rim)); top: calc(var(--py) - var(--rim));
+  width: calc(var(--w) + 2 * var(--rim)); height: calc(var(--ph) + var(--rim) + var(--foot)); border-radius: 18px; background: var(--plate);
+}
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas_parent::after {
+  content: ""; position: absolute; pointer-events: none; left: var(--px); top: var(--py); width: var(--w); height: var(--ph); border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #000a, inset 0 2px 10px #0009;
+  background: linear-gradient(112deg, #ffffff1c 0 22%, #ffffff0a 34%, #fff0 34.3%), linear-gradient(#0000 55%, #0004) 0 0 / 100% calc(var(--ph) / var(--lines));
+}
+/* name and lamp on the foot of the plate; the dishes under the keys; the speaker between the two small keys and the edge */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_parent::before {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(var(--py) + var(--ph) + (var(--foot) - 18px) / 2); height: 18px; background: var(--name) center / auto 18px no-repeat;
+}
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_parent::after {
+  content: ""; position: absolute; left: calc(var(--px) + 6px); top: calc(var(--py) + var(--ph) + var(--foot) / 2 - 4px); width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--lamp) 45%); box-shadow: 0 0 8px 1px var(--lamp), 0 0 0 1.5px #0006;
+}
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right) { top: var(--box); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_left { left: calc(16px + var(--l)); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_right { right: calc(16px + var(--r)); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right)::before { content: ""; position: absolute; pointer-events: none; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_left::before { inset: -8px; border-radius: 50%; background: var(--dish); box-shadow: var(--dish-edge); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_right::before { left: -17px; right: -17px; top: 35px; bottom: 35px; border-radius: 99px; transform: rotate(-37deg); background: var(--dish); box-shadow: var(--dish-edge); }
+
+/* the cross: one drawn piece that tilts under the thumb */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_dpad_main { perspective: 420px; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_dpad_horizontal { display: none; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_dpad_vertical {
+  inset: 6px; width: auto; height: auto; border-radius: 0; overflow: visible; transform: none; background: var(--cross-art) center / 100% 100% no-repeat; filter: drop-shadow(0 5px 4px #0008);
+}
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_dpad_vertical :is(.ejs_dpad_bar) { display: none; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_dpad_vertical::after { display: none; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_dpad_vertical::before { inset: 0; left: 0; top: 0; width: auto; height: auto; transform: none; border: 0; opacity: 0; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), var(--glow), #0000 26%); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_dpad_left_pressed, .ejs_dpad_right_pressed, .ejs_dpad_up_pressed, .ejs_dpad_down_pressed) .ejs_dpad_vertical { transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); filter: drop-shadow(0 2px 2px #0009); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_dpad_left_pressed, .ejs_dpad_right_pressed, .ejs_dpad_up_pressed, .ejs_dpad_down_pressed) .ejs_dpad_vertical::before { opacity: 1; }
+[data-nizbot-skin^="case-"] .ejs_dpad_left_pressed { --ty: -13deg; --gx: 14%; } [data-nizbot-skin^="case-"] .ejs_dpad_right_pressed { --ty: 13deg; --gx: 86%; }
+[data-nizbot-skin^="case-"] .ejs_dpad_up_pressed { --tx: 13deg; --gy: 14%; } [data-nizbot-skin^="case-"] .ejs_dpad_down_pressed { --tx: -13deg; --gy: 86%; }
+
+/* the keys: face, rim and height; pressed = lower, darker, lit from below */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_button { border: 0 !important; background: var(--small); box-shadow: var(--small-edge); color: var(--small-ink); text-shadow: none; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.b_a, .b_b, .b_y) { line-height: var(--key); font-size: 27px !important; font-weight: 800 !important; color: var(--key-ink); background: var(--key-face); box-shadow: var(--key-edge); text-shadow: var(--key-cut); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_b { color: var(--key-ink-b, var(--key-ink)); background: var(--key-face-b, var(--key-face)); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_a { right: 0 !important; top: 10px !important; }   /* middles 107 px apart: 85 to 110 keeps the slide from B to A (Plex 32961) */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_b { left: 0 !important; top: 74px !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_button.ejs_virtualGamepad_button_down { transform: translateY(3px); filter: brightness(.86) saturate(1.2); box-shadow: 0 1px 1px #0009, inset 0 3px 7px #0007, 0 0 0 3px var(--glow), 0 0 18px 2px var(--glow); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom :is(.b_select, .b_start) { width: 84px; line-height: 45px !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .04em; bottom: calc(14px + var(--b)); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_select { left: calc(50cqw - 92px) !important; }
+
+/* three keys in a slanting row (Genesis pad: A B C from low left to high right). Middles 70 px apart, so a thumb can hold two. Class names are the pad's (Plex 33005): .b_y = A, .b_b = B, .b_a = C. */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] { --ar: calc(4 / 3); --lines: 224; --cross: 144px; --key: 62px; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .ejs_virtualGamepad_left { left: calc(12px + var(--l)); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .ejs_virtualGamepad_right { width: 188px; right: calc(10px + var(--r)); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .ejs_virtualGamepad_right::before { left: -10px; right: -10px; top: 31px; bottom: 37px; transform: rotate(-25.5deg); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .ejs_virtualGamepad_left::before { inset: -4px; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] :is(.b_a, .b_b, .b_y) { width: var(--key); height: var(--key); font-size: 23px !important; right: auto !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .b_y { left: 0 !important; top: 68px !important; } [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .b_b { left: 63px !important; top: 38px !important; } [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="md"] .b_a { left: 126px !important; top: 8px !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on:is([data-nizbot-system="md"], [data-nizbot-system="sms"]) .b_start { left: calc(50cqw - 42px) !important; }   /* alone in the middle */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="sms"] { --ar: calc(4 / 3); --lines: 192; }
+
+/* the strip: L and R at the edges (Advance), in between fast, slow, back, menu as signs. Every one 44 px high or more. */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom :is(.b_speed_rewind, .b_speed_slow, .b_speed_fast) { width: 44px; font-size: 0 !important; border-radius: var(--sign-round, 50%) !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_rewind { left: calc(50cqw - 97px) !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_slow { left: calc(50cqw - 47px) !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_fast { left: calc(50cqw + 3px) !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_open { left: calc(50cqw + 53px); right: auto; border: 0; border-radius: var(--sign-round, 50%); background: var(--small); box-shadow: var(--small-edge); color: var(--small-ink); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.b_speed_rewind, .b_speed_slow, .b_speed_fast)::before { content: ""; position: absolute; inset: 13px 11px; background: currentColor; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_fast::before { clip-path: polygon(0 0, 50% 50%, 50% 0, 100% 50%, 50% 100%, 50% 50%, 0 100%); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_rewind::before { clip-path: polygon(100% 0, 50% 50%, 50% 0, 0 50%, 50% 100%, 50% 50%, 100% 100%); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_slow::before { clip-path: polygon(10% 0, 26% 0, 26% 100%, 10% 100%, 10% 0, 42% 0, 96% 50%, 42% 100%, 42% 0); }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.b_l, .b_r) { top: calc(var(--strip) - var(--box)) !important; bottom: auto !important; width: 74px; height: 48px !important; line-height: 48px !important; font-size: 20px !important; font-weight: 800 !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_l { left: -4px !important; right: auto !important; border-radius: 24px 10px 10px 24px !important; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_r { right: -4px !important; left: auto !important; border-radius: 10px 24px 24px 10px !important; }
+
+/* a narrow or a low phone: L and R a little narrower, no speaker in the way */
+@media (max-width: 380px) { [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.b_l, .b_r) { width: 66px; } }
+@media (max-height: 700px) { [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom:is(*, *)::before { display: none; } }
+
+/* on its side: the picture in the middle, a column of keys on each side (a media rule, because the box that holds the sizes is itself the container) */
+@media (orientation: landscape) {
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on.nizbot-on {
+    --foot: 28px; --top: 4px; --rim: 12px; --col: 200px;
+    --w: min((100cqh - 2 * var(--top) - var(--rim) - var(--foot) - var(--t) - var(--b)) * var(--ar), 100cqw - 2 * (var(--col) + var(--rim)) - var(--l) - var(--r));
+    --py: calc(var(--t) + (100cqh - var(--t) - var(--b) - var(--ph) - var(--rim) - var(--foot)) / 2 + var(--rim)); --strip: calc(8px + var(--t)); --box: calc((100cqh - var(--cross)) / 2);
+  }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas { --w: inherit; top: var(--py); border-radius: 3px; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right) { top: var(--box); }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom :is(.b_speed_rewind, .b_speed_slow, .b_speed_fast) { top: var(--strip) !important; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_slow { left: calc(94px + var(--l)) !important; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_fast { left: calc(144px + var(--l)) !important; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_speed_rewind { left: auto !important; right: calc(144px + var(--r)) !important; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_open { left: auto; right: calc(94px + var(--r)); top: var(--strip); }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_select { left: calc(56px + var(--l)) !important; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_start { left: auto !important; right: calc(56px + var(--r)) !important; }
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom:is(*, *)::before { display: none; }   /* no room for the speaker */
+  [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .b_start.b_start.b_start { left: auto !important; right: calc(56px + var(--r)) !important; }
+}
+/* Keys and dishes on layers of their own: without this every press redraws the whole case (Plex, 12-27: 118 -> 55 ms from finger to key) */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_dpad_main, .ejs_dpad_vertical, .ejs_virtualGamepad_button) { will-change: transform; }
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right)::before { will-change: transform; }

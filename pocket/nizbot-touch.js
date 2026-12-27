@@ -79,6 +79,15 @@
     dispatchEvent(new Event("resize"));             // the picture has a new box: tell the core
   }
 
+  // A phone call can take the sound away from the page (an iPhone does). The cores keep time by the sound: without it the game stands still, and
+  // nothing in 4.2.3 brings it back. So the sound is asked for again: on coming back, on every touch or key, and now and then by itself.
+  function wake() {
+    const em = window.EJS_emulator, al = em && em.Module && em.Module.AL, a = al && al.currentCtx && al.currentCtx.audioCtx;
+    if (a && !document.hidden && a.state !== "running" && a.state !== "closed") a.resume().catch(() => {});
+  }
+  for (const t of ["touchend", "pointerup", "keydown", "focus", "pageshow"]) addEventListener(t, wake, true);
+  document.addEventListener("visibilitychange", wake); setInterval(wake, 1000);
+
   document.addEventListener("visibilitychange", () => { if (document.hidden && e) { letGo(); try { e.gameManager.saveSaveFiles(); } catch (x) {} } });
   addEventListener("pagehide", letGo);
   TURN.addEventListener("change", letGo);
@@ -89,5 +98,5 @@
     em.gameManager.FS.unmount = () => {};
     if (coarse()) attach(em);
   }, 200);
-  window.NizbotTouch = { version: "0.6.0", held: () => [...want] };
+  window.NizbotTouch = { version: "0.7.1", held: () => [...want] };
 })();

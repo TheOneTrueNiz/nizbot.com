@@ -1,6 +1,7 @@
 /* NizBot Pocket: the front door. Your games, large and in rows; add, continue, rename, delete, copy the saves. SPDX-License-Identifier: GPL-3.0-or-later
    Drawn by Lens, built by Plex. Names come out of files: they are only ever set as text, never as HTML. */
 (() => {
+  const APP = window.NizbotApp || null;                                                // the Android app: the page lies inside it, and it can write a file
   const S = NizbotStore, W = NizbotWords, root = document.getElementById("door"), standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone === true;
   const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), still = matchMedia("(prefers-reduced-motion: reduce)");
   const ICON = { back: '<path d="M15 5l-7 7 7 7"/>', out: '<path d="M12 4v11M8 11l4 4 4-4M5 19h14"/>', in: '<path d="M12 15V4M8 8l4-4 4 4M5 19h14"/>', home: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 9v6M9 12h6"/>', page: '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>', shelf: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 14h16M4 18h16"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M5 7h14M5 12h14M5 17h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', save: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
@@ -40,7 +41,7 @@
   const near = new IntersectionObserver(all => { for (const x of all) if (x.isIntersecting) { near.unobserve(x.target); x.target.draw(); } }, { rootMargin: "300px" });
   function face(g, name) {
     const f = el("span.face"), drawn = el("span.drawn", {}, el("i", {}, "." + g.ext), el("span", {}, name)); drawn.style.setProperty("--h", W.hue(g.id)); f.append(drawn);
-    if (g.played) { f.draw = async () => { const p = await S.picture(g.id).catch(() => null); if (!p || !f.isConnected) return; const u = URL.createObjectURL(new Blob([p], { type: "image/png" })); urls.push(u); const img = el("img", { alt: "", src: u }); await img.decode().then(() => { f.replaceChildren(img); if (f.shown) f.shown(img); }, () => { }); }; near.observe(f); }
+    if (g.played) { f.draw = async () => { const p = await S.picture(g.id).catch(() => null); if (!p || !f.isConnected) return; const u = URL.createObjectURL(new Blob([p], { type: "image/png" })); urls.push(u); const img = el("img", { alt: "", src: u }); await img.decode().then(() => { f.replaceChildren(img); f.classList.add("has-picture"); if (f.shown) f.shown(img); }, () => { }); }; near.observe(f); }
     return f;
   }
   // the finger that held a tile still has to come off: that is no tap, whatever lies under it by then
@@ -76,7 +77,7 @@
     box.append(turn, el("div.under", {}, h1, p, go, small));
     box.start = () => { const i = Math.max(0, deck.findIndex(g => front && g.id === front.id)); turn.scrollLeft = i * cards[0].offsetWidth; at = -1; now(); }; return box;
   }
-  const row = r => el("section.row", {}, el("h2", {}, r.name), el("div.slide", {}, r.games.map(g => holdable(el("button.tile", { type: "button", "aria-label": "Play " + names.get(g.id) }, face(g, names.get(g.id)), el("span", {}, names.get(g.id))), g, () => play(g)))));
+  const row = r => el("section.row", {}, el("h2", {}, r.name), el("div.slide", {}, r.games.map(g => holdable(el("button.tile", { type: "button", "aria-label": "Play " + names.get(g.id) }, face(g, names.get(g.id)), el("span.name-below", {}, names.get(g.id))), g, () => play(g)))));
   let wheelNow = null;
   function shelf() {
     near.disconnect(); urls.splice(0).forEach(u => URL.revokeObjectURL(u)); names = W.titles(games); wheelNow = null; const y = scrollY;
@@ -175,20 +176,21 @@
   if (history.state) history.replaceState(null, "");                                   // reloaded in the middle of a game or a sheet
 
   /* behind the small key */
-  const LOOKS = [["", "Glass", "#1a1530", "#6e52f5"], ["candy", "Candy", "#ffb8d2", "#7a2450"], ["neon", "Neon", "#0b0618", "#2de2ff"]];
-  const look = to => { try { if (to !== undefined) localStorage.setItem("nizbot-skin", to); return localStorage.getItem("nizbot-skin") || ""; } catch (x) { return to || ""; } };
+  const LOOKS = [["case-robot", "Robot"], ["case-glass", "Glass"], ["case-brass", "Brass"], ["case-walnut", "Walnut"]];              // each with its picture, look-NAME.webp, drawn by Lens
+  const look = to => { try { if (to !== undefined) localStorage.setItem("nizbot-skin", to); to = localStorage.getItem("nizbot-skin"); } catch (x) { } return LOOKS.some(l => l[0] === to) ? to : LOOKS[0][0]; };     // a look that is gone, or none yet: the first
   let install = null; addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); install = ev; });
   async function info() {
-    const sure = await S.keep(), looks = el("div.looks", {}, LOOKS.map(([k, n, a, b]) => { const i = el("i"); i.style.background = a; i.style.color = b; return el("button" + (look() === k ? ".on" : ""), { type: "button", "aria-pressed": String(look() === k), onclick: ev => { look(k); for (const x of looks.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, i, n); }));
-    const phone = install ? line("home", "Put Pocket on the home screen", async () => { const p = install; install = null; p.prompt(); }) : iphone && !standalone ? el("p", {}, "In Safari tap Share, then Add to Home Screen. Opened from there it has a shelf of its own, so add your games there.") : !standalone && matchMedia("(pointer: coarse)").matches ? el("p", {}, "In your browser's menu tap Add to Home screen. It then starts like an app, also without a network.") : null, links = document.getElementById("links").content.cloneNode(true);
+    const sure = await S.keep(), looks = el("div.looks", {}, LOOKS.map(([k, n]) => el("button" + (look() === k ? ".on" : ""), { type: "button", "aria-pressed": String(look() === k), onclick: ev => { look(k); for (const x of looks.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, el("img", { src: `look-${k.slice(5)}.webp`, alt: "", width: 336, height: 155 }), n)));
+    const phone = APP ? null : install ? line("home", "Put Pocket on the home screen", async () => { const p = install; install = null; p.prompt(); }) : iphone && !standalone ? el("p", {}, "In Safari tap Share, then Add to Home Screen. Opened from there it has a shelf of its own, so add your games there.") : !standalone && matchMedia("(pointer: coarse)").matches ? el("p", {}, "In your browser's menu tap Add to Home screen. It then starts like an app, also without a network.") : null, links = document.getElementById("links").content.cloneNode(true);
     root.replaceChildren(el("main.info", {}, el("header", {}, round("back", "Back to your games", () => history.back()), el("h1", {}, "Pocket")), el("h2", {}, "Look"), looks,
-      el("h2", {}, "Your saves"), el("p", {}, "Games and saves live only in this browser on this device. " + (sure ? "It has promised to keep them." : "It may clear them when room runs short.") + " Keep a copy somewhere safe."), line("out", "Save a copy", saveCopy), line("in", "Bring a copy back", () => { copy.value = ""; copy.click(); }),
+      el("h2", {}, "Your saves"), el("p", {}, APP ? "Games and saves live only in this app on this device. Removing the app removes them. Keep a copy somewhere safe." : "Games and saves live only in this browser on this device. " + (sure ? "It has promised to keep them." : "It may clear them when room runs short.") + " Keep a copy somewhere safe."), line("out", "Save a copy", saveCopy), line("in", "Bring a copy back", () => { copy.value = ""; copy.click(); }),
       phone && el("h2", {}, "On your phone"), phone, el("h2", {}, "About"), links));
     scrollTo(0, 0); wheelNow = null; history.pushState("info", ""); const back = () => { if (history.state === "info" || history.state === "sheet") return; removeEventListener("popstate", back); load(); }; addEventListener("popstate", back);
   }
   async function saveCopy() {
     try {
       const d = new Date(), f = new File([await S.copyOut()], `NizBot-Pocket-saves-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.zip`, { type: "application/zip" });
+      if (APP) { const b = new Uint8Array(await f.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); APP.save(f.name, btoa(s)); return; }     // it asks where, then calls saved()
       if (iphone && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }).catch(x => { if (x.name !== "AbortError") throw x; }); return; }     // a home screen app there cannot download
       const a = el("a", { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say("The copy is in your downloads.");
     } catch (x) { say(plain(x)); }
@@ -198,7 +200,18 @@
     try { const n = await S.copyIn(copy.files[0], list => ask(list.length === 1 ? `Replace the save of ${W.title(list[0])}?` : `Replace the saves of ${list.length} games?`, "There is another save here already. The one from the copy would take its place.", "Leave it", "Replace", true)); say(n ? `The saves of ${n} game${n === 1 ? " are" : "s are"} back.` : "Nothing had to be changed."); } catch (x) { say(plain(x)); }
   };
 
+  /* on the home screen, and without a network: only where the browser allows it (https, or this computer itself). A new version waits until the
+     page was closed everywhere, reloading is not enough: so it is offered, and never put under a running game */
+  if (!APP && window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register("sw.js").then(reg => {
+    const had = !!navigator.serviceWorker.controller, see = () => {
+      if (!had || !reg.waiting || document.getElementById("fresh")) return;
+      document.body.append(el("button.main", { id: "fresh", type: "button", onclick: () => { navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); reg.waiting ? reg.waiting.postMessage("now") : location.reload(); } }, "A new version is ready. Tap to use it."));
+    };
+    see(); reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", see); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !running) reg.update().catch(() => {}); });
+  }).catch(() => {});
+
   document.documentElement.dataset.nizbotSkin = look();
   load().catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
-  window.NizbotDoor = { add, load };
+  window.NizbotDoor = { add, load, saved: good => say(good ? "The copy is saved." : "The copy could not be saved there. Please try another place.") };
 })();

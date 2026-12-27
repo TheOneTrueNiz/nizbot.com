@@ -14,7 +14,7 @@ It is a layer, not an emulator: a front door and a touch pad that sit on top of
 - Hold a game to rename or delete it, or to start over.
 - **Save a copy** puts all your saves into one plain `.zip`, and brings them back.
 - Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose which.
-- Three looks: glass, candy, neon.
+- Four handhelds to choose from, all our own: Robot, Glass, Brass, Walnut.
 
 **There is no game and no BIOS in this repository.** One core is in it, because nobody else builds it this way: SMS Plus GX for
 `.sms`, with its recipe and our changes in `core-sms`. The other parts are fetched. And the example page talks only to the server it came from.
@@ -68,7 +68,8 @@ If you already have a page with EmulatorJS 4.2.3 and `EJS_core = "gb"`, `"gba"` 
 <script src="nizbot-touch.js"></script>
 ```
 
-Without a touch screen nothing looks different. For another look, set `data-nizbot-skin="candy"` or `"neon"` on `<html>`.
+Without a touch screen nothing looks different. For other colors, set `data-nizbot-skin="candy"` or `"neon"` on `<html>`.
+For one of the handhelds, add `nizbot-case.css` and one `nizbot-look-NAME.css` below the first line, and set `data-nizbot-skin="case-NAME"` (robot, glass, brass, walnut).
 To keep Save State in the browser and not as a download, also set
 `EJS_defaultOptions = { "save-state-location": "browser", "virtual-gamepad": "enabled" }` (the second one shows the keys on
 tablets too) and give each game an `EJS_gameName`.

@@ -25,7 +25,7 @@ GPLv2 or later." mGBA: commit `1d9dbb1dc8d51ed744fe6be82183f7f5076e549d`, Nestop
 `6b08ec9148bd4cedc893ed0c97bc64061d044399`: most likely, not proven. They are the last ones before EmulatorJS built its 4.2.3
 packages; the packages do not say it.
 
-The picture on the empty shelf, `first.png`, is our own drawing, made dot by dot by a script of ours.
+The picture on the empty shelf, `first.png`, is our own drawing, made dot by dot by a script of ours. The four handhelds and their pictures, `look-*.webp`, are our own drawings too.
 
 Left out: the unrar reader that comes with EmulatorJS, because its license is not a free one, and its zip reader, because
 our own `nizbot-open.js` does that. Other cores are left out too; the menu offers only those that are here.

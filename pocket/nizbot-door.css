@@ -70,7 +70,7 @@
 /* behind the small key: look, saves, home screen, licenses */
 .info { max-width: 520px; margin: 0 auto; padding: calc(12px + var(--t)) calc(var(--edge) + var(--r)) calc(28px + var(--b)) calc(var(--edge) + var(--l)); } .info header { display: flex; align-items: center; gap: 12px; margin-left: -8px; } .info h1 { font-size: 26px; font-weight: 800; letter-spacing: -.03em; } .info header .round { background: var(--up); }
 .info h2 { font-size: 18px; font-weight: 700; margin: 28px 0 8px; } .info p { color: var(--soft); font-size: 15px; margin-bottom: 10px; } .info .do { border-top: 1px solid var(--line); }
-.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .looks button { font-size: 14px; font-weight: 600; } .looks i { position: relative; display: block; height: 76px; border-radius: 14px; margin-bottom: 8px; box-shadow: inset 0 0 0 1px #ffffff2e; } .looks i::before { content: ""; position: absolute; left: 18%; bottom: 20px; width: 34px; height: 34px; background: linear-gradient(currentColor, currentColor) center / 100% 34% no-repeat, linear-gradient(currentColor, currentColor) center / 34% 100% no-repeat; } .looks i::after { content: ""; position: absolute; right: 16%; bottom: 26px; width: 22px; height: 22px; border-radius: 50%; background: currentColor; } .looks .on i { box-shadow: 0 0 0 3px var(--light); }
+.looks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; } .looks button { font-size: 14px; font-weight: 600; } .looks img { width: 100%; height: auto; aspect-ratio: 336 / 155; border-radius: 14px; margin-bottom: 8px; image-rendering: auto; } .looks .on img { box-shadow: 0 0 0 3px var(--light); }
 .first.steps .shot { height: calc(100% - 330px); } .first.steps::after { inset: 0 0 330px; background: linear-gradient(#0a091066, #0000 14% 60%, var(--bg)); }
 @media (orientation: landscape) and (max-height: 560px) {
   .sheet { padding-top: 8px; } .sheet::before { margin-bottom: 10px; } .who { margin-bottom: 10px; } .who .face { width: 84px; height: 63px; } .who + .main { min-height: 48px; margin-bottom: 8px; } .do { min-height: 48px; }
@@ -92,3 +92,7 @@
 .ejs_menu_bar .nizbot-home svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #door:has(.first) { height: 100%; } .slide { align-items: flex-start; }
 .sheet:focus { outline: none; } .who .drawn > span { display: none; }
+/* a new version lies ready: one line, never over a sheet or a game */
+#fresh { all: unset; box-sizing: border-box; cursor: pointer; position: fixed; z-index: 7; left: 50%; bottom: calc(16px + var(--b)); transform: translateX(-50%); width: max-content; max-width: 92vw; min-height: 48px; padding: 12px 22px; border-radius: 24px; background: linear-gradient(#fff, #d6ccff); color: #120c2c; font: 600 16px/1.4 system-ui, sans-serif; text-align: center; box-shadow: 0 8px 30px #000c; } .playing #fresh, body:has(.sheet) #fresh { display: none; } #fresh:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+/* a tile without a picture bears its name already */
+.tile .face:not(.has-picture) + .name-below { display: none !important; }
