@@ -1,6 +1,6 @@
 # NizBot Pocket
 
-A free touch pad for playing 8-bit handheld games (`.gb`, `.gbc`) in a phone's browser.
+A free touch pad for playing older games (`.gb`, `.gbc`, `.gba`, `.nes`) in a phone's browser.
 By **NizBot**. Source: <https://github.com/NotYourAverageAutomaton/nizbot-pocket>
 
 It is a layer, not an emulator: one script and one style sheet that sit on top of
@@ -10,6 +10,7 @@ It is a layer, not an emulator: one script and one style sheet that sit on top o
 - Slide your thumb: left to right on the cross, or from B to A, without lifting. Between B and A both are held.
 - No stuck keys when you turn the phone, open the menu or switch apps.
 - The page does not zoom or scroll while you play, and the menu stays open until you are done with it.
+- Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose one.
 - Three looks: glass, candy, neon.
 
 **There is no game, BIOS or emulator in this repository**, and the example page talks only to the server it came from.
@@ -23,7 +24,7 @@ python3 make_app.py
 python3 -m http.server 8000 --directory app
 ```
 
-The first line fetches EmulatorJS 4.2.3 and its mGBA core from npm, checks both, and writes the folder `app`.
+The first line fetches EmulatorJS 4.2.3 and its cores mGBA and Nestopia from npm, checks all three, and writes the folder `app`.
 Open `http://localhost:8000` on that computer, or `http://<the computer's address>:8000` on a phone in the same Wi-Fi.
 (This small server is for trying things at home. Do not put it on the internet.)
 The browser may report two missing files, `emulator.min.js` and `emulator.min.css`; EmulatorJS then loads its readable
@@ -41,19 +42,19 @@ player works too, but the phone cannot keep it for offline use.
 
 ## Add your own game
 
-Tap **Your own game file**, choose a `.gb` or `.gbc` file, then tap **Start Game**. The file is read inside your
+Tap **Your own game file**, choose a `.gb`, `.gbc`, `.gba` or `.nes` file, or a `.zip` with one inside, then tap **Start Game**. The file is read inside your
 browser and sent nowhere. Use only games you own and are allowed to copy where you live, or games whose makers give them
 away. We do not supply games, do not link to any, and cannot help you find one. Please do not attach any to a report.
 
 No game at hand? `python3 test/make_test_rom.py test.gb` writes a small home-made test cartridge: the cross moves a
-square, A beeps, B inverts the screen.
+square, A beeps, B inverts the screen. `make_test_gba.py` and `make_test_nes.py` do the same for the other two.
 
 Your progress: **Save State** and **Load State** in the menu keep one state per game name in this browser. A game's own
 saves are kept too. Clearing the browser's data for the page deletes both.
 
 ## Put it on your own page
 
-If you already have a page with EmulatorJS 4.2.3 and `EJS_core = "gb"`, add these two lines above it:
+If you already have a page with EmulatorJS 4.2.3 and `EJS_core = "gb"`, `"gba"` or `"nes"`, add these two lines above it:
 
 ```html
 <link rel="stylesheet" href="nizbot-touch.css">
@@ -62,13 +63,15 @@ If you already have a page with EmulatorJS 4.2.3 and `EJS_core = "gb"`, add thes
 
 Without a touch screen nothing looks different. For another look, set `data-nizbot-skin="candy"` or `"neon"` on `<html>`.
 To keep Save State in the browser and not as a download, also set
-`EJS_defaultOptions = { "save-state-location": "browser" }` and give each game an `EJS_gameName`.
+`EJS_defaultOptions = { "save-state-location": "browser", "virtual-gamepad": "enabled" }` (the second one shows the keys on
+tablets too) and give each game an `EJS_gameName`.
 
 ## Good to know
 
-- Made for EmulatorJS **4.2.3** and its `gb` system only. Other versions and systems are not tested.
+- Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems only. Other versions and systems are not tested.
 - Tested in Chrome's phone mode at 360x640, 390x844 and 844x390. Needs a browser from 2023 or later
-  (Chrome 105, Safari 16, Firefox 121). Reports from real phones are welcome.
+  (Chrome 105, Safari 16.4, Firefox 121). Reports from real phones are welcome.
+- A `.zip` may be 64 MB, a game 32 MB. Zips with a password and packed files inside a zip are refused, in plain words.
 - **Fast** and **Slow** work for as long as you hold them.
 
 ## Something is wrong?

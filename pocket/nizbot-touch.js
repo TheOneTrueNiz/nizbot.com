@@ -1,13 +1,13 @@
 /* NizBot Pocket: touch keys for EmulatorJS 4.2.3 - by NizBot.
    SPDX-License-Identifier: GPL-3.0-or-later
-   Load it (with nizbot-touch.css) before EmulatorJS's loader.js. For the "gb" system only. Without a touch screen it
+   Load it (with nizbot-touch.css) before EmulatorJS's loader.js. For the "gb", "gba" and "nes" systems. Without a touch screen it
    does one thing: it keeps the game's own save from being lost. One rule keeps keys from sticking: on every touch event the set of held keys is worked out again from
    the fingers that are on the glass, and only the difference is sent to the emulator. */
 (() => {
   if (window.NizbotTouch) return;
   const CROSS = [4, 5, 6, 7];                       // up, down, left, right (RetroPad numbers, as EmulatorJS uses them)
   const FACE = [["b_a", 8], ["b_b", 0]];
-  const PILL = [["b_select", 2], ["b_start", 3], ["b_speed_fast", 27], ["b_speed_slow", 29], ["b_speed_rewind", 28]];
+  const PILL = [["b_select", 2], ["b_start", 3], ["b_l", 10], ["b_r", 11], ["b_speed_fast", 27], ["b_speed_slow", 29], ["b_speed_rewind", 28]];
   const DEAD = 10, REACH = 1.7, MIN_MS = 40;       // px at the cross center; A/B reach in radii; shortest press the game can see
   const TURN = matchMedia("(orientation: portrait)");
   const coarse = () => matchMedia("(pointer: coarse)").matches;
@@ -45,10 +45,9 @@
   function letGo() { fingers.clear(); if (e && pad) { hold(new Set(), true); for (const k of [...down.keys()]) release(k); } }
 
   function kindOf(target) {
+    const p = PILL.find(q => target.closest("." + q[0])); if (p) return p[1];
     const box = target.closest(".ejs_virtualGamepad_left, .ejs_virtualGamepad_right");   // these swap in left-handed mode
-    if (box) return box.querySelector(".ejs_dpad_main") ? "cross" : "face";
-    const p = PILL.find(q => target.closest("." + q[0]));
-    return p ? p[1] : null;
+    return box ? box.querySelector(".ejs_dpad_main") ? "cross" : "face" : null;
   }
   function onPad(ev) {
     ev.preventDefault(); ev.stopPropagation();
@@ -72,7 +71,7 @@
 
   function attach(em) {
     e = em; pad = e.virtualGamepad; const parent = e.elements.parent, o = { capture: true, passive: false };
-    parent.classList.add("nizbot-on");
+    parent.classList.add("nizbot-on"); parent.dataset.nizbotSystem = e.getControlScheme();
     for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) { pad.addEventListener(type, onPad, o); parent.addEventListener(type, onParent, o); }
     e.elements.menu.addEventListener("click", ev => { const b = ev.target.closest(".ejs_menu_button"); if (b && b.parentElement === e.elements.menu) e.menu.close(); });
     e.menu.close();                                 // EmulatorJS opens it for 3 s at every start
@@ -83,11 +82,11 @@
   addEventListener("pagehide", letGo);
   TURN.addEventListener("change", letGo);
   setInterval(() => {
-    const em = window.EJS_emulator; if (!em || em === e || !em.started || em.getControlScheme() !== "gb") return;
+    const em = window.EJS_emulator; if (!em || em === e || !em.started || !["gb", "gba", "nes"].includes(em.getControlScheme())) return;
     // With or without a touch screen: 4.2.3 unmounts the save folder on exit and reload while it is still being stored; the
     // browser's copy then ends up empty and the game's own save is lost. Leaving it mounted costs nothing: the page is going.
     em.gameManager.FS.unmount = () => {};
     if (coarse()) attach(em);
   }, 200);
-  window.NizbotTouch = { version: "0.3.0", held: () => [...want] };
+  window.NizbotTouch = { version: "0.4.0", held: () => [...want] };
 })();

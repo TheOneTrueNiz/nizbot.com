@@ -3,24 +3,26 @@
    Everything hangs off .nizbot-on (written with .ejs_parent, to outrank EmulatorJS's own sheet), which nizbot-touch.js sets on EmulatorJS's own box while a game runs on a touch screen.
    Colors: set data-nizbot-skin="candy" or "neon" on <html>, or your own --ny-* values. Sizes: --cross, --key, --pill. */
 .ejs_parent.nizbot-on {
-  --cross: 148px; --key: 64px; --pill: 44px; --gap: 8px;
+  --ar: calc(10 / 9); --more: 0px; --cross: 148px; --key: 64px; --pill: 44px; --gap: 8px;
   --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px);
   --ny-deck: radial-gradient(120% 60% at 50% 0%, #1a1530, #0e0c17 55%, #0a0910); --ny-key: #ffffff17; --ny-edge: #ffffff57; --ny-ink: #ffffffeb;
   --ny-cross: #3a3650; --ny-on: #6e52f5; --ny-on-edge: #b9a8ff;
-  --w: min(100cqw - 16px - var(--l) - var(--r), (100cqh - 292px - var(--t) - var(--b)) * 10 / 9); /* picture width */
-  --strip: calc(var(--t) + var(--w) * .9 + 2 * var(--gap)); /* top of the key strip under the picture */
+  --w: min(100cqw - 16px - var(--l) - var(--r), (100cqh - 292px - var(--more) - var(--t) - var(--b)) * var(--ar)); /* picture width */
+  --strip: calc(var(--t) + var(--w) / var(--ar) + 2 * var(--gap)); /* top of the key strip under the picture */
   container-type: size; background: #0a0910; overscroll-behavior: none;
   touch-action: pan-y; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
 }
+.ejs_parent.nizbot-on[data-nizbot-system="nes"] { --ar: calc(4 / 3); }
+.ejs_parent.nizbot-on[data-nizbot-system="gba"] { --ar: calc(3 / 2); --more: 52px; }   /* --more: room for L and R */
 [data-nizbot-skin="candy"] .ejs_parent.nizbot-on { --ny-deck: linear-gradient(#ffb8d2, #e88bb4); --ny-key: #7a2450; --ny-edge: #fff5; --ny-ink: #fff; --ny-cross: #7a2450; --ny-on: #ff4f94; --ny-on-edge: #fff; }
 [data-nizbot-skin="neon"] .ejs_parent.nizbot-on { --ny-deck: radial-gradient(90% 40% at 50% 0%, #3a2466, #0b0618 70%); --ny-key: #0e061eb8; --ny-edge: #ff3fd8; --ny-ink: #ffe2f9; --ny-cross: #0c5a74; --ny-on: #2de2ff; --ny-on-edge: #fff; }
 .ejs_parent.nizbot-on :is(.ejs_game, .ejs_canvas_parent, .ejs_canvas, .ejs_virtualGamepad_parent, .ejs_virtualGamepad_parent *, .ejs_virtualGamepad_open) { touch-action: none; }
 .ejs_parent.nizbot-on .ejs_canvas_parent { background: var(--ny-deck); }
 
-/* the picture: 10:9, sized so that no key ever sits on it (portrait here, on its side below) */
+/* the picture: 10:9, or --ar of the other system, sized so that no key ever sits on it (portrait here, on its side below) */
 .ejs_parent.nizbot-on .ejs_canvas {
   position: absolute; box-sizing: border-box; left: calc((100cqw - var(--w)) / 2); top: calc(var(--gap) + var(--t));
-  width: var(--w) !important; height: calc(var(--w) * .9) !important; border-radius: 6px; background: #000;
+  width: var(--w) !important; height: calc(var(--w) / var(--ar)) !important; border-radius: 6px; background: #000;
 }
 
 /* the pad: EmulatorJS's own elements, moved and enlarged */
@@ -28,7 +30,7 @@
 .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom { inset: 0; width: auto; height: auto; margin: 0; pointer-events: none; }
 .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right) {
   width: var(--cross); height: var(--cross); pointer-events: auto; bottom: auto;
-  top: calc((var(--strip) + var(--gap) + var(--pill) + 100cqh - var(--b) - 2 * var(--gap) - var(--pill) - var(--cross)) / 2);
+  top: calc((var(--strip) + var(--gap) + var(--pill) + 100cqh - var(--b) - 2 * var(--gap) - var(--pill) - var(--cross) + var(--more)) / 2);
 }
 .ejs_parent.nizbot-on .ejs_virtualGamepad_left { left: calc(12px + var(--l)); right: auto; }
 .ejs_parent.nizbot-on .ejs_virtualGamepad_right { right: calc(12px + var(--r)); left: auto; }
@@ -46,6 +48,9 @@
 }
 .ejs_parent.nizbot-on .b_select { left: calc(50cqw - 76px) !important; }
 .ejs_parent.nizbot-on .b_start { left: calc(50cqw + 8px) !important; }
+.ejs_parent.nizbot-on :is(.b_l, .b_r) { width: 68px; height: var(--pill) !important; line-height: calc(var(--pill) - 3px) !important; border-radius: 99px !important; top: calc(-8px - var(--pill)) !important; }
+.ejs_parent.nizbot-on .b_l { left: 0 !important; right: auto !important; }
+.ejs_parent.nizbot-on .b_r { right: 0 !important; left: auto !important; }
 /* the strip under the picture: speed keys left, menu right */
 .ejs_parent.nizbot-on :is(.b_speed_fast, .b_speed_slow, .b_speed_rewind) { top: var(--strip) !important; bottom: auto !important; }
 .ejs_parent.nizbot-on .b_speed_fast { left: calc(12px + var(--l)) !important; }
@@ -72,7 +77,7 @@
 
 /* on its side: the picture between two columns of keys */
 @container (orientation: landscape) {
-  .ejs_parent.nizbot-on .ejs_canvas { --w: min(100cqh * 10 / 9, 100cqw - 344px - var(--l) - var(--r)); top: calc((100cqh - var(--w) * .9) / 2); border-radius: 0; }
+  .ejs_parent.nizbot-on .ejs_canvas { --w: min(100cqh * var(--ar), 100cqw - 344px - var(--l) - var(--r)); top: calc((100cqh - var(--w) / var(--ar)) / 2); border-radius: 0; }
   .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right) { top: calc((100cqh - var(--cross)) / 2); }
   .ejs_parent.nizbot-on .b_select { left: calc(12px + var(--l)) !important; }
   .ejs_parent.nizbot-on .b_start { left: auto !important; right: calc(12px + var(--r)) !important; }
