@@ -60,6 +60,8 @@
   // EmulatorJS looks for updates on its own server when it runs on localhost; this page asks nobody. And its menu may only
   // offer the two cores that are here.
   document.addEventListener("load", () => { if (typeof EmulatorJS === "function") Object.assign(EmulatorJS.prototype, { checkForUpdates() {}, getCores: () => ({ gba: ["mgba"], nes: ["nestopia"] }) }); }, true);
+  // a browser may refuse to keep the screen awake; the core does not expect a no, and nothing depends on it
+  addEventListener("unhandledrejection", ev => { if (ev.reason && ev.reason.name === "NotAllowedError" && /wake lock/i.test(ev.reason.message)) ev.preventDefault(); });
   const file = document.getElementById("file"), skin = document.getElementById("skin"), note = document.getElementById("note"), games = document.getElementById("games");
   let turn = 0;                                          // a newer choice makes an older one that is still being read worthless
   const pick = names => new Promise(done => {
@@ -76,6 +78,8 @@
     window.EJS_gameUrl = URL.createObjectURL(new Blob([g.data])); window.EJS_gameName = g.name;   // the name keeps saves apart
     window.EJS_CacheLimit = 0; window.EJS_disableAutoLang = false; window.EJS_color = "#6e52f5";
     window.EJS_defaultOptions = { "save-state-location": "browser" };                                    // Save State stays on this phone
+    // .nes: the outer 8 dots left and right were hidden behind a TV's frame, and many games leave rubbish there. The menu shows them again
+    if (g.system === "nes") Object.assign(window.EJS_defaultOptions, { "nestopia_overscan_h_left": "8", "nestopia_overscan_h_right": "8" });
     // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
     if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
     const s = document.createElement("script"); s.src = "emulatorjs/data/loader.js";

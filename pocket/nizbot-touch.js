@@ -88,5 +88,5 @@
     em.gameManager.FS.unmount = () => {};
     if (coarse()) attach(em);
   }, 200);
-  window.NizbotTouch = { version: "0.4.0", held: () => [...want] };
+  window.NizbotTouch = { version: "0.4.1", held: () => [...want] };
 })();
