@@ -3,7 +3,7 @@
    checked against the file's real size, unpacking stops at the promised size, and only the last part of a name is used.
    What counts is what is in the file, not what it is called. */
 window.NizbotOpen = (() => {
-  const MB = 1 << 20, MAX_GAME = 32 * MB, MAX_ZIP = 64 * MB, MAX_ENTRIES = 2000, GAME = /\.(gb[ac]?|nes|sms)$/i;
+  const MB = 1 << 20, MAX_GAME = 32 * MB, MAX_ZIP = 64 * MB, MAX_ENTRIES = 2000, GAME = /\.(gb[ac]?|nes|sms|md|gen)$/i;
   const no = text => { throw Object.assign(new Error(text), { plain: true }); };       // plain = a sentence for the player
   const starts = (b, ...v) => v.every((x, i) => b[i] === x);
   const isZip = b => starts(b, 0x50, 0x4B, 3, 4) || starts(b, 0x50, 0x4B, 5, 6);
@@ -69,6 +69,8 @@ window.NizbotOpen = (() => {
     if (/\.nes$/i.test(name)) { if (b.length < 16 + 8192 || !starts(b, 0x4E, 0x45, 0x53, 0x1A)) no("This .nes file is damaged or not a game."); return "nes"; }
     if (/\.gba$/i.test(name)) { if (b.length < 0xC0 || b[3] !== 0xEA || b[0xB2] !== 0x96) no("This .gba file is damaged or not a game."); return "gba"; }
     if (/\.sms$/i.test(name)) { if (b.length < 8192) no("This .sms file is damaged or not a game."); return "sms"; }
+    // no word in the header is asked for: the first instruction must lie inside the file, at an even place
+    if (/\.(md|gen)$/i.test(name)) { const at = (b[4] << 24 | b[5] << 16 | b[6] << 8 | b[7]) >>> 0; if (b.length < 0x8000 || at < 0x100 || at >= b.length || at & 1) no("This .md or .gen file is damaged or not a game."); return "md"; }
     if (b.length < 0x150) no("This file is too small to be a game.");
     return "gb";
   }
@@ -76,10 +78,11 @@ window.NizbotOpen = (() => {
      got(game): called for each game as soon as it is read, so that never more than one is held in memory. Gives back what went wrong. */
   const some = async (file, pick, got) => {
     const zipped = isZip(new Uint8Array(await file.slice(0, 4).arrayBuffer())), wrong = [];
-    if (!zipped && !GAME.test(file.name)) no("Please choose a file that ends in .gb, .gbc, .gba, .nes, .sms or .zip.");
+    if (!zipped && !GAME.test(file.name)) no("Please choose a file that ends in .gb, .gbc, .gba, .nes, .sms, .md, .gen or .zip.");
     if (file.size > (zipped ? MAX_ZIP : MAX_GAME)) no(zipped ? "This .zip is too large. Please unpack it and choose one game." : "This file is too large for a game.");
     const b = new Uint8Array(await file.arrayBuffer()); if (!zipped) { await got({ name: file.name, system: check(file.name, b), data: b }); return wrong; }
-    const games = list(b); if (!games.length) no("There is no .gb, .gbc, .gba, .nes or .sms file in this .zip.");
+    const games = list(b).filter(g => !/\.md$/i.test(g.name) || g.size >= 0x8000);      // a README.md is no game
+      if (!games.length) no("There is no .gb, .gbc, .gba, .nes, .sms, .md or .gen file in this .zip.");
     for (const i of games.length === 1 ? [0] : await pick(games.map(g => g.name))) {
       const g = games[i]; if (!g) continue;
       try { const data = await take(b, g); await got({ name: g.name, system: check(g.name, data), data }); } catch (x) { if (!x.plain || games.length === 1) throw x; wrong.push(g.name + ": " + x.message); }

@@ -1,6 +1,6 @@
 # NizBot Pocket
 
-A shelf and a free touch pad for playing your own older games (`.gb`, `.gbc`, `.gba`, `.nes`, `.sms`) in a phone's browser.
+A shelf and a free touch pad for playing your own older games (`.gb`, `.gbc`, `.gba`, `.nes`, `.sms`, `.md`, `.gen`) in a phone's browser.
 By **NizBot**. Source: <https://github.com/NotYourAverageAutomaton/nizbot-pocket>
 
 It is a layer, not an emulator: a front door and a touch pad that sit on top of
@@ -17,8 +17,8 @@ It is a layer, not an emulator: a front door and a touch pad that sit on top of
 - Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose which.
 - Four handhelds to choose from, all our own: Robot, Glass, Brass, Walnut.
 
-**There is no game and no BIOS in this repository.** One core is in it, because nobody else builds it this way: SMS Plus GX for
-`.sms`, with its recipe and our changes in `core-sms`. The other parts are fetched. And the example page talks only to the server it came from.
+**There is no game and no BIOS in this repository.** Two cores are in it, because nobody else builds them this way: SMS Plus GX for
+`.sms` and ClownMDEmu for `.md` and `.gen`, each with its recipe and our changes, in `core-sms` and `core-md`. The other parts are fetched. And the example page talks only to the server it came from.
 
 ## Try it (about 5 minutes)
 
@@ -47,12 +47,12 @@ player works too, but the phone cannot keep it for offline use.
 
 ## Add your own game
 
-Tap **Add your first game** (later the **+**), choose one or more `.gb`, `.gbc`, `.gba`, `.nes` or `.sms` files, or a `.zip` with some inside,
+Tap **Add your first game** (later the **+**), choose one or more `.gb`, `.gbc`, `.gba`, `.nes`, `.sms`, `.md` or `.gen` files, or a `.zip` with some inside,
 then tap **Play**. The files are kept inside your browser and sent nowhere. Use only games you own and are allowed to copy where you live, or games whose makers give them
 away. We do not supply games, do not link to any, and cannot help you find one. Please do not attach any to a report.
 
 No game at hand? `python3 test/make_test_rom.py test.gb` writes a small home-made test cartridge: the cross moves a
-square, A beeps, B inverts the screen. `make_test_gba.py`, `make_test_nes.py` and `make_test_sms.py` do the same for the others.
+square, A beeps, B inverts the screen. `make_test_gba.py`, `make_test_nes.py`, `make_test_sms.py` and `make_test_md.py` do the same for the others.
 
 Your progress is kept in this browser in three ways: the game's own save; **Save State** and **Load State** in the menu, one per game;
 and the last moment, taken when you leave the game or the phone hides it, and every half minute. A game is known by its checksum, not by its name.
@@ -77,9 +77,9 @@ tablets too) and give each game an `EJS_gameName`.
 
 (The shelf, `nizbot-door.js` with `-store`, `-words`, `-keep` and `-open`, belongs to this page and is not needed for that.)
 
-## Build the `.sms` core yourself
+## Build the `.sms` and `.md` cores yourself
 
-`core-sms/smsplus-wasm.data` and `smsplus-legacy-wasm.data` are the only finished programs in this repository. With Docker, in
+The `.data` files in `core-sms` and `core-md` are the only finished programs in this repository. With Docker, in
 the folder of this read me (about 5 minutes, about 2 GB for the tools):
 
 ```sh
@@ -89,11 +89,12 @@ docker run --rm --cap-drop ALL -v "$PWD/out:/out" nizbot-sms-core
 ```
 
 The two files in `out` must be the same, byte for byte, as the two in `core-sms`; ours were built twice and came out equal.
-`core-sms/sms-free-sound.patch` shows everything we changed.
+`core-sms/sms-free-sound.patch` shows everything we changed. For `.md` do the same with `core-md` in place of `core-sms`;
+there `md-loop.patch` is our change: it moves one loop, which makes the game run two and a half times as fast in a browser.
 
 ## Good to know
 
-- Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems, plus `.sms` files on this page. Other versions and systems are not tested.
+- Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems, plus `.sms`, `.md` and `.gen` files on this page. Other versions and systems are not tested.
 - Tested in Chrome's phone mode at 360x640, 390x844 and 844x390. Needs a browser from 2023 or later
   (Chrome 105, Safari 16.4, Firefox 121). Reports from real phones are welcome.
 - A `.zip` may be 64 MB, a game 32 MB. Zips with a password and packed files inside a zip are refused, in plain words.

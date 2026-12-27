@@ -5,7 +5,7 @@
   const S = NizbotStore, W = NizbotWords, root = document.getElementById("door"), standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone === true;
   const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), still = matchMedia("(prefers-reduced-motion: reduce)");
   const ICON = { back: '<path d="M15 5l-7 7 7 7"/>', out: '<path d="M12 4v11M8 11l4 4 4-4M5 19h14"/>', in: '<path d="M12 15V4M8 8l4-4 4 4M5 19h14"/>', home: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 9v6M9 12h6"/>', page: '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>', shelf: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 14h16M4 18h16"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M5 7h14M5 12h14M5 17h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', save: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>', two: '<circle cx="7.5" cy="15.5" r="4"/><circle cx="16.5" cy="8.5" r="4"/>', fast: '<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>', lines: '<path d="M5 7h14M5 12h14M5 17h14"/>' };
-  const CORE = { nes: "nestopia", sms: "smsplus" }, SCHEME = { sms: "nes" }, system = ext => ext === "gbc" ? "gb" : ext;
+  const CORE = { nes: "nestopia", sms: "smsplus", md: "clownmdemu" }, SCHEME = { sms: "nes", md: "segaMD" }, system = ext => ({ gbc: "gb", gen: "md" })[ext] || ext;
 
   // el("button.main", { onclick }, ...children): text children become text, nothing is ever parsed
   function el(what, props = {}, ...kids) {
@@ -60,7 +60,7 @@
   const kindOf = g => system(g.ext), bar = plus => el("header.bar", {}, el("b", {}, "NizBot Pocket"), round("more", "Look, saves, licenses", info), plus && round("plus", "Add games", choose, ".add"));
   const tint = (box, img) => { try { const c = el("canvas", { width: 1, height: 1 }).getContext("2d"); c.drawImage(img, 0, 0, 1, 1); const [r, g, b] = c.getImageData(0, 0, 1, 1).data, k = Math.min(1, 120 / Math.max(r, g, b, 1)); box.style.setProperty("--c", `rgb(${r * k | 0} ${g * k | 0} ${b * k | 0})`); } catch (x) { } };
   function wheel() {
-    const kinds = ["gba", "gb", "nes", "sms"].filter(k => games.some(g => kindOf(g) === k)); if (!kinds.includes(kind)) kind = "";
+    const kinds = ["gba", "gb", "nes", "sms", "md"].filter(k => games.some(g => kindOf(g) === k)); if (!kinds.includes(kind)) kind = "";
     const deck = games.filter(g => !kind || kindOf(g) === kind), box = el("div.wheel"), turn = el("div.turn"), h1 = el("h1"), p = el("p"), go = main("play", "", () => play(front)), small = el("small");
     let at = -1, wait = 0;
     const cards = deck.map((g, i) => { const f = face(g, names.get(g.id)), c = holdable(el("button.card", { type: "button", "aria-label": names.get(g.id) }, f), g, () => i === at ? play(g) : turn.scrollTo({ left: i * c.offsetWidth, behavior: still.matches ? "auto" : "smooth" })); f.shown = img => { if (deck[at] === g) tint(box, img); }; return c; });

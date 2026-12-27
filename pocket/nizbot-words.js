@@ -1,7 +1,7 @@
 /* NizBot Pocket: what stands on a tile. SPDX-License-Identifier: GPL-3.0-or-later
    Only words and order, no screen and no storage. A name comes out of a file: the page sets it as text, never as HTML. */
 window.NizbotWords = (() => {
-  const END = /\.(gbc?|gba|nes|sms|zip)$/i, TAG = /\s*(\([^()]*\)|\[[^\[\]]*\])/g;
+  const END = /\.(gbc?|gba|nes|sms|md|gen|zip)$/i, TAG = /\s*(\([^()]*\)|\[[^\[\]]*\])/g;
   // "Moon_Garden, The (Europe) (Rev 1).gba" > "The Moon Garden". A name the player typed has no such ending and stays as typed.
   function title(name) {
     name = String(name); if (!END.test(name)) return name.trim() || "Game";
@@ -25,7 +25,7 @@ window.NizbotWords = (() => {
     return "Played on " + d.toLocaleDateString("en-US", { month: "long", day: "numeric", ...(d.getFullYear() === n.getFullYear() ? {} : { year: "numeric" }) });
   }
   const hue = id => parseInt(String(id).slice(0, 6), 16) % 360 || 0;                    // the color of a tile without a picture: always the same for one game
-  const KINDS = [[".gba", ["gba"]], [".gb and .gbc", ["gb", "gbc"]], [".nes", ["nes"]], [".sms", ["sms"]]];
+  const KINDS = [[".gba", ["gba"]], [".gb and .gbc", ["gb", "gbc"]], [".nes", ["nes"]], [".sms", ["sms"]], [".md and .gen", ["md", "gen"]]];
   /* games as NizbotStore.games() gives them, last played first. now: the one to continue. rows: only those that hold something. */
   function shelves(games) {
     const now = games.find(g => g.played) || null, fresh = games.filter(g => !g.played).sort((a, b) => b.added - a.added).slice(0, 12);

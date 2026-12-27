@@ -4,7 +4,7 @@
    file's name is copied when you say so, and never changed or removed. */
 window.NizbotStore = (() => {
   const { list, take, crc32, no } = NizbotOpen;
-  const FOLDER = { gb: "mGBA", gbc: "mGBA", gba: "mGBA", nes: "Nestopia", sms: "SMS Plus GX" };   // as the cores name them
+  const FOLDER = { gb: "mGBA", gbc: "mGBA", gba: "mGBA", nes: "Nestopia", sms: "SMS Plus GX", md: "ClownMDEmu", gen: "ClownMDEmu" };   // as the cores name them
   const MAX_SAVE = 32 << 20, MAX_COPY = 256 << 20;
   const ext = name => name.split(".").pop().toLowerCase(), done = r => new Promise((y, n) => { r.onsuccess = () => y(r.result); r.onerror = () => n(r.error); });
   const ended = t => new Promise((y, n) => { t.oncomplete = () => y(); t.onerror = t.onabort = () => n(t.error); });
@@ -68,7 +68,7 @@ window.NizbotStore = (() => {
   // are there saves that an older version kept under names? Then an empty shelf must say that they are not lost
   async function oldOnes() {
     const a = await use(cartridge, "FILE_DATA", "readonly", s => done(s.getAllKeys())), b = await use(states, "states", "readonly", s => done(s.getAllKeys()));
-    return [...a, ...b].map(String).filter(k => /\.srm$|\.(gbc?|gba|nes|sms)\.state$/.test(k) && !/(^|\/)[0-9a-f]{32}\./.test(k)).length;
+    return [...a, ...b].map(String).filter(k => /\.srm$|\.(gbc?|gba|nes|sms|md|gen)\.state$/.test(k) && !/(^|\/)[0-9a-f]{32}\./.test(k)).length;
   }
   async function adopt(id, e, old) {                                                   // a copy, and never over a save that is there already
     if (old.srm && !await readSrm(srm(e, id))) await writeSrm(e, id, old.srm);
@@ -110,7 +110,7 @@ window.NizbotStore = (() => {
   async function copyIn(file, ask) {
     if (file.size > MAX_COPY) no("This file is too large for a copy of saves.");
     const b = new Uint8Array(await file.arrayBuffer()); if (!NizbotOpen.isZip(b)) no("This is not a copy of saves from NizBot Pocket.");
-    const found = list(b, /^([0-9a-f]{32}(\.srm|\.(gbc?|gba|nes|sms)\.state)|names\.json)$/), head = found.find(x => x.name === "names.json");
+    const found = list(b, /^([0-9a-f]{32}(\.srm|\.(gbc?|gba|nes|sms|md|gen)\.state)|names\.json)$/), head = found.find(x => x.name === "names.json");
     if (!head || head.size > 1 << 20) no("This is not a copy of saves from NizBot Pocket.");
     let names; try { names = JSON.parse(new TextDecoder().decode(await take(b, head))).names; } catch (x) { if (x.plain) throw x; } if (!names || typeof names !== "object") no("This copy of saves is damaged.");
     const todo = [], differ = new Set();

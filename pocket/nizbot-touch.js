@@ -1,12 +1,12 @@
 /* NizBot Pocket: touch keys for EmulatorJS 4.2.3 - by NizBot.
    SPDX-License-Identifier: GPL-3.0-or-later
-   Load it (with nizbot-touch.css) before EmulatorJS's loader.js. For the "gb", "gba" and "nes" systems, and for .sms on the "nes" pad. Without a touch screen it
+   Load it (with nizbot-touch.css) before EmulatorJS's loader.js. For the "gb", "gba", "nes" and "segaMD" systems, and for .sms on the "nes" pad. Without a touch screen it
    does one thing: it keeps the game's own save from being lost. One rule keeps keys from sticking: on every touch event the set of held keys is worked out again from
    the fingers that are on the glass, and only the difference is sent to the emulator. */
 (() => {
   if (window.NizbotTouch) return;
   const CROSS = [4, 5, 6, 7];                       // up, down, left, right (RetroPad numbers, as EmulatorJS uses them)
-  const FACE = [["b_a", 8], ["b_b", 0]];
+  let FACE = [["b_a", 8], ["b_b", 0]];
   const PILL = [["b_select", 2], ["b_start", 3], ["b_l", 10], ["b_r", 11], ["b_speed_fast", 27], ["b_speed_slow", 29], ["b_speed_rewind", 28]];
   const DEAD = 10, REACH = 1.7, MIN_MS = 40;       // px at the cross center; A/B reach in radii; shortest press the game can see
   const TURN = matchMedia("(orientation: portrait)");
@@ -104,7 +104,11 @@
 
   function attach(em) {
     e = em; pad = e.virtualGamepad; const parent = e.elements.parent, o = { capture: true, passive: false };
-    parent.classList.add("nizbot-on"); const sms = e.getCore() === "smsplus"; parent.dataset.nizbotSystem = sms ? "sms" : e.getControlScheme();
+    parent.classList.add("nizbot-on"); const sms = e.getCore() === "smsplus", md = e.getControlScheme() === "segaMD"; parent.dataset.nizbotSystem = sms ? "sms" : md ? "md" : e.getControlScheme();
+    if (md) {                                       // three keys in a row, A B C; the outermost is .b_a as on every other pad. X Y Z and Mode are for six-key pads
+      pad.querySelector(".b_a").classList.replace("b_a", "b_1"); pad.querySelector(".b_c").classList.replace("b_c", "b_a"); pad.querySelectorAll(".b_x, .b_y, .b_z, .b_mode").forEach(x => x.remove());
+      pad.querySelector(".b_1").classList.replace("b_1", "b_y"); FACE = [["b_y", 1], ["b_b", 0], ["b_a", 8]];
+    } else FACE = [["b_a", 8], ["b_b", 0]];
     if (sms) for (const [c, t] of [["b_b", "1"], ["b_a", "2"], ["b_start", "Pause"]]) pad.querySelector("." + c).textContent = t;   // plays with the "nes" pad
     for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) { pad.addEventListener(type, onPad, o); parent.addEventListener(type, onParent, o); }
     e.elements.menu.addEventListener("click", ev => { const b = ev.target.closest(".ejs_menu_button"); if (b && b.parentElement === e.elements.menu) e.menu.close(); });
@@ -125,11 +129,11 @@
   addEventListener("pagehide", letGo);
   TURN.addEventListener("change", letGo);
   setInterval(() => {
-    const em = window.EJS_emulator; if (!em || em === e || !em.started || !["gb", "gba", "nes"].includes(em.getControlScheme())) return;
+    const em = window.EJS_emulator; if (!em || em === e || !em.started || !["gb", "gba", "nes", "segaMD"].includes(em.getControlScheme())) return;
     // With or without a touch screen: 4.2.3 unmounts the save folder on exit and reload while it is still being stored; the
     // browser's copy then ends up empty and the game's own save is lost. Leaving it mounted costs nothing: the page is going.
     em.gameManager.FS.unmount = () => {};
     if (coarse()) attach(em);
   }, 200);
-  window.NizbotTouch = { version: "0.8.0", held: () => [...want] };
+  window.NizbotTouch = { version: "0.9.0", held: () => [...want] };
 })();
