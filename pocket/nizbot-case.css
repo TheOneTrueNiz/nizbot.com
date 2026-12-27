@@ -10,6 +10,8 @@
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="nes"] { --lines: 224; }
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on[data-nizbot-system="gba"] { --lines: 160; }
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas { left: var(--px); top: var(--py); height: var(--ph) !important; border-radius: 3px; image-rendering: pixelated; }
+/* the engine draws as many dots as the canvas is laid out wide: laid out --fine times as large and shown small again, it draws the real dots of the screen (nizbot-looks.js) */
+[data-nizbot-skin^="case-"] .ejs_parent.nizbot-on.nizbot-fine .ejs_canvas { width: calc(var(--w) * var(--fine)) !important; height: calc(var(--ph) * var(--fine)) !important; max-width: none !important; max-height: none !important; border-radius: calc(3px * var(--fine)); transform: scale(calc(1 / var(--fine))); transform-origin: 0 0; }
 /* the case is the box behind the picture; ::before the plate around the picture, ::after the glass on top of it */
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas_parent { background: var(--case); }
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas_parent::before {
@@ -19,7 +21,7 @@
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_canvas_parent::after {
   content: ""; position: absolute; pointer-events: none; left: var(--px); top: var(--py); width: var(--w); height: var(--ph); border-radius: 3px;
   box-shadow: inset 0 0 0 1px #000a, inset 0 2px 10px #0009;
-  background: linear-gradient(112deg, #ffffff1c 0 22%, #ffffff0a 34%, #fff0 34.3%), linear-gradient(#0000 55%, #0004) 0 0 / 100% calc(var(--ph) / var(--lines));
+  background: linear-gradient(112deg, #ffffff1c 0 22%, #ffffff0a 34%, #fff0 34.3%);
 }
 /* name and lamp on the foot of the plate; the dishes under the keys; the speaker between the two small keys and the edge */
 [data-nizbot-skin^="case-"] .ejs_parent.nizbot-on .ejs_virtualGamepad_parent::before {

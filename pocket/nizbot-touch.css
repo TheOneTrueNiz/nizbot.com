@@ -18,6 +18,8 @@
 .ejs_parent.nizbot-on[data-nizbot-system="gba"] { --ar: calc(3 / 2); --more: 52px; }   /* --more: room for L and R */
 [data-nizbot-skin="candy"] .ejs_parent.nizbot-on { --ny-deck: linear-gradient(#ffb8d2, #e88bb4); --ny-key: #7a2450; --ny-edge: #fff5; --ny-ink: #fff; --ny-cross: #7a2450; --ny-on: #ff4f94; --ny-on-edge: #fff; }
 [data-nizbot-skin="neon"] .ejs_parent.nizbot-on { --ny-deck: radial-gradient(90% 40% at 50% 0%, #3a2466, #0b0618 70%); --ny-key: #0e061eb8; --ny-edge: #ff3fd8; --ny-ink: #ffe2f9; --ny-cross: #0c5a74; --ny-on: #2de2ff; --ny-on-edge: #fff; }
+/* the engine lets its keys glide for 0.3 s when their place changes: after turning the phone they must be there at once */
+.ejs_parent.nizbot-on .ejs_virtualGamepad_button { transition: none !important; }
 .ejs_parent.nizbot-on :is(.ejs_game, .ejs_canvas_parent, .ejs_canvas, .ejs_virtualGamepad_parent, .ejs_virtualGamepad_parent *, .ejs_virtualGamepad_open) { touch-action: none; }
 .ejs_parent.nizbot-on .ejs_canvas_parent { background: var(--ny-deck); }
 

@@ -157,13 +157,16 @@
     say("", 0); history.pushState("play", "");
     const sys = system(g.ext), skin = look(); document.documentElement.dataset.nizbotSkin = skin; document.documentElement.dataset.nizbotKeys = keep("nizbot-keys"); document.documentElement.classList.add("playing");
     Object.assign(window, { EJS_player: "#game", EJS_core: CORE[sys] || "mgba", EJS_controlScheme: SCHEME[sys] || sys, EJS_pathtodata: "emulatorjs/data/", EJS_gameUrl: URL.createObjectURL(new Blob([data])), EJS_gameName: `${g.id}.${g.ext}`, EJS_startOnLoaded: !iphone, EJS_CacheLimit: 0, EJS_disableAutoLang: false, EJS_color: "#6e52f5",
-      EJS_Buttons: { exitEmulation: false }, EJS_defaultOptions: { "save-state-location": "browser" } });                      // Save State stays on this device
+      EJS_Buttons: { exitEmulation: false }, EJS_shaders: NizbotLooks.ALL, EJS_defaultOptions: { "save-state-location": "browser" } });                      // Save State stays on this device
     // .nes: the outer 8 dots left and right were hidden behind a TV's frame, and many games leave rubbish there. The menu shows them again
     if (sys === "nes") Object.assign(window.EJS_defaultOptions, { "nestopia_overscan_h_left": "8", "nestopia_overscan_h_right": "8" });
     // An iPhone lets sound begin only right after a tap: there EmulatorJS shows its own start key once more (EJS_startOnLoaded above)
     // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
     if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
+    // the engine writes "Fast-Forward." and the like over the game; our own sign on the key says it already
+    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, was = p.getRetroArchCfg; p.getRetroArchCfg = function () { return was.call(this) + 'video_font_enable = "false"\n'; }; };
     window.EJS_onGameStart = async () => {
+      NizbotLooks.use(window.EJS_emulator, sys, keep("nizbot-picture") || "Plain", say);
       // put in by hand: 4.2.3 takes every key it does not know for a mistake, also the ones it calls custom
       window.EJS_emulator.elements.menu.prepend(el("button.ejs_menu_button.nizbot-home", { type: "button", onclick: leave }, icon("shelf"), el("span.ejs_menu_text", {}, "My games")));
       const was = await S.moment(g).catch(() => null), order = was ? await NizbotKeep.goOn(window.EJS_emulator, was) : 1;
@@ -185,12 +188,14 @@
   /* behind the small key */
   const LOOKS = [["case-robot", "Robot"], ["case-glass", "Glass"], ["case-brass", "Brass"], ["case-walnut", "Walnut"]];              // each with its picture, look-NAME.webp, drawn by Lens
   const look = to => { try { if (to !== undefined) localStorage.setItem("nizbot-skin", to); to = localStorage.getItem("nizbot-skin"); } catch (x) { } return LOOKS.some(l => l[0] === to) ? to : LOOKS[0][0]; };     // a look that is gone, or none yet: the first
+  const three = (key, list) => el("div.sizes", {}, list.map(([k, n]) => el("button" + (keep(key) === k ? ".on" : ""), { type: "button", "aria-pressed": String(keep(key) === k), onclick: ev => { keep(key, k); if (key === "nizbot-picture") NizbotLooks.again(); for (const x of ev.currentTarget.parentElement.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, n)));
   let install = null; addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); install = ev; });
   async function info() {
     const sure = await S.keep(), looks = el("div.looks", {}, LOOKS.map(([k, n]) => el("button" + (look() === k ? ".on" : ""), { type: "button", "aria-pressed": String(look() === k), onclick: ev => { look(k); for (const x of looks.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, el("img", { src: `look-${k.slice(5)}.webp`, alt: "", width: 336, height: 155 }), n)));
     const phone = APP ? null : install ? line("home", "Put Pocket on the home screen", async () => { const p = install; install = null; p.prompt(); }) : iphone && !standalone ? el("p", {}, "In Safari tap Share, then Add to Home Screen. Opened from there it has a shelf of its own, so add your games there.") : !standalone && matchMedia("(pointer: coarse)").matches ? el("p", {}, "In your browser's menu tap Add to Home screen. It then starts like an app, also without a network.") : null, links = document.getElementById("links").content.cloneNode(true);
     root.replaceChildren(el("main.info", {}, el("header", {}, round("back", "Back to your games", () => history.back()), el("h1", {}, "Pocket")), el("h2", {}, "Look"), looks,
-      el("h2", {}, "Keys"), el("div.sizes", {}, [["small", "Small"], ["", "Normal"], ["large", "Large"]].map(([k, n]) => el("button" + (keep("nizbot-keys") === k ? ".on" : ""), { type: "button", "aria-pressed": String(keep("nizbot-keys") === k), onclick: ev => { keep("nizbot-keys", k); for (const x of ev.currentTarget.parentElement.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, n))), el("p", {}, "Large keys grow as far as your screen has room."), line("page", "How to play", () => how("Good")),
+      el("h2", {}, "Picture"), three("nizbot-picture", [["", "Plain"], ["Lines", "Lines"], ["CRT", "CRT"]]), el("p", {}, "Lines and CRT look like an old screen. Where a game is drawn too small for them, it stays plain."),
+      el("h2", {}, "Keys"), three("nizbot-keys", [["small", "Small"], ["", "Normal"], ["large", "Large"]]), el("p", {}, "Large keys grow as far as your screen has room."), line("page", "How to play", () => how("Good")),
       el("h2", {}, "Your saves"), el("p", {}, APP ? "Games and saves live only in this app on this device. Removing the app removes them. Keep a copy somewhere safe." : "Games and saves live only in this browser on this device. " + (sure ? "It has promised to keep them." : "It may clear them when room runs short.") + " Keep a copy somewhere safe."), line("out", "Save a copy", saveCopy), line("in", "Bring a copy back", () => { copy.value = ""; copy.click(); }),
       phone && el("h2", {}, "On your phone"), phone, el("h2", {}, "About"), links));
     scrollTo(0, 0); wheelNow = null; history.pushState("info", ""); const back = () => { if (history.state === "info" || history.state === "sheet") return; removeEventListener("popstate", back); load(); }; addEventListener("popstate", back);
@@ -215,6 +220,7 @@
       if (!had || !reg.waiting || document.getElementById("fresh")) return;
       document.body.append(el("button.main", { id: "fresh", type: "button", onclick: () => { navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); reg.waiting ? reg.waiting.postMessage("now") : location.reload(); } }, "A new version is ready. Tap to use it."));
     };
+    navigator.serviceWorker.ready.then(r => setTimeout(() => r.active.postMessage("rest"), 3000));          // the engines that are not here yet, for days without a network
     see(); reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", see); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && !running) reg.update().catch(() => {}); });
   }).catch(() => {});
