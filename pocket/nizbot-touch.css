@@ -13,6 +13,8 @@
   touch-action: pan-y; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .ejs_parent.nizbot-on[data-nizbot-system="nes"] { --ar: 1.2245; }   /* 240 x 224 dots, each 8:7 */
+.ejs_parent.nizbot-on[data-nizbot-system="sms"] { --ar: calc(4 / 3); }
+.ejs_parent.nizbot-on[data-nizbot-system="sms"] .b_select { display: none; }
 .ejs_parent.nizbot-on[data-nizbot-system="gba"] { --ar: calc(3 / 2); --more: 52px; }   /* --more: room for L and R */
 [data-nizbot-skin="candy"] .ejs_parent.nizbot-on { --ny-deck: linear-gradient(#ffb8d2, #e88bb4); --ny-key: #7a2450; --ny-edge: #fff5; --ny-ink: #fff; --ny-cross: #7a2450; --ny-on: #ff4f94; --ny-on-edge: #fff; }
 [data-nizbot-skin="neon"] .ejs_parent.nizbot-on { --ny-deck: radial-gradient(90% 40% at 50% 0%, #3a2466, #0b0618 70%); --ny-key: #0e061eb8; --ny-edge: #ff3fd8; --ny-ink: #ffe2f9; --ny-cross: #0c5a74; --ny-on: #2de2ff; --ny-on-edge: #fff; }
@@ -48,6 +50,7 @@
 }
 .ejs_parent.nizbot-on .b_select { left: calc(50cqw - 76px) !important; }
 .ejs_parent.nizbot-on .b_start { left: calc(50cqw + 8px) !important; }
+.ejs_parent.nizbot-on[data-nizbot-system="sms"] .b_start { left: calc(50cqw - 34px) !important; }   /* alone there: Pause */
 .ejs_parent.nizbot-on :is(.b_l, .b_r) { width: 68px; height: var(--pill) !important; line-height: calc(var(--pill) - 3px) !important; border-radius: 99px !important; top: calc(-8px - var(--pill)) !important; }
 .ejs_parent.nizbot-on .b_l { left: 0 !important; right: auto !important; }
 .ejs_parent.nizbot-on .b_r { right: 0 !important; left: auto !important; }
@@ -80,7 +83,7 @@
   .ejs_parent.nizbot-on .ejs_canvas { --w: min(100cqh * var(--ar), 100cqw - 344px - var(--l) - var(--r)); top: calc((100cqh - var(--w) / var(--ar)) / 2); border-radius: 0; }
   .ejs_parent.nizbot-on :is(.ejs_virtualGamepad_left, .ejs_virtualGamepad_right) { top: calc((100cqh - var(--cross)) / 2); }
   .ejs_parent.nizbot-on .b_select { left: calc(12px + var(--l)) !important; }
-  .ejs_parent.nizbot-on .b_start { left: auto !important; right: calc(12px + var(--r)) !important; }
+  .ejs_parent.nizbot-on .b_start, .ejs_parent.nizbot-on[data-nizbot-system] .b_start { left: auto !important; right: calc(12px + var(--r)) !important; }
   .ejs_parent.nizbot-on .ejs_virtualGamepad_bottom :is(.b_speed_fast, .b_speed_slow, .b_speed_rewind) { top: calc(var(--gap) + var(--t)) !important; }
   .ejs_parent.nizbot-on .b_speed_rewind { left: auto !important; right: calc(64px + var(--r)) !important; }
   .ejs_parent.nizbot-on .ejs_virtualGamepad_open { top: calc(var(--gap) + var(--t)); }

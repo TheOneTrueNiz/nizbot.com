@@ -1,0 +1,204 @@
+/* NizBot Pocket: the front door. Your games, large and in rows; add, continue, rename, delete, copy the saves. SPDX-License-Identifier: GPL-3.0-or-later
+   Drawn by Lens, built by Plex. Names come out of files: they are only ever set as text, never as HTML. */
+(() => {
+  const S = NizbotStore, W = NizbotWords, root = document.getElementById("door"), standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone === true;
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), still = matchMedia("(prefers-reduced-motion: reduce)");
+  const ICON = { back: '<path d="M15 5l-7 7 7 7"/>', out: '<path d="M12 4v11M8 11l4 4 4-4M5 19h14"/>', in: '<path d="M12 15V4M8 8l4-4 4 4M5 19h14"/>', home: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 9v6M9 12h6"/>', page: '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>', shelf: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 14h16M4 18h16"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M5 7h14M5 12h14M5 17h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', save: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
+  const CORE = { nes: "nestopia", sms: "smsplus" }, SCHEME = { sms: "nes" }, system = ext => ext === "gbc" ? "gb" : ext;
+
+  // el("button.main", { onclick }, ...children): text children become text, nothing is ever parsed
+  function el(what, props = {}, ...kids) {
+    const [tag, ...cls] = what.split("."), e = document.createElement(tag); if (cls.length) e.className = cls.join(" ");
+    for (const [k, v] of Object.entries(props)) if (k in e) e[k] = v; else e.setAttribute(k, v);
+    e.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false)); return e;
+  }
+  const icon = k => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = ICON[k]; return s; };
+  const round = (k, label, onclick, more = "") => el("button.round" + more, { type: "button", "aria-label": label, onclick }, icon(k));
+  const main = (k, text, onclick) => el("button.main", { type: "button", onclick }, k && icon(k), el("span", {}, text));
+  const line = (k, text, onclick, bad) => el("button.do" + (bad ? ".bad" : ""), { type: "button", onclick }, icon(k), text);
+  const say = (() => { let t; return (text, ms = 6000) => { const p = document.getElementById("note"); p.textContent = text; clearTimeout(t); if (ms) t = setTimeout(() => { p.textContent = ""; }, ms); }; })();
+  const plain = x => x && x.plain ? x.message : (console.warn(x), "That did not work. Please try it once more.");
+
+  /* sheets: one at a time; the way back closes it, a tap beside it too */
+  let shut = null;
+  function sheet(fill) {                                                               // gives what close(value) was called with, null when it was just closed
+    if (shut) shut(null); say("", 0);                                                  // the note would lie over the keys of the sheet
+    return new Promise(end => {
+      const was = document.activeElement, dim = el("div.dim", { onclick: () => close(null) }), box = el("div.sheet", { role: "dialog", "aria-modal": "true", tabindex: "-1" });
+      const key = ev => { if (ev.key === "Escape") close(null); };
+      function close(v, back = true) { if (shut !== gone) return; shut = null; dim.remove(); box.remove(); root.inert = false; removeEventListener("keydown", key); if (was && was.isConnected) was.focus({ preventScroll: true });
+        if (back && history.state === "sheet") { addEventListener("popstate", () => end(v), { once: true }); history.back(); } else end(v); }     // only then: the next sheet must not be taken for this one
+      const gone = v => close(v); gone.byBack = () => close(null, false); shut = gone;
+      box.append(...fill(v => close(v)).flat().filter(Boolean)); const h = box.querySelector("h2"); if (h) { h.id = "sheet-name"; box.setAttribute("aria-labelledby", h.id); }
+      document.body.append(dim, box); root.inert = true; box.focus({ preventScroll: true }); addEventListener("keydown", key); history.pushState("sheet", "");
+    });
+  }
+  const ask = (title, text, no, yes, bad) => sheet(close => [el("h2", {}, title), el("p", {}, text), el("div.pair", {}, el("button.quiet", { type: "button", onclick: () => close(false) }, no), el(bad ? "button.gone" : "button.main", { type: "button", onclick: () => close(true) }, yes))]);
+
+  /* pictures: only of tiles that come near the screen */
+  let urls = [];
+  const near = new IntersectionObserver(all => { for (const x of all) if (x.isIntersecting) { near.unobserve(x.target); x.target.draw(); } }, { rootMargin: "300px" });
+  function face(g, name) {
+    const f = el("span.face"), drawn = el("span.drawn", {}, el("i", {}, "." + g.ext), el("span", {}, name)); drawn.style.setProperty("--h", W.hue(g.id)); f.append(drawn);
+    if (g.played) { f.draw = async () => { const p = await S.picture(g.id).catch(() => null); if (!p || !f.isConnected) return; const u = URL.createObjectURL(new Blob([p], { type: "image/png" })); urls.push(u); const img = el("img", { alt: "", src: u }); await img.decode().then(() => { f.replaceChildren(img); if (f.shown) f.shown(img); }, () => { }); }; near.observe(f); }
+    return f;
+  }
+  // the finger that held a tile still has to come off: that is no tap, whatever lies under it by then
+  function deaf() { const eat = ev => { ev.stopPropagation(); ev.preventDefault(); }; addEventListener("click", eat, true); addEventListener("pointerdown", () => removeEventListener("click", eat, true), { once: true, capture: true }); }
+  function holdable(b, g, tap) {                                                       // a tap plays, holding opens the sheet; the right mouse key does too
+    let t = 0, held = false, from = null; const stop = () => clearTimeout(t);
+    const open = () => { stop(); if (held) return; held = true; if (from) deaf(); hold(g).catch(x => say(plain(x))).finally(() => { held = false; }); };
+    b.addEventListener("pointerdown", ev => { held = false; from = [ev.clientX, ev.clientY]; stop(); if (ev.button === 0) t = setTimeout(open, 500); });
+    b.addEventListener("pointermove", ev => { if (from && Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) > 10) stop(); });
+    for (const n of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(n, () => { stop(); from = null; });
+    b.addEventListener("contextmenu", ev => { ev.preventDefault(); open(); }); b.addEventListener("click", ev => { ev.preventDefault(); if (!held) tap(); }); return b;
+  }
+
+  /* the shelf */
+  let games = [], names = new Map(), kind = "", front = null;                          // front: the game that lies in front
+  const kindOf = g => system(g.ext), bar = plus => el("header.bar", {}, el("b", {}, "NizBot Pocket"), round("more", "Look, saves, licenses", info), plus && round("plus", "Add games", choose, ".add"));
+  const tint = (box, img) => { try { const c = el("canvas", { width: 1, height: 1 }).getContext("2d"); c.drawImage(img, 0, 0, 1, 1); const [r, g, b] = c.getImageData(0, 0, 1, 1).data, k = Math.min(1, 120 / Math.max(r, g, b, 1)); box.style.setProperty("--c", `rgb(${r * k | 0} ${g * k | 0} ${b * k | 0})`); } catch (x) { } };
+  function wheel() {
+    const kinds = ["gba", "gb", "nes", "sms"].filter(k => games.some(g => kindOf(g) === k)); if (!kinds.includes(kind)) kind = "";
+    const deck = games.filter(g => !kind || kindOf(g) === kind), box = el("div.wheel"), turn = el("div.turn"), h1 = el("h1"), p = el("p"), go = main("play", "", () => play(front)), small = el("small");
+    let at = -1, wait = 0;
+    const cards = deck.map((g, i) => { const f = face(g, names.get(g.id)), c = holdable(el("button.card", { type: "button", "aria-label": names.get(g.id) }, f), g, () => i === at ? play(g) : turn.scrollTo({ left: i * c.offsetWidth, behavior: still.matches ? "auto" : "smooth" })); f.shown = img => { if (deck[at] === g) tint(box, img); }; return c; });
+    turn.append(...cards);
+    const now = () => {
+      wait = 0; const w = cards[0].offsetWidth; if (!w) return; const x = turn.scrollLeft / w, i = Math.max(0, Math.min(deck.length - 1, Math.round(x)));
+      if (!still.matches) for (let k = Math.max(0, i - 2); k <= Math.min(deck.length - 1, i + 2); k++) { const far = Math.min(1, Math.abs(k - x)); cards[k].style.setProperty("--s", 1 - far * .12); cards[k].style.setProperty("--o", 1 - far * .4); }
+      if (i === at) return; at = i; const g = front = deck[i], when = W.played(g.played), img = cards[i].querySelector("img");
+      box.style.setProperty("--c", `hsl(${W.hue(g.id)} 50% 30%)`); if (img) tint(box, img);
+      h1.textContent = names.get(g.id); p.textContent = `.${g.ext}, ${when[0].toLowerCase()}${when.slice(1)}`; go.querySelector("span").textContent = g.played ? "Continue" : "Play"; small.textContent = deck.length > 1 ? `${i + 1} of ${deck.length}` : "";
+    };
+    turn.addEventListener("scroll", () => { wait ||= requestAnimationFrame(now); }, { passive: true });
+    if (kinds.length > 1) box.append(el("div.kinds", {}, ["", ...kinds].map(k => el("button" + (k === kind ? ".on" : ""), { type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; front = null; shelf(); } }, k ? "." + k : "All"))));
+    box.append(turn, el("div.under", {}, h1, p, go, small));
+    box.start = () => { const i = Math.max(0, deck.findIndex(g => front && g.id === front.id)); turn.scrollLeft = i * cards[0].offsetWidth; at = -1; now(); }; return box;
+  }
+  const row = r => el("section.row", {}, el("h2", {}, r.name), el("div.slide", {}, r.games.map(g => holdable(el("button.tile", { type: "button", "aria-label": "Play " + names.get(g.id) }, face(g, names.get(g.id)), el("span", {}, names.get(g.id))), g, () => play(g)))));
+  let wheelNow = null;
+  function shelf() {
+    near.disconnect(); urls.splice(0).forEach(u => URL.revokeObjectURL(u)); names = W.titles(games); wheelNow = null; const y = scrollY;
+    if (!games.length) { empty(); return; }
+    const rows = games.length > 3 ? W.shelves(games).rows : []; wheelNow = wheel();
+    root.replaceChildren(el("div.mix" + (rows.length ? "" : ".alone"), {}, bar(true), wheelNow, rows.map(row), el("p.hint", {}, "Hold a game to rename or delete it."))); wheelNow.start(); scrollTo(0, y);
+  }
+  addEventListener("resize", () => { if (wheelNow && wheelNow.isConnected) wheelNow.start(); });
+  async function load() { games = await S.games(); shelf(); }
+
+  let tryHere = false;
+  async function empty() {
+    const shot = el("img.shot", { alt: "", src: "first.png" }), old = await S.oldOnes().catch(() => 0); if (games.length) return;
+    const add = main("plus", "Add your first game", choose), kept = old ? el("p.kept", {}, "Your saves from before are still here. Add the game again and it goes on.") : null;
+    if (iphone && !standalone && !tryHere && !old) root.replaceChildren(bar(false), el("section.first.steps", {}, shot, el("div.say", {}, el("h1", {}, "First, put it on your home screen."), el("ol", {}, el("li", {}, "Tap Share, below"), el("li", {}, "Tap Add to Home Screen"), el("li", {}, "Open it from there and add your games")), el("button.main.quiet2", { type: "button", onclick: () => { tryHere = true; empty(); } }, "Just try it here"))));
+    else root.replaceChildren(bar(false), el("section.first", {}, shot, el("div.say", {}, el("h1", {}, "Bring your own games.", el("br"), "Play them anywhere."), kept, add)));
+  }
+
+  /* adding games */
+  const file = document.getElementById("file"), copy = document.getElementById("copy"); let busy = false;
+  function choose() { if (!busy) { file.value = ""; file.click(); } }
+  const pick = all => sheet(close => {
+    const on = new Set(all.keys()), go = main(null, "", () => close([...on])), count = () => { go.querySelector("span").textContent = `Add ${on.size} game${on.size === 1 ? "" : "s"}`; go.disabled = !on.size; };
+    const rows = all.map((n, i) => { const b = el("button.pick.on", { type: "button", "aria-pressed": "true", onclick: () => { if (!on.delete(i)) on.add(i); b.classList.toggle("on", on.has(i)); b.setAttribute("aria-pressed", String(on.has(i))); count(); } }, el("span", {}, W.title(n), el("small", {}, "." + n.split(".").pop().toLowerCase())), el("i.tick", {}, icon("tick"))); return b; });
+    count(); return [el("h2", {}, `${all.length} games in this .zip`), el("p", {}, "They stay on this device and go nowhere else."), el("div.picks", {}, rows), go];
+  }).then(v => v || []);
+  async function add(files) {
+    if (busy || !files.length) return; busy = true; try { await addAll(files); } catch (x) { say(plain(x), 12000); } finally { busy = false; }
+  }
+  async function addAll(files) {
+    const fresh = [], old = [], wrong = []; let twice = 0, last = null, n = 0;
+    const got = async g => {
+      say(`Adding ${++n === 1 ? "your game" : n + " games"} ...`, 0); const { id, isNew } = await S.add(g); last = id; if (isNew) fresh.push(id); else twice++;
+      if (!isNew) return;
+      const ext = g.name.split(".").pop().toLowerCase(), o = await S.saved({ id, ext }) ? null : await S.oldSave(g.name).catch(() => null); if (o) old.push({ id, ext, name: g.name, o });
+    };
+    for (const f of files) try { wrong.push(...await NizbotOpen.some(f, pick, got)); } catch (x) { wrong.push((files.length > 1 ? f.name + ": " : "") + plain(x)); }
+    if (last) { games = await S.games(); front = games.find(g => g.id === (fresh[0] || last)) || null; kind = ""; shelf(); scrollTo(0, 0); S.keep(); }
+    let used = "";
+    // only a clear "Start fresh" leaves the old save out: taking it is a copy and breaks nothing
+    if (old.length && false !== await (old.length === 1 ? ask("There is a save for this name. Use it?", `${W.title(old[0].name)} was played here before. The old save stays where it is.`, "Start fresh", "Use it")
+      : ask(`There are saves for ${old.length} of these games. Use them?`, "They were played here before. The old saves stay where they are.", "Start fresh", "Use them"))) {
+      for (const x of old) { await S.adopt(x.id, x.ext, x.o); try { for (const k of Object.keys(localStorage)) if (k.endsWith("-" + x.name)) localStorage.setItem(k.slice(0, -x.name.length) + `${x.id}.${x.ext}`, localStorage.getItem(k)); } catch (y) { } }     // their settings too
+      used = old.length === 1 ? " Your old save is in." : " Your old saves are in.";
+    }
+    say(wrong.length ? wrong.slice(0, 3).join(" ") + (wrong.length > 3 ? ` And ${wrong.length - 3} more.` : "") : !last ? "" : fresh.length ? (fresh.length === 1 ? "Added." : fresh.length + " games added.") + used : "It is on your shelf already.", wrong.length ? 12000 : 4000);
+  }
+  file.onchange = () => add([...file.files]);
+  addEventListener("dragover", ev => ev.preventDefault()); addEventListener("drop", ev => { ev.preventDefault(); if (!document.documentElement.classList.contains("playing")) add([...ev.dataTransfer.files]); });
+
+  /* holding a game */
+  async function hold(g) {
+    const name = names.get(g.id), kept = g.played ? `.${g.ext}, ${W.played(g.played).replace(/^P/, "p")}` : `.${g.ext}, not played yet`;
+    const what = await sheet(close => [el("div.who", {}, face(g, name), el("div", {}, el("h2", {}, name), el("p", {}, kept))), main("play", g.played ? "Continue" : "Play", () => close("play")), line("pen", "Rename", () => close("name")), g.played ? line("save", "Delete the save, start over", () => close("save")) : null, line("bin", "Delete the game", () => close("game"), true)]);
+    if (what === "play") play(g);
+    if (what === "name") {
+      const field = el("input.name", { type: "text", value: name, maxLength: 120, "aria-label": "Name", autocomplete: "off", spellcheck: false, enterKeyHint: "done" });
+      const to = await sheet(close => { field.onkeydown = ev => { if (ev.key === "Enter") close(field.value); }; setTimeout(() => { field.focus(); field.select(); }, 50); return [el("h2", {}, "What shall it be called?"), field, el("div.pair", {}, el("button.quiet", { type: "button", onclick: () => close(null) }, "Cancel"), el("button.main", { type: "button", onclick: () => close(field.value) }, "Rename"))]; });
+      if (to && to.trim() && to.trim() !== name) { await S.rename(g.id, to); front = g; await load(); }
+    }
+    if (what === "save" && await ask("Delete the save?", `${name} begins from the very start. There is no way back.`, "Keep it", "Delete", true)) { await S.removeSave(g); await S.forget(g.id); front = g; await load(); say("The save is gone."); }
+    if (what === "game" && await ask(`Delete ${name}?`, "The game leaves this device. Its save stays: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); await load(); say("The game is gone, its save is still here."); }
+  }
+
+  /* playing */
+  let running = null;
+  async function play(g) {
+    if (running || !g) return; running = {}; const data = await S.file(g.id).catch(() => null);
+    if (!data) { running = null; say("This game cannot be read any more. Please add it again."); return; }
+    say("", 0); history.pushState("play", "");
+    const sys = system(g.ext), skin = look(); document.documentElement.dataset.nizbotSkin = skin; document.documentElement.classList.add("playing");
+    Object.assign(window, { EJS_player: "#game", EJS_core: CORE[sys] || "mgba", EJS_controlScheme: SCHEME[sys] || sys, EJS_pathtodata: "emulatorjs/data/", EJS_gameUrl: URL.createObjectURL(new Blob([data])), EJS_gameName: `${g.id}.${g.ext}`, EJS_startOnLoaded: !iphone, EJS_CacheLimit: 0, EJS_disableAutoLang: false, EJS_color: "#6e52f5",
+      EJS_Buttons: { exitEmulation: false }, EJS_defaultOptions: { "save-state-location": "browser" } });                      // Save State stays on this device
+    // .nes: the outer 8 dots left and right were hidden behind a TV's frame, and many games leave rubbish there. The menu shows them again
+    if (sys === "nes") Object.assign(window.EJS_defaultOptions, { "nestopia_overscan_h_left": "8", "nestopia_overscan_h_right": "8" });
+    // An iPhone lets sound begin only right after a tap: there EmulatorJS shows its own start key once more (EJS_startOnLoaded above)
+    // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
+    if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
+    window.EJS_onGameStart = async () => {
+      // put in by hand: 4.2.3 takes every key it does not know for a mistake, also the ones it calls custom
+      window.EJS_emulator.elements.menu.prepend(el("button.ejs_menu_button.nizbot-home", { type: "button", onclick: leave }, icon("shelf"), el("span.ejs_menu_text", {}, "My games")));
+      const was = await S.moment(g).catch(() => null), order = was ? await NizbotKeep.goOn(window.EJS_emulator, was) : 1;
+      running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4 });
+    };
+    const s = el("script", { src: "emulatorjs/data/loader.js" });
+    s.onerror = () => { s.remove(); running = null; document.documentElement.classList.remove("playing"); history.back(); say("EmulatorJS is missing: run make_app.py as the read me says and open the folder it writes.", 0); }; document.body.append(s);
+  }
+  // back to the shelf: the moment is kept, then the page starts anew, because the engine cannot be started twice
+  let leaving = false;
+  async function leave() {
+    if (leaving) return; leaving = true; document.documentElement.classList.add("leaving");
+    if (running && running.keep) await Promise.race([running.keep.stop(), new Promise(r => setTimeout(r, 4000))]);
+    if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload();
+  }
+  addEventListener("popstate", () => { if (shut) shut.byBack(); else if (leaving) location.reload(); else if (running) leave(); });
+  if (history.state) history.replaceState(null, "");                                   // reloaded in the middle of a game or a sheet
+
+  /* behind the small key */
+  const LOOKS = [["", "Glass", "#1a1530", "#6e52f5"], ["candy", "Candy", "#ffb8d2", "#7a2450"], ["neon", "Neon", "#0b0618", "#2de2ff"]];
+  const look = to => { try { if (to !== undefined) localStorage.setItem("nizbot-skin", to); return localStorage.getItem("nizbot-skin") || ""; } catch (x) { return to || ""; } };
+  let install = null; addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); install = ev; });
+  async function info() {
+    const sure = await S.keep(), looks = el("div.looks", {}, LOOKS.map(([k, n, a, b]) => { const i = el("i"); i.style.background = a; i.style.color = b; return el("button" + (look() === k ? ".on" : ""), { type: "button", "aria-pressed": String(look() === k), onclick: ev => { look(k); for (const x of looks.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, i, n); }));
+    const phone = install ? line("home", "Put Pocket on the home screen", async () => { const p = install; install = null; p.prompt(); }) : iphone && !standalone ? el("p", {}, "In Safari tap Share, then Add to Home Screen. Opened from there it has a shelf of its own, so add your games there.") : !standalone && matchMedia("(pointer: coarse)").matches ? el("p", {}, "In your browser's menu tap Add to Home screen. It then starts like an app, also without a network.") : null, links = document.getElementById("links").content.cloneNode(true);
+    root.replaceChildren(el("main.info", {}, el("header", {}, round("back", "Back to your games", () => history.back()), el("h1", {}, "Pocket")), el("h2", {}, "Look"), looks,
+      el("h2", {}, "Your saves"), el("p", {}, "Games and saves live only in this browser on this device. " + (sure ? "It has promised to keep them." : "It may clear them when room runs short.") + " Keep a copy somewhere safe."), line("out", "Save a copy", saveCopy), line("in", "Bring a copy back", () => { copy.value = ""; copy.click(); }),
+      phone && el("h2", {}, "On your phone"), phone, el("h2", {}, "About"), links));
+    scrollTo(0, 0); wheelNow = null; history.pushState("info", ""); const back = () => { if (history.state === "info" || history.state === "sheet") return; removeEventListener("popstate", back); load(); }; addEventListener("popstate", back);
+  }
+  async function saveCopy() {
+    try {
+      const d = new Date(), f = new File([await S.copyOut()], `NizBot-Pocket-saves-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.zip`, { type: "application/zip" });
+      if (iphone && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }).catch(x => { if (x.name !== "AbortError") throw x; }); return; }     // a home screen app there cannot download
+      const a = el("a", { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say("The copy is in your downloads.");
+    } catch (x) { say(plain(x)); }
+  }
+  copy.onchange = async () => {
+    if (!copy.files[0]) return;
+    try { const n = await S.copyIn(copy.files[0], list => ask(list.length === 1 ? `Replace the save of ${W.title(list[0])}?` : `Replace the saves of ${list.length} games?`, "There is another save here already. The one from the copy would take its place.", "Leave it", "Replace", true)); say(n ? `The saves of ${n} game${n === 1 ? " are" : "s are"} back.` : "Nothing had to be changed."); } catch (x) { say(plain(x)); }
+  };
+
+  document.documentElement.dataset.nizbotSkin = look();
+  load().catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
+  window.NizbotDoor = { add, load };
+})();

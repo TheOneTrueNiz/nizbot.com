@@ -7,11 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>NizBot Pocket</title>
-<meta name="description" content="Play your own .gb, .gbc, .gba and .nes files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta name="description" content="Play your own .gb, .gbc, .gba, .nes and .sms files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NizBot">
 <meta property="og:title" content="NizBot Pocket">
-<meta property="og:description" content="Play your own .gb, .gbc, .gba and .nes files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta property="og:description" content="Play your own .gb, .gbc, .gba, .nes and .sms files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
 <meta property="og:url" content="https://nizbot.com/pocket/">
 <link rel="canonical" href="https://nizbot.com/pocket/">
 <meta property="og:image" content="https://nizbot.com/share/pocket.png">
@@ -21,77 +21,33 @@
 <meta property="og:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NizBot Pocket">
-<meta name="twitter:description" content="Play your own .gb, .gbc, .gba and .nes files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta name="twitter:description" content="Play your own .gb, .gbc, .gba, .nes and .sms files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
 <meta name="twitter:image" content="https://nizbot.com/share/pocket.png">
 <meta name="twitter:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
 <link rel="icon" href="icon.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0a0910">
-<link rel="stylesheet" href="nizbot-touch.css">
-<style>
-  html, body { margin: 0; height: 100%; background: #0a0910; color: #eeebf9; font: 16px/1.5 system-ui, sans-serif; }
-  main { box-sizing: border-box; max-width: 30rem; margin: 0 auto; padding: 2rem 1.25rem; }
-  h1 { font-size: 1.5rem; margin: 0; }
-  label, select, input, button { display: block; font: inherit; }
-  label { margin-top: 1.25rem; }
-  select, input[type=file], button { box-sizing: border-box; width: 100%; min-height: 48px; margin-top: .35rem; padding: .6rem; border: 1px solid #6e52f5; border-radius: 12px; background: #1b1532; color: inherit; }
-  button { margin-top: 1.25rem; } button[hidden] { display: none; }
-  small { display: block; margin-top: 1.5rem; color: #b4aed0; } a { color: #b9a8ff; }
-  #player { position: fixed; inset: 0; display: none; } .playing #player { display: block; } .playing main { display: none; }
-</style>
+<link rel="stylesheet" href="nizbot-touch.css"><link rel="stylesheet" href="nizbot-door.css">
 <script src="nizbot-touch.js"></script>
 <script src="nizbot-open.js"></script>
 </head>
 <body>
-<main>
-  <h1>NizBot Pocket</h1>
-  By <a href="/">NizBot</a>. Play your own .gb, .gbc, .gba and .nes files, also from a .zip, with keys made for thumbs.
-  <label>Your own game file (.gb, .gbc, .gba, .nes or .zip)<input id="file" type="file"></label>
-  <label>Look<select id="skin"><option value="">Glass</option><option value="candy">Candy</option><option value="neon">Neon</option></select></label>
-  <button id="install" hidden>Put it on my home screen</button>
-  <p id="note" role="status"></p>
-  <p>To keep it on your phone like an app: on Android use the button here or <i>Add to Home screen</i> in Chrome's menu; on iPhone open it in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>. After that it also starts without a network.</p>
-  <div id="games"></div>
-  <small>The file is read in this browser and sent nowhere. No game comes with this page: use only games you own and may copy.
+<div id="door"></div>
+<p id="note" role="status"></p>
+<input id="file" type="file" multiple aria-label="Your own game files"><input id="copy" type="file" aria-label="A copy of your saves">
+<template id="links"><small>By <a href="/">NizBot</a>. Play your own .gb, .gbc, .gba, .nes and .sms files, also from a .zip, with keys made for thumbs.
+  The files are read in this browser and sent nowhere. No game comes with this page: use only games you own and may copy.
   Free software, GPL-3.0-or-later, no warranty: <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/LICENSE">license</a>, <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket">read me and source</a>.
-  Runs on EmulatorJS (GPL-3.0) with the cores mGBA (MPL-2.0) and Nestopia (GPL-2.0-or-later): <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/THIRD-PARTY.md">all parts and their source</a>.</small>
-</main>
+  Runs on EmulatorJS (GPL-3.0) with the cores mGBA (MPL-2.0), Nestopia and SMS Plus GX (both GPL-2.0-or-later): <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/THIRD-PARTY.md">all parts and their source</a>.</small></template>
 <div id="player"><div id="game"></div></div>
 <script>
   // EmulatorJS looks for updates on its own server when it runs on localhost; this page asks nobody. And its menu may only
-  // offer the two cores that are here.
-  document.addEventListener("load", () => { if (typeof EmulatorJS === "function") Object.assign(EmulatorJS.prototype, { checkForUpdates() {}, getCores: () => ({ gba: ["mgba"], nes: ["nestopia"] }) }); }, true);
+  // offer the cores that are here.
+  document.addEventListener("load", () => { if (typeof EmulatorJS === "function") Object.assign(EmulatorJS.prototype, { checkForUpdates() {}, getCores: () => ({ gba: ["mgba"], nes: ["nestopia"], segaMS: ["smsplus"] }) }); }, true);
   // a browser may refuse to keep the screen awake; the core does not expect a no, and nothing depends on it
   addEventListener("unhandledrejection", ev => { if (ev.reason && ev.reason.name === "NotAllowedError" && /wake lock/i.test(ev.reason.message)) ev.preventDefault(); });
-  const file = document.getElementById("file"), skin = document.getElementById("skin"), note = document.getElementById("note"), games = document.getElementById("games");
-  let turn = 0;                                          // a newer choice makes an older one that is still being read worthless
-  const pick = names => new Promise(done => {
-    note.textContent = "There are several games in this .zip. Which one?";
-    games.replaceChildren(...names.map((n, i) => { const b = document.createElement("button"); b.textContent = n; b.onclick = () => { games.replaceChildren(); note.textContent = ""; done(i); }; return b; }));
-  });
-  file.onchange = async () => {
-    const f = file.files[0], mine = ++turn; games.replaceChildren(); note.textContent = ""; if (!f) return;
-    let g; try { g = await NizbotOpen(f, pick); } catch (x) { if (mine === turn) note.textContent = x.plain ? x.message : "This file cannot be read."; return; }
-    if (!g || mine !== turn) return;
-    file.disabled = true;
-    document.documentElement.dataset.nizbotSkin = skin.value;
-    window.EJS_player = "#game"; window.EJS_core = g.system === "nes" ? "nestopia" : "mgba"; window.EJS_controlScheme = g.system; window.EJS_pathtodata = "emulatorjs/data/";
-    window.EJS_gameUrl = URL.createObjectURL(new Blob([g.data])); window.EJS_gameName = g.name;   // the name keeps saves apart
-    window.EJS_CacheLimit = 0; window.EJS_disableAutoLang = false; window.EJS_color = "#6e52f5";
-    window.EJS_defaultOptions = { "save-state-location": "browser" };                                    // Save State stays on this phone
-    // .nes: the outer 8 dots left and right were hidden behind a TV's frame, and many games leave rubbish there. The menu shows them again
-    if (g.system === "nes") Object.assign(window.EJS_defaultOptions, { "nestopia_overscan_h_left": "8", "nestopia_overscan_h_right": "8" });
-    // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
-    if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
-    const s = document.createElement("script"); s.src = "emulatorjs/data/loader.js";
-    s.onload = () => document.documentElement.classList.add("playing");
-    s.onerror = () => { s.remove(); file.disabled = false; note.textContent = "EmulatorJS is missing: run make_app.py as the read me says and open the folder it writes."; };
-    document.body.append(s);
-  };
   // on the home screen, and without a network: only where the browser allows it (https, or this computer itself)
   if (window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register("sw.js").catch(() => {});
-  const install = document.getElementById("install"); let ask = null;
-  addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); ask = ev; install.hidden = false; });
-  install.onclick = () => { if (ask) ask.prompt(); ask = null; install.hidden = true; };
 </script>
+<script src="nizbot-store.js"></script><script src="nizbot-words.js"></script><script src="nizbot-keep.js"></script><script src="nizbot-door.js"></script>
 </body>
 </html>

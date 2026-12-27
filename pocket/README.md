@@ -1,19 +1,23 @@
 # NizBot Pocket
 
-A free touch pad for playing older games (`.gb`, `.gbc`, `.gba`, `.nes`) in a phone's browser.
+A shelf and a free touch pad for playing your own older games (`.gb`, `.gbc`, `.gba`, `.nes`, `.sms`) in a phone's browser.
 By **NizBot**. Source: <https://github.com/NotYourAverageAutomaton/nizbot-pocket>
 
-It is a layer, not an emulator: one script and one style sheet that sit on top of
+It is a layer, not an emulator: a front door and a touch pad that sit on top of
 [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) 4.2.3 and replace its phone controls. What you get:
 
 - Keys you can hit: every one is at least 44 px, none sits on the picture, upright or on its side.
 - Slide your thumb: left to right on the cross, or from B to A, without lifting. Between B and A both are held.
 - No stuck keys when you turn the phone, open the menu or switch apps.
 - The page does not zoom or scroll while you play, and the menu stays open until you are done with it.
-- Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose one.
+- Your games stay on a shelf, each with a picture of the place where you stopped. **Continue** goes on right there.
+- Hold a game to rename or delete it, or to start over.
+- **Save a copy** puts all your saves into one plain `.zip`, and brings them back.
+- Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose which.
 - Three looks: glass, candy, neon.
 
-**There is no game, BIOS or emulator in this repository**, and the example page talks only to the server it came from.
+**There is no game and no BIOS in this repository.** One core is in it, because nobody else builds it this way: SMS Plus GX for
+`.sms`, with its recipe and our changes in `core-sms`. The other parts are fetched. And the example page talks only to the server it came from.
 
 ## Try it (about 5 minutes)
 
@@ -34,7 +38,7 @@ files instead. That is fine.
 
 Put the folder `app` on any web server with **https**. Then:
 
-- **Android:** open the page in Chrome and tap **Put it on my home screen**, or use *Add to Home screen* in Chrome's menu.
+- **Android:** open the page in Chrome and tap the small key at the top, then **Put Pocket on the home screen**, or use *Add to Home screen* in Chrome's menu.
 - **iPhone:** open it in Safari, tap *Share*, then *Add to Home Screen*.
 
 It then starts like an app, also without a network. There is no store, no account and no tracking. Over plain `http` the
@@ -42,15 +46,18 @@ player works too, but the phone cannot keep it for offline use.
 
 ## Add your own game
 
-Tap **Your own game file**, choose a `.gb`, `.gbc`, `.gba` or `.nes` file, or a `.zip` with one inside, then tap **Start Game**. The file is read inside your
-browser and sent nowhere. Use only games you own and are allowed to copy where you live, or games whose makers give them
+Tap **Add your first game** (later the **+**), choose one or more `.gb`, `.gbc`, `.gba`, `.nes` or `.sms` files, or a `.zip` with some inside,
+then tap **Play**. The files are kept inside your browser and sent nowhere. Use only games you own and are allowed to copy where you live, or games whose makers give them
 away. We do not supply games, do not link to any, and cannot help you find one. Please do not attach any to a report.
 
 No game at hand? `python3 test/make_test_rom.py test.gb` writes a small home-made test cartridge: the cross moves a
-square, A beeps, B inverts the screen. `make_test_gba.py` and `make_test_nes.py` do the same for the other two.
+square, A beeps, B inverts the screen. `make_test_gba.py`, `make_test_nes.py` and `make_test_sms.py` do the same for the others.
 
-Your progress: **Save State** and **Load State** in the menu keep one state per game name in this browser. A game's own
-saves are kept too. Clearing the browser's data for the page deletes both.
+Your progress is kept in this browser in three ways: the game's own save; **Save State** and **Load State** in the menu, one per game;
+and the last moment, taken when you leave the game or the phone hides it, and every half minute. A game is known by its checksum, not by its name.
+Deleting a game leaves its saves: add it again and you go on. Clearing the browser's data for the page deletes everything, so **save a copy** now and then.
+
+**Coming from version 0.5 or older?** Add your games again. The page finds the saves of that name and asks whether to use them; the old ones are copied, never changed.
 
 ## Put it on your own page
 
@@ -66,9 +73,25 @@ To keep Save State in the browser and not as a download, also set
 `EJS_defaultOptions = { "save-state-location": "browser", "virtual-gamepad": "enabled" }` (the second one shows the keys on
 tablets too) and give each game an `EJS_gameName`.
 
+(The shelf, `nizbot-door.js` with `-store`, `-words`, `-keep` and `-open`, belongs to this page and is not needed for that.)
+
+## Build the `.sms` core yourself
+
+`core-sms/smsplus-wasm.data` and `smsplus-legacy-wasm.data` are the only finished programs in this repository. With Docker, in
+the folder of this read me (about 5 minutes, about 2 GB for the tools):
+
+```sh
+docker build -t nizbot-sms-core core-sms
+mkdir out && chmod 777 out
+docker run --rm --cap-drop ALL -v "$PWD/out:/out" nizbot-sms-core
+```
+
+The two files in `out` must be the same, byte for byte, as the two in `core-sms`; ours were built twice and came out equal.
+`core-sms/sms-free-sound.patch` shows everything we changed.
+
 ## Good to know
 
-- Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems only. Other versions and systems are not tested.
+- Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems, plus `.sms` files on this page. Other versions and systems are not tested.
 - Tested in Chrome's phone mode at 360x640, 390x844 and 844x390. Needs a browser from 2023 or later
   (Chrome 105, Safari 16.4, Firefox 121). Reports from real phones are welcome.
 - A `.zip` may be 64 MB, a game 32 MB. Zips with a password and packed files inside a zip are refused, in plain words.

@@ -1,7 +1,7 @@
 {
   "name": "NizBot Pocket",
   "short_name": "NizBot Pocket",
-  "description": "A touch pad and player for your own .gb, .gbc, .gba and .nes files, also from a .zip. No game inside.",
+  "description": "A touch pad and player for your own .gb, .gbc, .gba, .nes and .sms files, also from a .zip. No game inside.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

@@ -3,7 +3,7 @@
    checked against the file's real size, unpacking stops at the promised size, and only the last part of a name is used.
    What counts is what is in the file, not what it is called. */
 window.NizbotOpen = (() => {
-  const MB = 1 << 20, MAX_GAME = 32 * MB, MAX_ZIP = 64 * MB, MAX_ENTRIES = 2000, GAME = /\.(gb[ac]?|nes)$/i;
+  const MB = 1 << 20, MAX_GAME = 32 * MB, MAX_ZIP = 64 * MB, MAX_ENTRIES = 2000, GAME = /\.(gb[ac]?|nes|sms)$/i;
   const no = text => { throw Object.assign(new Error(text), { plain: true }); };       // plain = a sentence for the player
   const starts = (b, ...v) => v.every((x, i) => b[i] === x);
   const isZip = b => starts(b, 0x50, 0x4B, 3, 4) || starts(b, 0x50, 0x4B, 5, 6);
@@ -28,7 +28,7 @@ window.NizbotOpen = (() => {
     return out;
   }
 
-  function list(b) {                                                                   // the games in a zip, from the list at its end
+  function list(b, want = GAME) {                                                      // the games (or what is wanted) in a zip, from the list at its end
     const v = new DataView(b.buffer, b.byteOffset, b.length), broken = "This .zip is damaged or not a plain .zip.";
     let end = b.length - 22; const stop = Math.max(0, end - 65535);
     while (end >= stop && !(v.getUint32(end, true) === 0x06054B50 && end + 22 + v.getUint16(end + 20, true) === b.length)) end--;
@@ -42,7 +42,7 @@ window.NizbotOpen = (() => {
       const n = v.getUint16(at + 28, true), next = at + 46 + n + v.getUint16(at + 30, true) + v.getUint16(at + 32, true);
       if (next > end) no(broken);
       const path = new TextDecoder().decode(b.subarray(at + 46, at + 46 + n)), name = plainName(path);
-      if (GAME.test(name) && !path.startsWith("__MACOSX/")) games.push({ name, flags: v.getUint16(at + 8, true), method: v.getUint16(at + 10, true), crc: v.getUint32(at + 16, true),
+      if (want.test(name) && !path.startsWith("__MACOSX/")) games.push({ name, flags: v.getUint16(at + 8, true), method: v.getUint16(at + 10, true), crc: v.getUint32(at + 16, true),
         packed: v.getUint32(at + 20, true), size: v.getUint32(at + 24, true), from: v.getUint32(at + 42, true), end });
       at = next;
     }
@@ -68,20 +68,26 @@ window.NizbotOpen = (() => {
     if (isPacked(b)) no("There is another packed file inside. Please unpack it first.");
     if (/\.nes$/i.test(name)) { if (b.length < 16 + 8192 || !starts(b, 0x4E, 0x45, 0x53, 0x1A)) no("This .nes file is damaged or not a game."); return "nes"; }
     if (/\.gba$/i.test(name)) { if (b.length < 0xC0 || b[3] !== 0xEA || b[0xB2] !== 0x96) no("This .gba file is damaged or not a game."); return "gba"; }
+    if (/\.sms$/i.test(name)) { if (b.length < 8192) no("This .sms file is damaged or not a game."); return "sms"; }
     if (b.length < 0x150) no("This file is too small to be a game.");
     return "gb";
   }
-  /* file: from the file field. pick(names): asked only when there are several games, gives back the number of one, or -1. */
-  return async (file, pick) => {
-    const zipped = isZip(new Uint8Array(await file.slice(0, 4).arrayBuffer()));
-    if (!zipped && !GAME.test(file.name)) no("Please choose a file that ends in .gb, .gbc, .gba, .nes or .zip.");
+  /* file: from the file field. pick(names): asked only when a .zip holds several games, gives back the numbers of the wanted ones.
+     got(game): called for each game as soon as it is read, so that never more than one is held in memory. Gives back what went wrong. */
+  const some = async (file, pick, got) => {
+    const zipped = isZip(new Uint8Array(await file.slice(0, 4).arrayBuffer())), wrong = [];
+    if (!zipped && !GAME.test(file.name)) no("Please choose a file that ends in .gb, .gbc, .gba, .nes, .sms or .zip.");
     if (file.size > (zipped ? MAX_ZIP : MAX_GAME)) no(zipped ? "This .zip is too large. Please unpack it and choose one game." : "This file is too large for a game.");
-    let b = new Uint8Array(await file.arrayBuffer()), name = file.name;
-    if (zipped) {
-      const games = list(b); if (!games.length) no("There is no .gb, .gbc, .gba or .nes file in this .zip.");
-      const i = games.length === 1 ? 0 : await pick(games.map(g => g.name)); if (!games[i]) return null;
-      name = games[i].name; b = await take(b, games[i]);
+    const b = new Uint8Array(await file.arrayBuffer()); if (!zipped) { await got({ name: file.name, system: check(file.name, b), data: b }); return wrong; }
+    const games = list(b); if (!games.length) no("There is no .gb, .gbc, .gba, .nes or .sms file in this .zip.");
+    for (const i of games.length === 1 ? [0] : await pick(games.map(g => g.name))) {
+      const g = games[i]; if (!g) continue;
+      try { const data = await take(b, g); await got({ name: g.name, system: check(g.name, data), data }); } catch (x) { if (!x.plain || games.length === 1) throw x; wrong.push(g.name + ": " + x.message); }
     }
-    return { name, system: check(name, b), data: b };
+    return wrong;
   };
+  const open = async (file, pick) => {                                                 // just one: the game, or null
+    let one = null; const wrong = await some(file, async names => [await pick(names)], g => { one = g; }); if (!one && wrong.length) no(wrong[0].slice(wrong[0].indexOf(": ") + 2)); return one;
+  };
+  return Object.assign(open, { some, isZip, list, take, crc32, no });                       // for the saves in nizbot-store.js: the same checks
 })();

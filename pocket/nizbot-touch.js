@@ -1,6 +1,6 @@
 /* NizBot Pocket: touch keys for EmulatorJS 4.2.3 - by NizBot.
    SPDX-License-Identifier: GPL-3.0-or-later
-   Load it (with nizbot-touch.css) before EmulatorJS's loader.js. For the "gb", "gba" and "nes" systems. Without a touch screen it
+   Load it (with nizbot-touch.css) before EmulatorJS's loader.js. For the "gb", "gba" and "nes" systems, and for .sms on the "nes" pad. Without a touch screen it
    does one thing: it keeps the game's own save from being lost. One rule keeps keys from sticking: on every touch event the set of held keys is worked out again from
    the fingers that are on the glass, and only the difference is sent to the emulator. */
 (() => {
@@ -71,7 +71,8 @@
 
   function attach(em) {
     e = em; pad = e.virtualGamepad; const parent = e.elements.parent, o = { capture: true, passive: false };
-    parent.classList.add("nizbot-on"); parent.dataset.nizbotSystem = e.getControlScheme();
+    parent.classList.add("nizbot-on"); const sms = e.getCore() === "smsplus"; parent.dataset.nizbotSystem = sms ? "sms" : e.getControlScheme();
+    if (sms) for (const [c, t] of [["b_b", "1"], ["b_a", "2"], ["b_start", "Pause"]]) pad.querySelector("." + c).textContent = t;   // plays with the "nes" pad
     for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"]) { pad.addEventListener(type, onPad, o); parent.addEventListener(type, onParent, o); }
     e.elements.menu.addEventListener("click", ev => { const b = ev.target.closest(".ejs_menu_button"); if (b && b.parentElement === e.elements.menu) e.menu.close(); });
     e.menu.close();                                 // EmulatorJS opens it for 3 s at every start
@@ -88,5 +89,5 @@
     em.gameManager.FS.unmount = () => {};
     if (coarse()) attach(em);
   }, 200);
-  window.NizbotTouch = { version: "0.4.1", held: () => [...want] };
+  window.NizbotTouch = { version: "0.6.0", held: () => [...want] };
 })();
