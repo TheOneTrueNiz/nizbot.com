@@ -12,6 +12,7 @@ It is a layer, not an emulator: a front door and a touch pad that sit on top of
 - The page does not zoom or scroll while you play, and the menu stays open until you are done with it.
 - Your games stay on a shelf, each with a picture of the place where you stopped. **Continue** goes on right there.
 - Hold a game to rename or delete it, or to start over.
+- **Fast** and **Slow** stay on after a short tap (Fast: twice, four times, off), or work while you hold them. Keys come in three sizes.
 - **Save a copy** puts all your saves into one plain `.zip`, and brings them back.
 - Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose which.
 - Four handhelds to choose from, all our own: Robot, Glass, Brass, Walnut.
@@ -96,7 +97,6 @@ The two files in `out` must be the same, byte for byte, as the two in `core-sms`
 - Tested in Chrome's phone mode at 360x640, 390x844 and 844x390. Needs a browser from 2023 or later
   (Chrome 105, Safari 16.4, Firefox 121). Reports from real phones are welcome.
 - A `.zip` may be 64 MB, a game 32 MB. Zips with a password and packed files inside a zip are refused, in plain words.
-- **Fast** and **Slow** work for as long as you hold them.
 
 ## Something is wrong?
 

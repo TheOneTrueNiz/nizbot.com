@@ -116,3 +116,7 @@
 .ejs_parent.nizbot-on .ejs_context_menu li { padding: 0 11px; }
 .ejs_parent.nizbot-on .ejs_context_menu li a { display: grid; place-items: center; min-height: 44px; }
 @container (orientation: landscape) { .ejs_parent.nizbot-on .ejs_menu_bar { grid-template-columns: repeat(4, 1fr); } }
+
+/* Fast or Slow is on and stays: lit like a pressed key, with its number */
+.ejs_parent.nizbot-on .nizbot-lit { background: var(--ny-on) !important; border-color: var(--ny-on-edge) !important; color: #fff !important; }
+.ejs_parent.nizbot-on [data-speed]::after { content: attr(data-speed); position: absolute; top: -7px; right: -9px; min-width: 22px; padding: 0 4px; border-radius: 10px; background: #fff; color: #1a1040; font: 700 13px/20px system-ui, sans-serif; text-shadow: none; box-shadow: 0 1px 4px #0008; pointer-events: none; }

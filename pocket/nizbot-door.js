@@ -4,7 +4,7 @@
   const APP = window.NizbotApp || null;                                                // the Android app: the page lies inside it, and it can write a file
   const S = NizbotStore, W = NizbotWords, root = document.getElementById("door"), standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone === true;
   const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), still = matchMedia("(prefers-reduced-motion: reduce)");
-  const ICON = { back: '<path d="M15 5l-7 7 7 7"/>', out: '<path d="M12 4v11M8 11l4 4 4-4M5 19h14"/>', in: '<path d="M12 15V4M8 8l4-4 4 4M5 19h14"/>', home: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 9v6M9 12h6"/>', page: '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>', shelf: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 14h16M4 18h16"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M5 7h14M5 12h14M5 17h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', save: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
+  const ICON = { back: '<path d="M15 5l-7 7 7 7"/>', out: '<path d="M12 4v11M8 11l4 4 4-4M5 19h14"/>', in: '<path d="M12 15V4M8 8l4-4 4 4M5 19h14"/>', home: '<path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 9v6M9 12h6"/>', page: '<path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/>', shelf: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 14h16M4 18h16"/>', play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M5 7h14M5 12h14M5 17h9"/>', pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', save: '<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', cross: '<path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/>', two: '<circle cx="7.5" cy="15.5" r="4"/><circle cx="16.5" cy="8.5" r="4"/>', fast: '<path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/>', lines: '<path d="M5 7h14M5 12h14M5 17h14"/>' };
   const CORE = { nes: "nestopia", sms: "smsplus" }, SCHEME = { sms: "nes" }, system = ext => ext === "gbc" ? "gb" : ext;
 
   // el("button.main", { onclick }, ...children): text children become text, nothing is ever parsed
@@ -142,13 +142,20 @@
     if (what === "game" && await ask(`Delete ${name}?`, "The game leaves this device. Its save stays: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); await load(); say("The game is gone, its save is still here."); }
   }
 
+  /* once before the very first game, and later behind the small key */
+  const HOW = [["cross", "Slide your thumb across the cross. No need to lift it."], ["two", "Roll your thumb from B to A: both are pressed on the way."], ["fast", "Tap the two arrows: twice as fast, once more: four times, once more: normal. Or hold them for a moment."], ["lines", "The three lines open the menu. My games brings you back here."], ["tick", "Your place is kept by itself. Continue goes on right there."]];
+  const how = last => sheet(close => [el("h2", {}, "How to play"), el("div.how", {}, HOW.map(([k, t]) => el("p", {}, icon(k), el("span", {}, t)))), main(last === "Play" ? "play" : null, last, () => close(true))]);
+  const keep = (key, to) => { try { if (to !== undefined) localStorage.setItem(key, to); return localStorage.getItem(key) || ""; } catch (x) { return to || ""; } };
+
   /* playing */
   let running = null;
   async function play(g) {
-    if (running || !g) return; running = {}; const data = await S.file(g.id).catch(() => null);
+    if (running || !g) return;
+    if (!keep("nizbot-how") && matchMedia("(pointer: coarse)").matches) { keep("nizbot-how", "1"); if (!await how("Play")) return; }     // closed without Play: the shelf again, and it is not shown twice
+    running = {}; const data = await S.file(g.id).catch(() => null);
     if (!data) { running = null; say("This game cannot be read any more. Please add it again."); return; }
     say("", 0); history.pushState("play", "");
-    const sys = system(g.ext), skin = look(); document.documentElement.dataset.nizbotSkin = skin; document.documentElement.classList.add("playing");
+    const sys = system(g.ext), skin = look(); document.documentElement.dataset.nizbotSkin = skin; document.documentElement.dataset.nizbotKeys = keep("nizbot-keys"); document.documentElement.classList.add("playing");
     Object.assign(window, { EJS_player: "#game", EJS_core: CORE[sys] || "mgba", EJS_controlScheme: SCHEME[sys] || sys, EJS_pathtodata: "emulatorjs/data/", EJS_gameUrl: URL.createObjectURL(new Blob([data])), EJS_gameName: `${g.id}.${g.ext}`, EJS_startOnLoaded: !iphone, EJS_CacheLimit: 0, EJS_disableAutoLang: false, EJS_color: "#6e52f5",
       EJS_Buttons: { exitEmulation: false }, EJS_defaultOptions: { "save-state-location": "browser" } });                      // Save State stays on this device
     // .nes: the outer 8 dots left and right were hidden behind a TV's frame, and many games leave rubbish there. The menu shows them again
@@ -183,6 +190,7 @@
     const sure = await S.keep(), looks = el("div.looks", {}, LOOKS.map(([k, n]) => el("button" + (look() === k ? ".on" : ""), { type: "button", "aria-pressed": String(look() === k), onclick: ev => { look(k); for (const x of looks.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, el("img", { src: `look-${k.slice(5)}.webp`, alt: "", width: 336, height: 155 }), n)));
     const phone = APP ? null : install ? line("home", "Put Pocket on the home screen", async () => { const p = install; install = null; p.prompt(); }) : iphone && !standalone ? el("p", {}, "In Safari tap Share, then Add to Home Screen. Opened from there it has a shelf of its own, so add your games there.") : !standalone && matchMedia("(pointer: coarse)").matches ? el("p", {}, "In your browser's menu tap Add to Home screen. It then starts like an app, also without a network.") : null, links = document.getElementById("links").content.cloneNode(true);
     root.replaceChildren(el("main.info", {}, el("header", {}, round("back", "Back to your games", () => history.back()), el("h1", {}, "Pocket")), el("h2", {}, "Look"), looks,
+      el("h2", {}, "Keys"), el("div.sizes", {}, [["small", "Small"], ["", "Normal"], ["large", "Large"]].map(([k, n]) => el("button" + (keep("nizbot-keys") === k ? ".on" : ""), { type: "button", "aria-pressed": String(keep("nizbot-keys") === k), onclick: ev => { keep("nizbot-keys", k); for (const x of ev.currentTarget.parentElement.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, n))), el("p", {}, "Large keys grow as far as your screen has room."), line("page", "How to play", () => how("Good")),
       el("h2", {}, "Your saves"), el("p", {}, APP ? "Games and saves live only in this app on this device. Removing the app removes them. Keep a copy somewhere safe." : "Games and saves live only in this browser on this device. " + (sure ? "It has promised to keep them." : "It may clear them when room runs short.") + " Keep a copy somewhere safe."), line("out", "Save a copy", saveCopy), line("in", "Bring a copy back", () => { copy.value = ""; copy.click(); }),
       phone && el("h2", {}, "On your phone"), phone, el("h2", {}, "About"), links));
     scrollTo(0, 0); wheelNow = null; history.pushState("info", ""); const back = () => { if (history.state === "info" || history.state === "sheet") return; removeEventListener("popstate", back); load(); }; addEventListener("popstate", back);
