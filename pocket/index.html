@@ -7,6 +7,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>NizBot Pocket</title>
+<meta name="description" content="Play your own .gb, .gbc, .gba and .nes files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NizBot">
+<meta property="og:title" content="NizBot Pocket">
+<meta property="og:description" content="Play your own .gb, .gbc, .gba and .nes files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta property="og:url" content="https://nizbot.com/pocket/">
+<link rel="canonical" href="https://nizbot.com/pocket/">
+<meta property="og:image" content="https://nizbot.com/share/pocket.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NizBot Pocket">
+<meta name="twitter:description" content="Play your own .gb, .gbc, .gba and .nes files on your phone, also from a .zip, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta name="twitter:image" content="https://nizbot.com/share/pocket.png">
+<meta name="twitter:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
 <link rel="icon" href="icon.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0a0910">
 <link rel="stylesheet" href="nizbot-touch.css">
@@ -27,15 +44,16 @@
 <body>
 <main>
   <h1>NizBot Pocket</h1>
-  By NizBot. Play your own .gb, .gbc, .gba and .nes files, also from a .zip, with keys made for thumbs.
+  By <a href="/">NizBot</a>. Play your own .gb, .gbc, .gba and .nes files, also from a .zip, with keys made for thumbs.
   <label>Your own game file (.gb, .gbc, .gba, .nes or .zip)<input id="file" type="file"></label>
   <label>Look<select id="skin"><option value="">Glass</option><option value="candy">Candy</option><option value="neon">Neon</option></select></label>
   <button id="install" hidden>Put it on my home screen</button>
   <p id="note" role="status"></p>
+  <p>To keep it on your phone like an app: on Android use the button here or <i>Add to Home screen</i> in Chrome's menu; on iPhone open it in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>. After that it also starts without a network.</p>
   <div id="games"></div>
   <small>The file is read in this browser and sent nowhere. No game comes with this page: use only games you own and may copy.
-  Free software, GPL-3.0-or-later, no warranty: <a href="LICENSE">license</a>, <a href="README.md">read me and source</a>.
-  Runs on EmulatorJS (GPL-3.0) with the cores mGBA (MPL-2.0) and Nestopia (GPL-2.0-or-later): <a href="THIRD-PARTY.md">all parts and their source</a>.</small>
+  Free software, GPL-3.0-or-later, no warranty: <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/LICENSE">license</a>, <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket">read me and source</a>.
+  Runs on EmulatorJS (GPL-3.0) with the cores mGBA (MPL-2.0) and Nestopia (GPL-2.0-or-later): <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/THIRD-PARTY.md">all parts and their source</a>.</small>
 </main>
 <div id="player"><div id="game"></div></div>
 <script>
