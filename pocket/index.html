@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- NizBot Pocket, the page. SPDX-License-Identifier: GPL-3.0-or-later
+     The content rule below lets this page talk to nobody but the server it came from. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>NizBot Pocket</title>
+<meta name="description" content="Play your own .gb and .gbc files on your phone, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NizBot">
+<meta property="og:title" content="NizBot Pocket">
+<meta property="og:description" content="Play your own .gb and .gbc files on your phone, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta property="og:url" content="https://nizbot.com/pocket/">
+<link rel="canonical" href="https://nizbot.com/pocket/">
+<meta property="og:image" content="https://nizbot.com/share/pocket.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NizBot Pocket">
+<meta name="twitter:description" content="Play your own .gb and .gbc files on your phone, with keys made for thumbs. Free, works without a network, no account, no game inside.">
+<meta name="twitter:image" content="https://nizbot.com/share/pocket.png">
+<meta name="twitter:image:alt" content="NizBot Pocket on a phone: the picture above, a cross and two round keys below, on black.">
+<link rel="icon" href="icon.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0a0910">
+<link rel="stylesheet" href="nizbot-touch.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0910; color: #eeebf9; font: 16px/1.5 system-ui, sans-serif; }
+  main { box-sizing: border-box; max-width: 30rem; margin: 0 auto; padding: 2rem 1.25rem; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  label, select, input, button { display: block; font: inherit; }
+  label { margin-top: 1.25rem; }
+  select, input[type=file], button { box-sizing: border-box; width: 100%; min-height: 48px; margin-top: .35rem; padding: .6rem; border: 1px solid #6e52f5; border-radius: 12px; background: #1b1532; color: inherit; }
+  button { margin-top: 1.25rem; } button[hidden] { display: none; }
+  small { display: block; margin-top: 1.5rem; color: #b4aed0; } a { color: #b9a8ff; }
+  #player { position: fixed; inset: 0; display: none; } .playing #player { display: block; } .playing main { display: none; }
+</style>
+<script src="nizbot-touch.js"></script>
+</head>
+<body>
+<main>
+  <h1>NizBot Pocket</h1>
+  By <a href="/">NizBot</a>. Play your own .gb and .gbc files with keys made for thumbs.
+  <label>Your own game file (.gb or .gbc)<input id="file" type="file"></label>
+  <label>Look<select id="skin"><option value="">Glass</option><option value="candy">Candy</option><option value="neon">Neon</option></select></label>
+  <button id="install" hidden>Put it on my home screen</button>
+  <p id="note" role="status"></p>
+  <p>To keep it on your phone like an app: on Android use the button here or <i>Add to Home screen</i> in Chrome's menu; on iPhone open it in Safari, tap <i>Share</i>, then <i>Add to Home Screen</i>. After that it also starts without a network.</p>
+  <small>The file is read in this browser and sent nowhere. No game comes with this page: use only games you own and may copy.
+  Free software, GPL-3.0-or-later, no warranty: <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/LICENSE">license</a>, <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket">read me and source</a>.
+  Runs on EmulatorJS (GPL-3.0) with the mGBA core (MPL-2.0): <a href="https://github.com/NotYourAverageAutomaton/nizbot-pocket/blob/main/THIRD-PARTY.md">all parts and their source</a>.</small>
+</main>
+<div id="player"><div id="game"></div></div>
+<script>
+  // EmulatorJS looks for updates on its own server when it runs on localhost; this page asks nobody.
+  document.addEventListener("load", () => { if (typeof EmulatorJS === "function") EmulatorJS.prototype.checkForUpdates = () => {}; }, true);
+  const file = document.getElementById("file"), skin = document.getElementById("skin"), note = document.getElementById("note");
+  file.onchange = () => {
+    const f = file.files[0]; if (!f) return;
+    if (!/\.gbc?$/i.test(f.name)) { note.textContent = "Please choose a file that ends in .gb or .gbc."; return; }
+    document.documentElement.dataset.nizbotSkin = skin.value;
+    window.EJS_player = "#game"; window.EJS_core = "mgba"; window.EJS_controlScheme = "gb"; window.EJS_pathtodata = "emulatorjs/data/";
+    window.EJS_gameUrl = URL.createObjectURL(f); window.EJS_gameName = f.name;   // the name keeps saves apart
+    window.EJS_CacheLimit = 0; window.EJS_disableAutoLang = false; window.EJS_color = "#6e52f5";
+    window.EJS_defaultOptions = { "save-state-location": "browser" };                                    // Save State stays on this phone
+    const s = document.createElement("script"); s.src = "emulatorjs/data/loader.js";
+    s.onload = () => document.documentElement.classList.add("playing");
+    s.onerror = () => { s.remove(); note.textContent = "EmulatorJS is missing: run make_app.py as the read me says and open the folder it writes."; };
+    document.body.append(s);
+  };
+  // on the home screen, and without a network: only where the browser allows it (https, or this computer itself)
+  if (window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const install = document.getElementById("install"); let ask = null;
+  addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); ask = ev; install.hidden = false; });
+  install.onclick = () => { if (ask) ask.prompt(); ask = null; install.hidden = true; };
+</script>
+</body>
+</html>
