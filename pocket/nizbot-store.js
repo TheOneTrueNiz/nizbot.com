@@ -46,9 +46,22 @@ window.NizbotStore = (() => {
     }).catch(x => { if (x && x.name === "QuotaExceededError") no("There is no room left for this game on this device."); throw x; });
     return { id, isNew };
   }
+  /* A game that comes with Pocket: its place is fixed, so a new version of its file finds the save of the one before. What belongs to one file only,
+     the last moment and a saved state, goes first: loaded into another version it would break the game. True = something new is on the shelf. */
+  async function house(h, data) {
+    const g = await use(ours, "games", "readonly", s => done(s.get(h.id))); if (g && g.house >= h.version) return false;
+    if (g) {
+      await use(ours, "moments", "readwrite", async s => { s.delete(h.id); });
+      await use(states, "states", "readwrite", async s => { const k = `${h.id}.${g.ext}.state`; s.delete(k); s.put((await done(s.get("?EJS_KEYS!")) || []).filter(x => x !== k), "?EJS_KEYS!"); });
+    } else for (const id of h.was || []) { const s = await readSrm(srm(ext(h.name), id)); if (s) { await adopt(h.id, ext(h.name), { srm: s }); break; } }
+    await use(ours, ["games", "files"], "readwrite", async (games, files) => {
+      games.put({ added: Date.now(), played: 0, name: h.name, ...g, id: h.id, ext: ext(h.name), size: data.length, house: h.version }, h.id); files.put(data.slice().buffer, h.id);
+    });
+    return true;
+  }
   const change = (id, f) => use(ours, "games", "readwrite", async s => { const g = await done(s.get(id)); if (g) s.put(f(g), id); });
-  async function games() {                                                             // last played first, then last added
-    const all = await use(ours, "games", "readonly", s => done(s.getAll())); return all.sort((a, b) => b.played - a.played || b.added - a.added);
+  async function games() {                                                             // last played or added first: a game just put here stands in front, also after closing
+    const all = await use(ours, "games", "readonly", s => done(s.getAll())); return all.sort((a, b) => Math.max(b.played, b.added) - Math.max(a.played, a.added));
   }
   const removeSave = async g => {
     await use(cartridge, "FILE_DATA", "readwrite", async s => { s.delete(srm(g.ext, g.id)); });
@@ -79,13 +92,13 @@ window.NizbotStore = (() => {
      moment is old and is not used, so it can never roll a newer save back. */
   const mark = async g => { const s = await readSrm(srm(g.ext, g.id)); return s ? `${s.length}:${crc32(s)}` : "none"; };
   async function leave(g, state, picture) {
-    const m = { state: new Uint8Array(state).buffer, save: await mark(g), at: Date.now() };
+    const m = state && { state: new Uint8Array(state).buffer, save: await mark(g), at: Date.now(), house: g.house };                        // without a state: only the picture
     await use(ours, ["moments", "shots", "games"], "readwrite", async (moments, shots, all) => {
-      moments.put(m, g.id); if (picture) shots.put(new Uint8Array(picture).buffer, g.id);
-      const x = await done(all.get(g.id)); if (x) all.put({ ...x, played: m.at }, g.id);
+      if (m) moments.put(m, g.id); if (picture) shots.put(new Uint8Array(picture).buffer, g.id);
+      const x = await done(all.get(g.id)); if (x && m) all.put({ ...x, played: m.at }, g.id);
     });
   }
-  async function moment(g) { const m = await use(ours, "moments", "readonly", s => done(s.get(g.id))); return m && m.save === await mark(g) ? new Uint8Array(m.state) : null; }
+  async function moment(g) { const m = await use(ours, "moments", "readonly", s => done(s.get(g.id))); return m && m.house === g.house && m.save === await mark(g) ? new Uint8Array(m.state) : null; }
 
   /* "Save a copy": every save in one plain .zip, and back in. Inside: CHECKSUM.srm, CHECKSUM.EXT.state and names.json. */
   function zip(files) {
@@ -129,6 +142,6 @@ window.NizbotStore = (() => {
     return count.size;
   }
   const keep = async () => { try { return await navigator.storage.persisted() || await navigator.storage.persist(); } catch (x) { return false; } };   // may the browser clear this when room runs short?
-  return { add, games, file: id => use(ours, "files", "readonly", s => done(s.get(id))).then(u8), picture: id => use(ours, "shots", "readonly", s => done(s.get(id))).then(u8),
+  return { add, house, games, file: id => use(ours, "files", "readonly", s => done(s.get(id))).then(u8), picture: id => use(ours, "shots", "readonly", s => done(s.get(id))).then(u8),
            rename: (id, name) => change(id, g => ({ ...g, name: String(name).trim().slice(0, 120) || g.name })), removeGame, removeSave, forget, saved, oldSave, oldOnes, adopt, leave, moment, copyOut, copyIn, keep };
 })();

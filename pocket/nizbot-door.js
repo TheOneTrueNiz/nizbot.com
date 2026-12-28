@@ -87,6 +87,16 @@
   }
   addEventListener("resize", () => { if (wheelNow && wheelNow.isConnected) wheelNow.start(); });
   async function load() { games = await S.games(); shelf(); }
+  /* games that come with Pocket: put on the shelf once, renewed when their file is; one that was deleted stays away until it is asked back */
+  const gone = to => { const l = keep("nizbot-house-gone").split(" ").filter(Boolean); if (to) keep("nizbot-house-gone", to(l).join(" ")); return l; };
+  async function house() {
+    let fresh = false; const have = new Map((await S.games()).map(g => [g.id, g]));
+    for (const h of window.NizbotHouse || []) try {
+      if (gone().includes(h.id) || have.has(h.id) && have.get(h.id).house >= h.version) continue;
+      const r = await fetch(h.file); if (r.ok) fresh = await S.house(h, new Uint8Array(await r.arrayBuffer())) || fresh;
+    } catch (x) { console.warn("NizBot Pocket: a game of the house could not be put on the shelf.", x); }           // next time
+    if (fresh && !running) await load();
+  }
 
   let tryHere = false;
   async function empty() {
@@ -139,7 +149,7 @@
       if (to && to.trim() && to.trim() !== name) { await S.rename(g.id, to); front = g; await load(); }
     }
     if (what === "save" && await ask("Delete the save?", `${name} begins from the very start. There is no way back.`, "Keep it", "Delete", true)) { await S.removeSave(g); await S.forget(g.id); front = g; await load(); say("The save is gone."); }
-    if (what === "game" && await ask(`Delete ${name}?`, "The game leaves this device. Its save stays: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); await load(); say("The game is gone, its save is still here."); }
+    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save stays: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
   }
 
   /* once before the very first game, and later behind the small key */
@@ -154,6 +164,10 @@
     if (!keep("nizbot-how") && matchMedia("(pointer: coarse)").matches) { keep("nizbot-how", "1"); if (!await how("Play")) return; }     // closed without Play: the shelf again, and it is not shown twice
     running = {}; const data = await S.file(g.id).catch(() => null);
     if (!data) { running = null; say("This game cannot be read any more. Please add it again."); return; }
+    // the engines may follow later (sw.js): without a network, and without the one this game needs, the player would only say "error"
+    if (!APP && !navigator.onLine && window.caches && !await caches.match(new URL(`emulatorjs/data/cores/${CORE[system(g.ext)] || "mgba"}-legacy-wasm.data`, document.baseURI).href).catch(() => true)) {
+      running = null; say("This kind of game has not been loaded onto this device yet. Please start it once with a network, then it works without one.", 10000); return;
+    }
     say("", 0); history.pushState("play", "");
     const sys = system(g.ext), skin = look(); document.documentElement.dataset.nizbotSkin = skin; document.documentElement.dataset.nizbotKeys = keep("nizbot-keys"); document.documentElement.classList.add("playing");
     Object.assign(window, { EJS_player: "#game", EJS_core: CORE[sys] || "mgba", EJS_controlScheme: SCHEME[sys] || sys, EJS_pathtodata: "emulatorjs/data/", EJS_gameUrl: URL.createObjectURL(new Blob([data])), EJS_gameName: `${g.id}.${g.ext}`, EJS_startOnLoaded: !iphone, EJS_CacheLimit: 0, EJS_disableAutoLang: false, EJS_color: "#6e52f5",
@@ -196,6 +210,7 @@
     root.replaceChildren(el("main.info", {}, el("header", {}, round("back", "Back to your games", () => history.back()), el("h1", {}, "Pocket")), el("h2", {}, "Look"), looks,
       el("h2", {}, "Picture"), three("nizbot-picture", [["", "Plain"], ["Lines", "Lines"], ["CRT", "CRT"]]), el("p", {}, "Lines and CRT look like an old screen. Where a game is drawn too small for them, it stays plain."),
       el("h2", {}, "Keys"), three("nizbot-keys", [["small", "Small"], ["", "Normal"], ["large", "Large"]]), el("p", {}, "Large keys grow as far as your screen has room."), line("page", "How to play", () => how("Good")),
+      ...(window.NizbotHouse || []).filter(h => gone().includes(h.id)).map(h => line("in", `Put ${W.title(h.name)} back on the shelf`, async () => { gone(l => l.filter(x => x !== h.id)); await house(); history.back(); })),
       el("h2", {}, "Your saves"), el("p", {}, APP ? "Games and saves live only in this app on this device. Removing the app removes them. Keep a copy somewhere safe." : "Games and saves live only in this browser on this device. " + (sure ? "It has promised to keep them." : "It may clear them when room runs short.") + " Keep a copy somewhere safe."), line("out", "Save a copy", saveCopy), line("in", "Bring a copy back", () => { copy.value = ""; copy.click(); }),
       phone && el("h2", {}, "On your phone"), phone, el("h2", {}, "About"), links));
     scrollTo(0, 0); wheelNow = null; history.pushState("info", ""); const back = () => { if (history.state === "info" || history.state === "sheet") return; removeEventListener("popstate", back); load(); }; addEventListener("popstate", back);
@@ -226,6 +241,6 @@
   }).catch(() => {});
 
   document.documentElement.dataset.nizbotSkin = look();
-  load().catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
+  load().then(house).catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
   window.NizbotDoor = { add, load, saved: good => say(good ? "The copy is saved." : "The copy could not be saved there. Please try another place.") };
 })();

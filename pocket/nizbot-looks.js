@@ -63,15 +63,15 @@ void main() {
       const go = () => {
         const n = parseFloat(getComputedStyle(p).getPropertyValue("--lines")) || 160, dots = devicePixelRatio || 1;
         let to = emu.canvas.getBoundingClientRect().height * dots / n >= 3 ? want : "Plain";
-        if (given.includes(to)) to = given.includes("Plain") ? "Disabled" : "Plain";
-        p.style.setProperty("--fine", Math.min(4, dots)); p.classList.toggle("nizbot-fine", dots > 1 && to !== "Disabled");
+        if (given.includes(to)) to = given.includes("Plain") ? "disabled" : "Plain";
+        p.style.setProperty("--fine", Math.min(4, dots)); p.classList.toggle("nizbot-fine", dots > 1 && to !== "disabled");
         if (now !== to) emu.changeSettingOption("shader", now = to);
       };
       go(); addEventListener("resize", () => setTimeout(go, 400));
       const g = emu.gameManager; let f = 0, t = 0;
       const look = setInterval(() => {
         const a = g.getFrameNum(), b = performance.now(), rate = (a - f) / (b - t) * 1000, still = document.hidden || emu.paused || emu.isSlowMotion || b - t > 1500; f = a; t = b;
-        if (still || now === "Disabled") { low = 0; return; }
+        if (still || now === "disabled") { low = 0; return; }
         low = rate < 47 ? low + 1 : 0;                                              // not 52: European games run at 50 by nature
         if (low < 4) return;                                                        // four seconds in a row, none of them paused, hidden or slowed by hand
         low = 0; given = slow([...given.filter(Boolean), now].join(" ")); if (now !== "Plain") tell("This look is too much for this phone here. The game keeps its speed with the plain picture."); go();

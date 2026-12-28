@@ -46,7 +46,8 @@ Put the folder `app` on any web server with **https**. Then:
 - **iPhone:** open it in Safari, tap *Share*, then *Add to Home Screen*.
 
 It then starts like an app, also without a network. The engines for the other kinds of games
-follow in the background; until one is here, the first game that needs it loads it. A new version loads only what changed, goes on after a
+follow in the background; until one is here, the first game that needs it loads it, and without a network
+that game says so instead of starting. A new version loads only what changed, goes on after a
 cut, and is used from the next opening or when you tap "A new version is ready". There is no store, no account and no tracking. Over plain `http` the
 player works too, but the phone cannot keep it for offline use.
 

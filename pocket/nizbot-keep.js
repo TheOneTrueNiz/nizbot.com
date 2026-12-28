@@ -22,7 +22,8 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   const hidden = () => { if (document.hidden) now(); }, first = setTimeout(look, 4e3);
   const tick = setInterval(async () => { if (runs() && Date.now() - last > 25e3) { await look(); now(); } }, 5e3);
   document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", now);
-  return { now, async stop() { await look(); await now(); over = true; clearInterval(tick); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
+  // leaving: the moment first, just as it was at the tap; the picture for the tile after it, it can be missed
+  return { now, async stop() { await now(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { }); over = true; clearInterval(tick); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
 };
 /* Goes on at a kept moment. A core says "fine" to the order in any case, may carry it out some pictures later, and in the first second not at
    all (measured: SMS Plus GX). So this looks for itself: of the bytes in which the game as it began and the kept moment differ, clearly more
