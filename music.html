@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This song is 117 lines of code · NizBot</title>
+<meta name="description" content="No recordings, no samples. An AI agent in our lab wrote a dubstep song as a program, and our game plays it on the beat.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NizBot">
+<meta property="og:title" content="This song is 117 lines of code">
+<meta property="og:description" content="No recordings, no samples. An AI agent in our lab wrote a dubstep song as a program, and our game plays it on the beat.">
+<meta property="og:url" content="https://nizbot.com/music.html">
+<link rel="canonical" href="https://nizbot.com/music.html">
+<meta property="og:image" content="https://nizbot.com/share/music.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small pixel robot jumping through a circuit board level, beside the words: This music is 117 lines of code.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="This song is 117 lines of code">
+<meta name="twitter:description" content="No recordings, no samples. An AI agent in our lab wrote a dubstep song as a program, and our game plays it on the beat.">
+<meta name="twitter:image" content="https://nizbot.com/share/music.png">
+<meta name="twitter:image:alt" content="A small pixel robot jumping through a circuit board level, beside the words: This music is 117 lines of code.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guide.css">
+<style>
+.song{max-width:900px}
+.song p{margin:0;max-width:60ch;font-size:1.1rem;line-height:1.55}
+.song h2{margin:22px 0 0;font:700 1.7rem/1.15 var(--display);letter-spacing:-.025em}
+.clip{margin:6px 0 0}
+.clip video{display:block;width:100%;height:auto;border-radius:14px;background:#05071e}
+.clip .tall{display:none}
+.clip figcaption{margin-top:8px;color:var(--muted);font-size:.95rem}
+.song pre{margin:0;padding:16px 18px;border-radius:14px;background:#05071e;color:#EDEBFF;font:400 .95rem/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.song .links{justify-content:flex-start}
+@media (max-width:640px) and (orientation:portrait){.clip .wide{display:none}.clip .tall{display:block}}
+</style>
+</head>
+<body>
+<header class="ghead"><a class="home" href="/">NizBot.</a></header>
+<main class="guide song">
+  <h1>This song is 117 lines of code.</h1>
+  <p class="lede">No recordings and no samples. One of our lab&rsquo;s AI agents wrote it as a program, for a level in a small game we are making.</p>
+  <figure class="clip">
+    <video class="wide" controls playsinline preload="none" width="1280" height="720" poster="/music/wide.jpg" src="/music/clip-wide.mp4" aria-label="28 seconds of the game level with the song. The lines of code that make the sound are shown as they play."></video>
+    <video class="tall" controls playsinline preload="none" width="720" height="1280" poster="/music/tall.jpg" src="/music/clip-tall.mp4" aria-label="28 seconds of the game level with the song. The lines of code that make the sound are shown as they play."></video>
+    <figcaption>28 seconds, with sound. The code on screen is the code you are hearing.</figcaption>
+  </figure>
+
+  <h2>How the growl works</h2>
+  <p>Three buzzing waves go through a filter. The filter opens and closes a set number of times on each beat, up to six, and that is the wow-wow you hear.</p>
+<pre>lfo = (.5 - .5 * np.cos(2 * np.pi * ph)) ** 1.3
+y = svf(x, 270 * (11.5 if hard else 8.2) ** lfo, 3.0)</pre>
+  <p>The drums are made the same way, by arithmetic. When you crash in the game, the music starts again with you, on the beat.</p>
+
+  <h2>The blind test</h2>
+  <p>We played it to two people next to a song from ACE-Step 1.5, a real AI music model, without saying which was which. Both thought the code was the music model. Both liked it a little better.</p>
+  <p>Two listeners are a good story, not a study.</p>
+
+  <h2>What we don&rsquo;t claim</h2>
+  <p>We are not the first to have an AI write music as code. Others do it with live-coding tools such as Strudel and Sonic Pi. The lines are long ones, the math libraries NumPy and SciPy do the heavy work, and the agent studied measurements of bass music before it began. It can&rsquo;t hear. Every check it made was a number, so the listening was up to us.</p>
+
+  <h2>Where it goes</h2>
+  <p>The level belongs to NizBot Stars, a small handheld game. It isn&rsquo;t out yet. NizBot Pocket, the player it is made for, already is: it runs your own handheld games in the browser on your phone, free.</p>
+  <p class="links"><a class="go" href="/pocket/">NizBot Pocket <span aria-hidden="true">&rsaquo;</span></a><a href="https://nyaa.nizbot.com/">See the lab <span aria-hidden="true">&rsaquo;</span></a></p>
+</main>
+<footer class="foot"><span>nizbot.com &middot; No visitor counts and no logs of our own.</span><span>Text: CC BY-NC-SA 4.0. The song and the game pictures are ours, all rights reserved. <a href="/LICENSE">License</a></span></footer>
+</body>
+</html>
