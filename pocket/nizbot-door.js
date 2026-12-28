@@ -186,6 +186,8 @@
     } finally { asking = false; }
     if (running) return;
     running = {}; const data = await S.file(g.id).catch(() => null);
+    // where to go on is read now, before the engine is there: once it starts it writes its store anew, and for a moment the save is missing in it. unread: not the same as "no place"
+    let was = null, unread = false; try { was = await S.moment(g); } catch (x) { unread = true; }
     if (!data) { running = null; say("This game cannot be read any more. Please add it again."); return; }
     // the engines may follow later (sw.js): without a network, and without the one this game needs, the player would only say "error"
     if (!APP && !navigator.onLine && window.caches && !await caches.match(new URL(`emulatorjs/data/cores/${CORE[system(g.ext)] || "mgba"}-legacy-wasm.data`, document.baseURI).href).catch(() => true)) {
@@ -201,14 +203,25 @@
     // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
     if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
     // the engine writes "Fast-Forward." and the like over the game; our own sign on the key says it already
-    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, was = p.getRetroArchCfg; p.getRetroArchCfg = function () { return was.call(this) + 'video_font_enable = "false"\n' + (/^gbc?$/.test(g.ext) ? 'aspect_ratio_index = "21"\n' : ""); }; };      // 21: square dots. mGBA reports 8:7 for a .gb, which left bars above and below
+    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, was = p.getRetroArchCfg;
+      /* The engine writes its save folder back to the store by itself, and takes what is missing in the folder for deleted. It did so while it was still reading the folder in:
+         saves of all games went out of the store for some milliseconds, and for good if the page ended just then (found by Plumb). So: no writing back while it reads,
+         and it never takes anything out; only Pocket deletes a save, when you say so. Not readable, four times: the game does not start, else it would begin without its save and write over it. */
+      p.mountFileSystems = function () { return new Promise(done => {
+        const F = this.FS, I = F.filesystems.IDBFS; this.mkdir("/data"); this.mkdir("/data/saves"); I.removeRemoteEntry = (store, path, ok) => ok(null);
+        // one spoiled save of another game, or a folder nobody wrote down, must not close all games: it stays in the store as it is and is left out here. Only this game's own has to be readable
+        const lay = I.storeLocalEntry; I.storeLocalEntry = (path, entry, ok) => { try { F.mkdirTree(path.slice(0, path.lastIndexOf("/"))); } catch (x) { } lay(path, entry, x => ok(x && path.endsWith(`/${g.id}.srm`) ? x : null)); };
+        const m = F.mount(I, { autoPersist: true }, "/data/saves").mount; m.idbPersistState = "reading";
+        const read = left => F.syncfs(true, x => { if (!x) { m.idbPersistState = 0; done(); } else if (left) setTimeout(read, 300, left - 1); else { console.warn("NizBot Pocket: the saves could not be read.", x); if (running) running.unread = true; this.EJS.failedToStart = true; } }); read(3);
+      }); };
+      p.getRetroArchCfg = function () { return was.call(this) + 'video_font_enable = "false"\n' + (/^gbc?$/.test(g.ext) ? 'aspect_ratio_index = "21"\n' : ""); }; };      // 21: square dots. mGBA reports 8:7 for a .gb, which left bars above and below
     window.EJS_onGameStart = async () => {
       NizbotLooks.use(window.EJS_emulator, sys, keep("nizbot-picture") || "Plain", text => { const n = document.getElementById("note"); n.classList.add("inplay"); say(text, 8000); setTimeout(() => n.classList.remove("inplay"), 8000); });
       // put in by hand: 4.2.3 takes every key it does not know for a mistake, also the ones it calls custom
       window.EJS_emulator.elements.menu.prepend(el("button.ejs_menu_button.nizbot-home", { type: "button", onclick: leave }, icon("shelf"), el("span.ejs_menu_text", {}, "My games")));
       if (note) try { running.replay = R.start(window.EJS_emulator, g.id, note.sum, note.save); } catch (x) { console.warn("NizBot Pocket: the keys are not noted.", x); }
       running.ready = (async () => {
-        const was = await S.moment(g).catch(() => null), order = was ? await NizbotKeep.goOn(window.EJS_emulator, was).catch(() => 0) : 1;
+        const order = unread ? 0 : was ? await NizbotKeep.goOn(window.EJS_emulator, was).catch(() => 0) : 1;
         running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4 });
       })();
       await running.ready;
@@ -223,7 +236,7 @@
     while (running && !leaving && !(here() && here().started)) {
       await new Promise(r => setTimeout(r, 300)); const e = here(), broken = bad || e && e.failedToStart, late = Date.now() - since > 15000 && !document.querySelector(".ejs_start_button");
       if (!(broken || late) || document.getElementById("stuck")) continue;
-      document.body.append(el("div", { id: "stuck", role: "alert" }, el("p", {}, broken ? "This game could not be started. A part of the player did not arrive: with a network it works again." : "This takes long. The network may be slow."), main("shelf", "My games", () => { leaving = left = true; if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload(); })));
+      document.body.append(el("div", { id: "stuck", role: "alert" }, el("p", {}, running.unread ? "Your saves could not be read just now, so the game was not started. Nothing is lost. Please try again." : broken ? "This game could not be started. A part of the player did not arrive: with a network it works again." : "This takes long. The network may be slow."), main("shelf", "My games", () => { leaving = left = true; if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload(); })));
     }
     removeEventListener("unhandledrejection", lost); removeEventListener("error", lost); const box = document.getElementById("stuck"); if (box && !leaving) box.remove();
   }

@@ -108,15 +108,17 @@ window.NizbotStore = (() => {
 
   /* The last moment: where "Continue" goes on. It remembers the cartridge save it was made with; if that one has changed since, the
      moment is old and is not used, so it can never roll a newer save back. */
-  const mark = async g => { const s = await readSrm(srm(g.ext, g.id)); return s ? `${s.length}:${crc32(s)}` : "none"; };
+  /* had: what the save was when last looked at. The engine takes it out of its store and puts it back some milliseconds later (seen by Claude: 11):
+     so where there was one, "none" is only believed after a fifth of a second. */
+  const mark = async (g, had = "none") => { let s = await readSrm(srm(g.ext, g.id)); for (let i = 0; !s && had !== "none" && i < 8; i++) { await new Promise(r => setTimeout(r, 25)); s = await readSrm(srm(g.ext, g.id)); } return s ? `${s.length}:${crc32(s)}` : "none"; };
   async function leave(g, state, picture) {
-    const m = state && { state: new Uint8Array(state).buffer, save: await mark(g), at: Date.now(), house: g.house };                        // without a state: only the picture
+    const had = state && await use(ours, "moments", "readonly", s => done(s.get(g.id))), m = state && { state: new Uint8Array(state).buffer, save: await mark(g, had?.save), at: Date.now(), house: g.house };                        // without a state: only the picture
     await use(ours, ["moments", "shots", "games"], "readwrite", async (moments, shots, all) => {
       if (m) moments.put(m, g.id); if (picture) shots.put(new Uint8Array(picture).buffer, g.id);
       const x = await done(all.get(g.id)); if (x && m) all.put({ ...x, played: m.at }, g.id);
     });
   }
-  async function moment(g, whole) { const m = await use(ours, "moments", "readonly", s => done(s.get(g.id))); return m && m.house === g.house && m.save === await mark(g) ? whole ? m : new Uint8Array(m.state) : null; }
+  async function moment(g, whole) { const m = await use(ours, "moments", "readonly", s => done(s.get(g.id))); return m && m.house === g.house && m.save === await mark(g, m.save) ? whole ? m : new Uint8Array(m.state) : null; }
   /* Everybody who has something worth keeping: the shelf, and games that were deleted while their saves stayed. */
   async function owners() {
     const all = await games(), have = new Set(all.map(g => g.id)), put = (id, g) => { if (/^[0-9a-f]{32}$/.test(id) && !have.has(id)) { have.add(id); all.push({ id, ...g }); } };
