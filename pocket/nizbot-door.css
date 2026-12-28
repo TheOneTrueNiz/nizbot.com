@@ -52,7 +52,7 @@
 
 /* the carousel: one game large, its neighbors cut off at both sides. Moves only by the browser's own scrolling; the size of a card follows by transform. */
 .wheel { --cw: min(77vw, 330px); --ch: min(calc(100vh - 384px), 440px); position: relative; padding-top: calc(70px + var(--t)); background: radial-gradient(90% 60% at 50% 34%, var(--c, #35236e), #0a091000 100%); }
-.kinds { display: flex; justify-content: center; gap: 6px; padding: 0 12px 18px; } .kinds button { min-width: 56px; min-height: 44px; padding: 0 14px; border-radius: 22px; font-size: 15px; font-weight: 600; color: var(--soft); } .kinds .on { background: #ffffff21; color: #fff; }
+.kinds { display: flex; justify-content: center; gap: clamp(2px, 1.5vw, 6px); padding: 0 12px 18px; } .kinds button { min-width: clamp(44px, 14.3vw, 56px); min-height: 44px; padding: 0 clamp(5px, 2.2vw, 14px); border-radius: 22px; font-size: 15px; font-weight: 600; color: var(--soft); } .kinds .on { background: #ffffff21; color: #fff; }
 .turn { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 calc((100vw - var(--cw)) / 2) 44px; margin-bottom: -44px; } .turn::-webkit-scrollbar { display: none; }
 .card { flex: none; width: var(--cw); height: max(var(--ch), 190px); scroll-snap-align: center; scroll-snap-stop: always; transform: scale(var(--s, .86)); opacity: var(--o, .55); } .card .face { height: 100%; border-radius: 26px; box-shadow: 0 18px 44px #000b; } .card .face::after { border-radius: 26px; }
 .card .drawn { font-size: 40px; padding: 24px; text-align: left; } .card .drawn i { font-size: 16px; }
@@ -60,7 +60,7 @@
 .mix .wheel { --ch: min(34vh, 290px); --cw: min(80vw, 330px); } .mix .under { padding: 16px var(--edge) 4px; } .mix .under p { margin-bottom: 14px; } .mix .under small { display: none; }
 @media (prefers-reduced-motion: reduce) { .card { transform: none; opacity: 1; padding: 0 6px; } .tile, .main { transition: none; transform: none !important; } }
 @media (orientation: landscape) and (max-height: 560px) {
-  .wheel, .mix .wheel { --cw: 250px; --ch: 190px; padding-top: 62px; } .kinds { position: absolute; z-index: 4; top: 12px; left: 180px; right: 180px; padding: 0; }
+  .wheel, .mix .wheel { --cw: 250px; --ch: 190px; padding-top: 62px; } .kinds { position: absolute; z-index: 4; top: 12px; left: 180px; right: 180px; padding: 0; gap: 2px; } .kinds button { min-width: 44px; padding: 0 clamp(5px, 1.2vw, 14px); }
   .under, .mix .under { display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; column-gap: 20px; max-width: 560px; margin: 0 auto; padding: 14px 0 12px; } .under h1 { font-size: 26px; } .under p, .mix .under p { margin: 2px 0 0; grid-row: 2; } .under .main { width: 180px; grid-row: 1 / 3; grid-column: 2; min-height: 50px; } .under small { display: none; }
 }
 .quiet2 { background: #ffffff1a; color: var(--ink); box-shadow: none; } .pair .main { min-height: 54px; }

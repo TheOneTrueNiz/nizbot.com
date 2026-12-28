@@ -35,15 +35,34 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
         await new Promise(r => setTimeout(r, 16));
       }
       const w = waiting; waiting = null; if (!w || over || going) return;                // left meanwhile: the newest save and the place before the load are kept
-      m.functions.saveSaveFiles(); m.FS.writeFile(WAIT, w.data); other(); load(WAIT, ...w.rest); setTimeout(() => { if (!waiting) try { m.FS.unlink(WAIT); } catch (x) { } }, 5000);
+      if (w.go) return w.go(w);
+      m.functions.saveSaveFiles(); m.FS.writeFile(WAIT, w.data); other(); load(WAIT, ...w.rest); const from = m.getFrameNum(), gone = setInterval(() => {      // by pictures, not by the clock: the engine reads it in the next one, and a pause may lie before that
+        const n = m.getFrameNum(); if (!over && n >= from && n - from < 60) return; clearInterval(gone); if (!waiting && !looping) try { m.FS.unlink(WAIT); } catch (x) { }
+      }, 1000);
     } finally { looping = false; }
   }
   if (load) m.functions.loadState = (name, ...rest) => {
     let data = null; if (/^(gbc?|gba)$/.test(game.ext) && !over && !going) try { data = m.FS.readFile(name); } catch (x) { }     // an empty slot: the engine says so itself, as ever
     if (!data) { waiting = null; other(); return load(name, ...rest); }
+    if (short) turn(0);                                                                // a load ends a short press that is still being made up for
     waiting = { data, rest, at: m.getFrameNum() }; if (!looping) later().catch(x => console.warn("NizBot Pocket: the state was not loaded.", x)); return 1;
   };
-  for (const name of ["restart", "toggleRewind"]) { const was = m.functions[name]; if (was) m.functions[name] = (...a) => { waiting = null; other(); if (name === "toggleRewind") back = !!a[0]; return was(...a); }; }
+  let short = 0;                                                                       // the end of a short press on rewinding; any other order takes its place
+  const reset = m.functions.restart, wind = m.functions.toggleRewind, turn = on => { clearInterval(short); short = 0; other(); back = !!on; return wind(on); };
+  if (reset) m.functions.restart = (...a) => { waiting = null; if (back) turn(0); other(); return reset(...a); };
+  // rewinding waits like a load; a key let go before that is made up for afterwards, as long as it was held
+  if (wind) m.functions.toggleRewind = on => {
+    if (on && !back && /^(gbc?|gba)$/.test(game.ext) && !over && !going) {
+      waiting = { at: m.getFrameNum(), from: m.getFrameNum(), go: w => {
+        turn(1); if (!w.held) return; const n = m.getFrameNum();                       // by pictures: in the pause none go by, and nothing is held
+        short = setInterval(() => { const now = m.getFrameNum(); if (now < n || now - n >= w.held) turn(0); }, 16);
+      } };
+      if (!looping) later().catch(x => console.warn("NizBot Pocket: no rewinding.", x)); return;
+    }
+    if (!on && waiting && waiting.go) { waiting.held = Math.max(3, m.getFrameNum() - waiting.from); return; }
+    if (!on && !back) return;
+    if (!on) waiting = null; return turn(on);
+  };
   function mend(state, only) {
     try {
       const path = m.getSaveFilePath(), file = m.FS.readFile(path), inside = NizbotKeep.saveIn(state, game.ext, file.length); if (!inside) return;

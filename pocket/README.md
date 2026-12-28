@@ -100,9 +100,9 @@ there `md-loop.patch` is our change: it moves one loop, which makes the game run
 
 ## Notes for the makers of the game
 
-`nizbot-replay.js` can note which key was pressed at which picture, so that a game can be watched again later. It is **off**: it only ever asks for the
-cartridges whose SHA-256 stands in its list `BUILDS`, and that list is empty here. Where a build is named, Pocket asks before every single game, a red dot
-shows that it is noting, and a tap on the dot ends it. The notes stay on the phone until the player gives them away; no name, time or device is in them.
+`nizbot-replay.js` can note which key was pressed at which picture, so that a game can be watched again later. It only ever asks for the
+cartridges whose SHA-256 stands in its list `BUILDS`. One stands there: a test build of our own game NizBot Stars. With every other game it does nothing. Before
+every single game of that build Pocket asks first; a red dot shows that it is noting, and a tap on the dot ends it. The notes stay on the phone until the player gives them away; no name, time or device is in them.
 
 ## Good to know
 

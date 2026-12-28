@@ -88,11 +88,12 @@
   addEventListener("resize", () => { if (wheelNow && wheelNow.isConnected) wheelNow.start(); });
   async function load() { games = await S.games(); shelf(); const r = window.NizbotReplay.kept(); if (r && r.fresh) { window.NizbotReplay.seen(); await mine(); } }
   /* the noted keys of the last game: given to us by the player's own tap, kept, or deleted */
+  let gift = false;                                                                    // the next file the app reports as saved is the one with the keys
   async function mine() {
     const r = window.NizbotReplay.kept(); if (!r) return; const s = Math.round(r.pictures / 59.7275), long = s < 90 ? s + " seconds" : Math.round(s / 60) + " minutes";
     const what = await sheet(close => [el("h2", {}, "Your keys are noted"), el("p.asked", {}, `${long} of play, on this phone only. In it: which key at which picture, nothing about you.`), line("out", "Give it to us", () => close("give")), line("bin", "Delete it", () => close("bin"), true), el("button.quiet", { type: "button", onclick: () => close(null) }, "Later")]);
     if (what === "bin") { window.NizbotReplay.drop(); say("Deleted."); }
-    if (what === "give") { const f = window.NizbotReplay.file(); if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [f] }).catch(() => {}); else { const a = el("a", { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say("The file is in your downloads."); } }
+    if (what === "give") { gift = !!APP; const f = window.NizbotReplay.file(); if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [f] }).catch(() => {}); else { const a = el("a", { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); if (!APP) say("The file is in your downloads."); } }
   }
   /* games that come with Pocket: put on the shelf once, renewed when their file is; one that was deleted stays away until it is asked back */
   const gone = to => { const l = keep("nizbot-house-gone").split(" ").filter(Boolean); if (to) keep("nizbot-house-gone", to(l).join(" ")); return l; };
@@ -188,7 +189,7 @@
     running = {}; const data = await S.file(g.id).catch(() => null);
     // where to go on is read now, before the engine is there: once it starts it writes its store anew, and for a moment the save is missing in it. unread: not the same as "no place"
     let was = null, unread = false; try { was = await S.moment(g); } catch (x) { unread = true; }
-    if (!data) { running = null; say("This game cannot be read any more. Please add it again."); return; }
+    if (!data) { running = null; say("This game cannot be read anymore. Please add it again."); return; }
     // the engines may follow later (sw.js): without a network, and without the one this game needs, the player would only say "error"
     if (!APP && !navigator.onLine && window.caches && !await caches.match(new URL(`emulatorjs/data/cores/${CORE[system(g.ext)] || "mgba"}-legacy-wasm.data`, document.baseURI).href).catch(() => true)) {
       running = null; say("This kind of game has not been loaded onto this device yet. Please start it once with a network, then it works without one.", 10000); return;
@@ -271,7 +272,7 @@
   async function saveCopy() {
     try {
       const d = new Date(), f = new File([await S.copyOut()], `NizBot-Pocket-saves-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.zip`, { type: "application/zip" });
-      if (APP) { const b = new Uint8Array(await f.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); APP.save(f.name, btoa(s)); return; }     // it asks where, then calls saved()
+      if (APP) { const b = new Uint8Array(await f.arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); gift = false; APP.save(f.name, btoa(s)); return; }     // it asks where, then calls saved()
       if (iphone && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }).catch(x => { if (x.name !== "AbortError") throw x; }); return; }     // a home screen app there cannot download
       const a = el("a", { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say("The copy is in your downloads.");
     } catch (x) { say(plain(x)); }
@@ -298,5 +299,5 @@
 
   document.documentElement.dataset.nizbotSkin = look();
   load().then(() => { house().catch(x => console.warn("NizBot Pocket: the games of the house stay as they are.", x)); }).catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
-  window.NizbotDoor = { add, load, saved: good => say(good ? "The copy is saved." : "The copy could not be saved there. Please try another place.") };
+  window.NizbotDoor = { add, load, saved: good => { const g = gift; gift = false; say(good ? g ? "The file with your keys is saved. Nobody gets it until you send it." : "The copy is saved." : (g ? "The file" : "The copy") + " could not be saved there. Please try another place."); } };
 })();

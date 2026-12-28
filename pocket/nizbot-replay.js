@@ -26,7 +26,7 @@ window.NizbotReplay = (() => {
       const text = ["NIZBOT-KEYS 1", "game " + sum, `engine ${ENGINE} pocket-${window.NizbotTouch.version}`, "began switch-on", began, "ended " + why, "pictures " + last[0], ...s.map(x => `sum ${x[0]} ${x[1]}`), "changes " + l.length, ...l.map(x => `${x[0]} ${x[1]}`), "END", ""].join("\n");
       localStorage.setItem(PLACE, JSON.stringify({ id, text, pictures: last[0], fresh: true }));
     }
-    const fail = x => { console.warn("NizBot Pocket: the keys are not noted any more.", x); undo(); over = over || Promise.resolve(); drop(); sign.remove(); };      // the game goes on, the noting is gone
+    const fail = x => { console.warn("NizBot Pocket: the keys are not noted anymore.", x); undo(); over = over || Promise.resolve(); drop(); sign.remove(); };      // the game goes on, the noting is gone
     const back = []; const hook = (o, name, f) => { const was = o[name], own = Object.hasOwn(o, name); if (typeof was !== "function") return; o[name] = f(was); back.push(() => { if (own) o[name] = was; else delete o[name]; }); };
     const undo = () => { clearInterval(tick); for (const f of back.splice(0)) f(); m.screenshot = shot; };
     hook(m, "simulateInput", () => (player, key, value) => {
