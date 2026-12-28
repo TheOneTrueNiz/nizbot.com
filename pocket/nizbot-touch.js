@@ -41,7 +41,7 @@
   function pace(key, v) {
     const m = e.gameManager, b = pad.querySelector("." + PILL.find(p => p[1] === key)[0]);
     // off and on within one picture goes unnoticed, and the old speed stays (measured): so on comes a moment later
-    if (key === 27) { clearTimeout(soon); m.toggleFastForward(0); if (v) { m.setFastForwardRatio(v); soon = setTimeout(() => m.toggleFastForward(1), 80); } } else m.toggleSlowMotion(v ? 1 : 0);
+    if (key === 27) { clearTimeout(soon); m.toggleFastForward(0); if (v) { m.setFastForwardRatio(v); soon = setTimeout(() => m.toggleFastForward(1), 80); } } else { m.toggleSlowMotion(v ? 1 : 0); e.isSlowMotion = !!v; }      // the looks must know: slow by hand is not a slow phone
     b.classList.toggle("nizbot-lit", !!v); if (v && key === 27) b.dataset.speed = v + "\u00d7"; else delete b.dataset.speed;
   }
   function send(key, v) {
@@ -135,5 +135,5 @@
     em.gameManager.FS.unmount = () => {};
     if (coarse()) attach(em);
   }, 200);
-  window.NizbotTouch = { version: "0.11.0", held: () => [...want] };
+  window.NizbotTouch = { version: "0.12.0", held: () => [...want] };
 })();

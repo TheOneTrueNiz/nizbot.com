@@ -1,10 +1,10 @@
 /* NizBot Pocket: the front door. SPDX-License-Identifier: GPL-3.0-or-later. No font from outside, no picture of others: tiles show the player's own last picture. */
 :root { --bg: #0a0910; --up: #17132a; --line: #2c2450; --violet: #6e52f5; --light: #b9a8ff; --ink: #eeebf9; --soft: #a79fc9; --rose: #ff9bb3; --edge: 20px;
   --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); }
-:where(#door, .sheet), :where(#door, .sheet) * { box-sizing: border-box; } html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
-:where(#door, .sheet) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-:where(#door, .sheet) :is(button, input, a):focus-visible { outline: 3px solid var(--light); outline-offset: 3px; } :where(#door, .sheet) img { pointer-events: none; display: block; image-rendering: pixelated; } :where(#door, .sheet) svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-:where(#door, .sheet) :is(h1, h2, p) { margin: 0; }
+:where(#door, .sheet, #stuck), :where(#door, .sheet, #stuck) * { box-sizing: border-box; } html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+:where(#door, .sheet, #stuck) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+:where(#door, .sheet, #stuck) :is(button, input, a):focus-visible { outline: 3px solid var(--light); outline-offset: 3px; } :where(#door, .sheet, #stuck) img { pointer-events: none; display: block; image-rendering: pixelated; } :where(#door, .sheet, #stuck) svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:where(#door, .sheet, #stuck) :is(h1, h2, p) { margin: 0; }
 .bar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: calc(12px + var(--t)) calc(16px + var(--r)) 0 calc(var(--edge) + var(--l)); }
 .bar b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; margin-right: auto; text-shadow: 0 1px 8px #0009; }
 .round { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #0a0910a6; } .round svg { width: 22px; height: 22px; } .round.add { background: var(--violet); box-shadow: 0 4px 16px #6e52f580; } .round.add svg { width: 24px; height: 24px; stroke-width: 2.6; }
@@ -78,7 +78,8 @@
 }
 
 /* on the real page */
-#door { min-height: 100%; } #door a { color: var(--light); } .playing #door, .playing #note { display: none; } #file, #copy { display: none; }
+#door { min-height: 100%; } #door a { color: var(--light); } .playing #door, .playing #note:not(.inplay) { display: none; } #note.inplay { bottom: auto; top: calc(14px + var(--t)); }
+#stuck { font: 16px/1.45 system-ui, sans-serif; position: fixed; z-index: 20; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(86vw, 380px); padding: 20px; border-radius: 20px; background: #2c2450; color: var(--ink); text-align: center; box-shadow: 0 8px 30px #000a; } #stuck p { margin: 0 0 16px; } #file, #copy { display: none; }
 #player { position: fixed; inset: 0; display: none; background: #000; } .playing #player { display: block; } .leaving #player { opacity: .4; transition: opacity .3s; }
 #note { position: fixed; z-index: 10; pointer-events: none; left: 50%; bottom: calc(18px + var(--b)); transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: min(92vw, 440px); margin: 0; padding: 12px 18px; border-radius: 16px; background: #2c2450; color: var(--ink); font-size: 15px; box-shadow: 0 8px 30px #000a; } #note:empty { display: none; }
 .kept { color: #d3cbf0; font-size: 15px; margin: -12px 0 20px !important; }

@@ -81,7 +81,7 @@
   let wheelNow = null;
   function shelf() {
     near.disconnect(); urls.splice(0).forEach(u => URL.revokeObjectURL(u)); names = W.titles(games); wheelNow = null; const y = scrollY;
-    if (!games.length) { empty(); return; }
+    if (!games.length || homeFirst()) { empty(); return; }
     const rows = games.length > 3 ? W.shelves(games).rows : []; wheelNow = wheel();
     root.replaceChildren(el("div.mix" + (rows.length ? "" : ".alone"), {}, bar(true), wheelNow, rows.map(row), el("p.hint", {}, "Hold a game to rename or delete it."))); wheelNow.start(); scrollTo(0, y);
   }
@@ -99,10 +99,12 @@
   }
 
   let tryHere = false;
+  const homeFirst = () => iphone && !standalone && !tryHere && games.every(g => g.house && !g.played);      // nothing of theirs here yet: on an iPhone the home screen has a shelf of its own
   async function empty() {
-    const shot = el("img.shot", { alt: "", src: "first.png" }), old = await S.oldOnes().catch(() => 0); if (games.length) return;
+    const shot = el("img.shot", { alt: "", src: "first.png" }), old = await S.oldOnes().catch(() => 0); if (games.length && !homeFirst()) return;
+    if (games.length && old) { tryHere = true; shelf(); return; }
     const add = main("plus", "Add your first game", choose), kept = old ? el("p.kept", {}, "Your saves from before are still here. Add the game again and it goes on.") : null;
-    if (iphone && !standalone && !tryHere && !old) root.replaceChildren(bar(false), el("section.first.steps", {}, shot, el("div.say", {}, el("h1", {}, "First, put it on your home screen."), el("ol", {}, el("li", {}, "Tap Share, below"), el("li", {}, "Tap Add to Home Screen"), el("li", {}, "Open it from there and add your games")), el("button.main.quiet2", { type: "button", onclick: () => { tryHere = true; empty(); } }, "Just try it here"))));
+    if (iphone && !standalone && !tryHere && !old) root.replaceChildren(bar(false), el("section.first.steps", {}, shot, el("div.say", {}, el("h1", {}, "First, put it on your home screen."), el("ol", {}, el("li", {}, "Tap Share, below"), el("li", {}, "Tap Add to Home Screen"), el("li", {}, "Open it from there and add your games")), el("button.main.quiet2", { type: "button", onclick: () => { tryHere = true; shelf(); } }, "Just try it here"))));
     else root.replaceChildren(bar(false), el("section.first", {}, shot, el("div.say", {}, el("h1", {}, "Bring your own games.", el("br"), "Play them anywhere."), kept, add)));
   }
 
@@ -122,16 +124,18 @@
     const got = async g => {
       say(`Adding ${++n === 1 ? "your game" : n + " games"} ...`, 0); const { id, isNew } = await S.add(g); last = id; if (isNew) fresh.push(id); else twice++;
       if (!isNew) return;
-      const ext = g.name.split(".").pop().toLowerCase(), o = await S.saved({ id, ext }) ? null : await S.oldSave(g.name).catch(() => null); if (o) old.push({ id, ext, name: g.name, o });
+      const ext = g.name.split(".").pop().toLowerCase(), had = await S.saved({ id, ext }), mine = had ? null : await S.older(id, g.data).catch(() => null), o = had ? null : mine || await S.oldSave(g.name).catch(() => null);
+      if (o) old.push({ id, ext, name: g.name, o, mine: !!mine });
     };
     for (const f of files) try { wrong.push(...await NizbotOpen.some(f, pick, got)); } catch (x) { wrong.push((files.length > 1 ? f.name + ": " : "") + plain(x)); }
     if (last) { games = await S.games(); front = games.find(g => g.id === (fresh[0] || last)) || null; kind = ""; shelf(); scrollTo(0, 0); S.keep(); }
     let used = "";
     // only a clear "Start fresh" leaves the old save out: taking it is a copy and breaks nothing
-    if (old.length && false !== await (old.length === 1 ? ask("There is a save for this name. Use it?", `${W.title(old[0].name)} was played here before. The old save stays where it is.`, "Start fresh", "Use it")
+    if (old.length && false !== await (old.length === 1 && old[0].mine ? ask("Take your stars along?", "An older NizBot Stars on your shelf has a save. This one gets a copy of it, the older one keeps its own.", "Start fresh", "Take them along")
+      : old.length === 1 ? ask("There is a save for this name. Use it?", `${W.title(old[0].name)} was played here before. The old save stays where it is.`, "Start fresh", "Use it")
       : ask(`There are saves for ${old.length} of these games. Use them?`, "They were played here before. The old saves stay where they are.", "Start fresh", "Use them"))) {
       for (const x of old) { await S.adopt(x.id, x.ext, x.o); try { for (const k of Object.keys(localStorage)) if (k.endsWith("-" + x.name)) localStorage.setItem(k.slice(0, -x.name.length) + `${x.id}.${x.ext}`, localStorage.getItem(k)); } catch (y) { } }     // their settings too
-      used = old.length === 1 ? " Your old save is in." : " Your old saves are in.";
+      used = old.length === 1 && old[0].mine ? " Your stars are in." : old.length === 1 ? " Your old save is in." : " Your old saves are in.";
     }
     say(wrong.length ? wrong.slice(0, 3).join(" ") + (wrong.length > 3 ? ` And ${wrong.length - 3} more.` : "") : !last ? "" : fresh.length ? (fresh.length === 1 ? "Added." : fresh.length + " games added.") + used : "It is on your shelf already.", wrong.length ? 12000 : 4000);
   }
@@ -149,7 +153,7 @@
       if (to && to.trim() && to.trim() !== name) { await S.rename(g.id, to); front = g; await load(); }
     }
     if (what === "save" && await ask("Delete the save?", `${name} begins from the very start. There is no way back.`, "Keep it", "Delete", true)) { await S.removeSave(g); await S.forget(g.id); front = g; await load(); say("The save is gone."); }
-    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save stays: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
+    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save and your place stay: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
   }
 
   /* once before the very first game, and later behind the small key */
@@ -178,25 +182,39 @@
     // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
     if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
     // the engine writes "Fast-Forward." and the like over the game; our own sign on the key says it already
-    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, was = p.getRetroArchCfg; p.getRetroArchCfg = function () { return was.call(this) + 'video_font_enable = "false"\n'; }; };
+    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, was = p.getRetroArchCfg; p.getRetroArchCfg = function () { return was.call(this) + 'video_font_enable = "false"\n' + (/^gbc?$/.test(g.ext) ? 'aspect_ratio_index = "21"\n' : ""); }; };      // 21: square dots. mGBA reports 8:7 for a .gb, which left bars above and below
     window.EJS_onGameStart = async () => {
-      NizbotLooks.use(window.EJS_emulator, sys, keep("nizbot-picture") || "Plain", say);
+      NizbotLooks.use(window.EJS_emulator, sys, keep("nizbot-picture") || "Plain", text => { const n = document.getElementById("note"); n.classList.add("inplay"); say(text, 8000); setTimeout(() => n.classList.remove("inplay"), 8000); });
       // put in by hand: 4.2.3 takes every key it does not know for a mistake, also the ones it calls custom
       window.EJS_emulator.elements.menu.prepend(el("button.ejs_menu_button.nizbot-home", { type: "button", onclick: leave }, icon("shelf"), el("span.ejs_menu_text", {}, "My games")));
-      const was = await S.moment(g).catch(() => null), order = was ? await NizbotKeep.goOn(window.EJS_emulator, was) : 1;
-      running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4 });
+      running.ready = (async () => {
+        const was = await S.moment(g).catch(() => null), order = was ? await NizbotKeep.goOn(window.EJS_emulator, was).catch(() => 0) : 1;
+        running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4 });
+      })();
+      await running.ready;
     };
     const s = el("script", { src: "emulatorjs/data/loader.js" });
-    s.onerror = () => { s.remove(); running = null; document.documentElement.classList.remove("playing"); history.back(); say("EmulatorJS is missing: run make_app.py as the read me says and open the folder it writes.", 0); }; document.body.append(s);
+    s.onerror = () => { s.remove(); running = null; document.documentElement.classList.remove("playing"); history.back(); say("EmulatorJS is missing: run make_app.py as the read me says and open the folder it writes.", 0); }; document.body.append(s); await started();
+  }
+  /* Until the game runs, the player's menu has no "My games" yet. If the engine does not come, or not all of it, this is the way back. */
+  async function started() {
+    const since = Date.now(), here = () => window.EJS_emulator; let bad = false; const lost = () => { if (!here()) bad = true; };
+    addEventListener("unhandledrejection", lost); addEventListener("error", lost);
+    while (running && !leaving && !(here() && here().started)) {
+      await new Promise(r => setTimeout(r, 300)); const e = here(), broken = bad || e && e.failedToStart, late = Date.now() - since > 15000 && !document.querySelector(".ejs_start_button");
+      if (!(broken || late) || document.getElementById("stuck")) continue;
+      document.body.append(el("div", { id: "stuck", role: "alert" }, el("p", {}, broken ? "This game could not be started. A part of the player did not arrive: with a network it works again." : "This takes long. The network may be slow."), main("shelf", "My games", () => { leaving = left = true; if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload(); })));
+    }
+    removeEventListener("unhandledrejection", lost); removeEventListener("error", lost); const box = document.getElementById("stuck"); if (box && !leaving) box.remove();
   }
   // back to the shelf: the moment is kept, then the page starts anew, because the engine cannot be started twice
-  let leaving = false;
+  let leaving = false, left = false;
   async function leave() {
     if (leaving) return; leaving = true; document.documentElement.classList.add("leaving");
-    if (running && running.keep) await Promise.race([running.keep.stop(), new Promise(r => setTimeout(r, 4000))]);
-    if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload();
+    if (running && running.ready) await Promise.race([running.ready.then(() => running.keep.stop()), new Promise(r => setTimeout(r, 15000))]);      // save and place belong together: on a slow phone that takes its time
+    left = true; if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload();
   }
-  addEventListener("popstate", () => { if (shut) shut.byBack(); else if (leaving) location.reload(); else if (running) leave(); });
+  addEventListener("popstate", () => { if (shut) shut.byBack(); else if (leaving) { if (left) location.reload(); } else if (running) leave(); });      // back once more while it is still writing: wait for it
   if (history.state) history.replaceState(null, "");                                   // reloaded in the middle of a game or a sheet
 
   /* behind the small key */
@@ -231,16 +249,19 @@
   /* on the home screen, and without a network: only where the browser allows it (https, or this computer itself). A new version waits until the
      page was closed everywhere, reloading is not enough: so it is offered, and never put under a running game */
   if (!APP && window.isSecureContext && navigator.serviceWorker) navigator.serviceWorker.register("sw.js").then(reg => {
-    const had = !!navigator.serviceWorker.controller, see = () => {
-      if (!had || !reg.waiting || document.getElementById("fresh")) return;
-      document.body.append(el("button.main", { id: "fresh", type: "button", onclick: () => { navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true }); reg.waiting ? reg.waiting.postMessage("now") : location.reload(); } }, "A new version is ready. Tap to use it."));
+    const watch = w => { if (w) w.addEventListener("statechange", see); }, see = () => {
+      if (!reg.active || !reg.waiting || document.getElementById("fresh")) return;
+      document.body.append(el("button.main", { id: "fresh", type: "button", onclick: ev => {
+        const w = reg.waiting; if (!w) return location.reload(); w.addEventListener("statechange", () => { if (w.state === "activated") location.reload(); });
+        ev.currentTarget.textContent = "One moment …"; ev.currentTarget.disabled = true; if (reg.active) reg.active.postMessage("stop"); w.postMessage("now");
+      } }, "A new version is ready. Tap to use it."));
     };
     navigator.serviceWorker.ready.then(r => setTimeout(() => r.active.postMessage("rest"), 3000));          // the engines that are not here yet, for days without a network
-    see(); reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", see); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && !running) reg.update().catch(() => {}); });
+    see(); watch(reg.installing); reg.addEventListener("updatefound", () => watch(reg.installing));
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) see(); if (!document.hidden && !running) reg.update().catch(() => {}); });
   }).catch(() => {});
 
   document.documentElement.dataset.nizbotSkin = look();
-  load().then(house).catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
+  load().then(() => { house().catch(x => console.warn("NizBot Pocket: the games of the house stay as they are.", x)); }).catch(x => { console.warn(x); root.replaceChildren(bar(false), el("section.first", {}, el("img.shot", { alt: "", src: "first.png" }), el("div.say", {}, el("h1", {}, "This browser keeps nothing."), el("p.kept", {}, "Pocket needs a place for your games and saves. A private window does not give it one: please open it in a normal one.")))); });
   window.NizbotDoor = { add, load, saved: good => say(good ? "The copy is saved." : "The copy could not be saved there. Please try another place.") };
 })();

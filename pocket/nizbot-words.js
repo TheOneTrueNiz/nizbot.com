@@ -9,7 +9,13 @@ window.NizbotWords = (() => {
     return t.replace(/^(.+?), (The|A|An)(?= - |$)/, "$2 $1") || "Game";
   }
   // two files with one title: each shows what tells them apart, "Moon Garden (Europe)"
-  function titles(games) {
+  function titles(games, now = Date.now()) {
+    const all = named(games), n = [...all.values()].map(x => x.toLowerCase());
+    for (const g of games) { const x = all.get(g.id).toLowerCase(); if (n.indexOf(x) !== n.lastIndexOf(x) && g.added) all.set(g.id, title(g.name) + ", added " + stamp(g.added, now)); }
+    return all;
+  }
+  const stamp = (at, now) => { const d = new Date(at), n = new Date(now), same = d.toDateString() === n.toDateString(); return d.toLocaleString("en-US", same ? { hour: "numeric", minute: "2-digit" } : { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+  function named(games) {
     const t = games.map(g => title(g.name)), low = t.map(x => x.toLowerCase());
     return new Map(games.map((g, i) => {
       if (low.indexOf(low[i]) === low.lastIndexOf(low[i])) return [g.id, t[i]];

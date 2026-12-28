@@ -11,7 +11,7 @@ license texts and the links with it.
 | EmulatorJS | GPL-3.0 | https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3 |
 | RetroArch, built into the core file | GPL-3.0 | https://github.com/EmulatorJS/RetroArch |
 | mGBA, the core for `.gb`, `.gbc`, `.gba` | MPL-2.0 ([text](LICENSE-MPL-2.0)) | https://github.com/EmulatorJS/mgba |
-| Nestopia, the core for `.nes` | GPL-2.0-or-later, handed on here under GPL-3.0 ([text](LICENSE)); its TV picture filter LGPL-2.1-or-later | https://github.com/EmulatorJS/nestopia |
+| Nestopia, the core for `.nes` | GPL-2.0-or-later, handed on here under GPL-3.0 ([text](LICENSE)); its TV picture filter LGPL-2.1-or-later ([text](LICENSE-LGPL-2.1)) | https://github.com/EmulatorJS/nestopia |
 | The other signs in EmulatorJS's menu: Font Awesome Free 6.5.1 by Fonticons, Inc. (one says so itself, the rest by their shape) | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), unchanged | https://fontawesome.com |
 | nipplejs, inside EmulatorJS | MIT ([text](LICENSE-MIT)) | https://github.com/yoannmoinet/nipplejs |
 | Socket.IO client, inside EmulatorJS | MIT ([text](LICENSE-MIT)) | https://github.com/socketio/socket.io |

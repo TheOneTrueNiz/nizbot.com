@@ -11,12 +11,12 @@ It is a layer, not an emulator: a front door and a touch pad that sit on top of
 - No stuck keys when you turn the phone, open the menu or switch apps.
 - The page does not zoom or scroll while you play, and the menu stays open until you are done with it.
 - Your games stay on a shelf, each with a picture of the place where you stopped. **Continue** goes on right there.
-- Hold a game to rename or delete it, or to start over.
+- Hold a game to rename or delete it, or to start over. A deleted game keeps its save and its place: add it again and go on.
 - **Fast** and **Slow** stay on after a short tap (Fast: twice, four times, off), or work while you hold them. Keys come in three sizes.
 - **Picture**: Plain, Lines or CRT, behind the small key. Plain keeps every dot of the game flat and equally wide; Lines and CRT look like an old
   screen. The game is drawn in the real dots of your screen. Where a game is shown too small for lines, it stays plain, and a phone that cannot
   keep a look at full speed goes back to the simple picture by itself and says so (`nizbot-looks.js`).
-- **Save a copy** puts all your saves into one plain `.zip`, and brings them back.
+- **Save a copy** puts all your saves and the place where **Continue** goes on into one plain `.zip`, also those of games you deleted, and brings them back. The games are not in it.
 - Opens a `.zip` too: the browser unpacks it by itself. Several games inside? You choose which.
 - Four handhelds to choose from, all our own: Robot, Glass, Brass, Walnut.
 
