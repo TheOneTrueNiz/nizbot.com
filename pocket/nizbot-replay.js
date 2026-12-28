@@ -3,7 +3,7 @@
    Only for the builds of our own game named in BUILDS, only after a yes before every single game, only from switching on. It stays on this phone
    until the player gives it away. Nothing about the player, the phone or the time is in it, and it is not part of "Save a copy". */
 window.NizbotReplay = (() => {
-  const BUILDS = [];                                                                   // SHA-256 of the cartridges it may be asked for; empty: never asked
+  const BUILDS = ["ef446af26948f7a04d0061d1deb91edae72c437c6281fc5c84ca820dcc2746fb"];                                                                   // SHA-256 of the cartridges it may be asked for; empty: never asked
   const ENGINE = "mgba-1d9dbb1 emulatorjs-4.2.3", KEYS = { 0: "B", 2: "SELECT", 3: "START", 4: "UP", 5: "DOWN", 6: "LEFT", 7: "RIGHT", 8: "A" };
   const HOUR = 215019, MOST = 1e6, EVERY = 600, PLACE = "nizbot-run";
   const hex = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("");

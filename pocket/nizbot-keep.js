@@ -10,13 +10,30 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
     do {
       again = false;
       // the game's own save and the state are read in one go, and nothing newer is read until both are stored: they always belong together
-      const can = m.supportsStates(), early = Date.now() < since; if (!going) m.functions.saveSaveFiles(); let state = can ? m.getState() : null;
+      const can = m.supportsStates(), early = Date.now() < since; if (!going) m.functions.saveSaveFiles(); let state = can ? m.getState() : null; if (state && !going) mend(state);
       // leaving: the moment is the one of the tap. Then 24 pictures go by: mGBA hands out a save only some 15 pictures after the game last wrote (measured by Plumb)
-      if (going) { const n = m.getFrameNum(), end = Date.now() + 2500; while (!emu.paused && Date.now() < end && m.getFrameNum() - n < 24) await new Promise(r => setTimeout(r, 16)); m.functions.saveSaveFiles(); }
+      if (going) { const n = m.getFrameNum(), end = Date.now() + 2500; while (!emu.paused && Date.now() < end && m.getFrameNum() - n < 24) await new Promise(r => setTimeout(r, 16)); m.functions.saveSaveFiles(); if (state && m.getFrameNum() - n < 24) mend(state); }      // stood still in the pause
       await new Promise(r => m.FS.syncfs(false, r)); if (state && early && await store.moment(game)) state = null;      // quiet: the older moment is still good, it stays. If the save has moved on, it is not, and this one counts
       if (state) await store.leave(game, state, picture); owed = !state && can; last = Date.now();
     } while (again);
   }
+  /* The save as it lies inside the state, put into the save file. The file may only change because the GAME wrote, never because an older state was loaded or
+     rewound: that would put an old save over a newer one (found by Plumb). known: the two were seen to be the same, and nothing was loaded since. An order to
+     load is carried out some pictures later, in the pause not at all: until 60 have gone by nothing is learned either. */
+  let known = false, back = false, order = -Infinity;
+  const other = () => { known = false; order = m.getFrameNum?.() ?? Infinity; };
+  for (const name of ["loadState", "restart", "toggleRewind"]) { const was = m.functions[name]; if (was) m.functions[name] = (...a) => { other(); if (name === "toggleRewind") back = !!a[0]; return was(...a); }; }
+  function mend(state, only) {
+    try {
+      const path = m.getSaveFilePath(), file = m.FS.readFile(path), inside = NizbotKeep.saveIn(state, game.ext, file.length); if (!inside) return;
+      let same = true, plain = true; for (let i = 0; i < inside.length; i++) { if (inside[i] !== file[i]) same = false; if (inside[i] !== inside[0]) plain = false; }
+      if (same) { if ((!plain || inside[0] === 255) && !back && (order === -Infinity || m.getFrameNum() - order >= 60)) known = true; return; }             // an unused save is 255 throughout; zeros could be anything
+      if (known && !only && !plain) { const both = new Uint8Array(file); both.set(inside); m.FS.writeFile(path, both); }
+    } catch (x) { }                                                                    // no save file: a game without a save
+  }
+  // looked at once, so that also a save in the first second is right (Plumb), and at most seven times: each look costs a slow phone a picture.
+  // After that every regular writing looks along. Only for the engine whose states we can read
+  const learn = (/^(gbc?|gba)$/.test(game.ext) ? [0, .25, .5, 1, 2, 6, 14] : []).map(s => setTimeout(() => { if (!known && !over && !going && runs() && m.supportsStates() && m.FS.readFile) { m.functions.saveSaveFiles(); mend(m.getState(), true); } }, s * 1000));
   const now = () => { if (over) return Promise.resolve(); if (busy) { again = true; return busy; } return busy = write().catch(x => console.warn("NizBot Pocket: the last moment was not kept.", x)).finally(() => { busy = null; }); };
   const runs = () => !document.hidden && !emu.paused;
   async function look() {                                                              // the picture for the tile; it comes only from a running game
@@ -29,7 +46,21 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   // save and moment belong together: once both are stored for the last time, the player's own save on closing the page must not follow
   const seal = () => { m.functions.saveSaveFiles = m.saveSaveFiles = () => {}; m.FS.syncfs = (into, done) => { (done || into)(null); }; };
   // leaving: the moment first, just as it was at the tap; the picture for the tile after it, it can be missed
-  return { now, async stop() { going = true; await now(); if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { }); over = true; clearInterval(tick); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
+  return { now, async stop() { going = true; await now(); if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { }); over = true; clearInterval(tick); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
+};
+/* Where mGBA keeps the cartridge's save inside a saved state: after RetroArch's head (16 bytes) and mGBA's own block stands a table of
+   tag, size and offset; tag 2 is the save. length: that of the save file. Gives a view of it, or null when anything is not as expected. */
+NizbotKeep.saveIn = (state, ext, length) => {
+  const block = { gb: 0x11800, gbc: 0x11800, gba: 0x61000 }[ext], d = new DataView(state.buffer, state.byteOffset, state.byteLength), word = (at, s) => [...s].every((c, i) => state[at + i] === c.charCodeAt(0));
+  if (!block || state.length < 64 + block || !word(0, "RASTATE") || !word(8, "MEM ")) return null;
+  // a clock stands behind the save in the file: it is left alone
+  const size = [131072, 65536, 32768, 8192, 2048, 512].find(n => n <= length); if (!size || length - size > 64) return null;
+  for (let at = 16 + block, n = 0; n < 8 && at + 16 <= state.length; at += 16, n++) {
+    const tag = d.getUint32(at, true); if (!tag) return null; if (tag !== 2) continue;
+    const has = d.getUint32(at + 4, true), from = 16 + d.getUint32(at + 8, true); if (d.getUint32(at + 12, true) || has < size || from < at || from + has > state.length || ext === "gba" && has !== size) return null;
+    return state.subarray(from, from + size);
+  }
+  return null;
 };
 /* Goes on at a kept moment. A core says "fine" to the order in any case, may carry it out some pictures later, and in the first second not at
    all (measured: SMS Plus GX). So this looks for itself, picture by picture: in how many bytes is the game another than the kept moment? When the

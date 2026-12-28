@@ -209,6 +209,7 @@
          and it never takes anything out; only Pocket deletes a save, when you say so. Not readable, four times: the game does not start, else it would begin without its save and write over it. */
       p.mountFileSystems = function () { return new Promise(done => {
         const F = this.FS, I = F.filesystems.IDBFS; this.mkdir("/data"); this.mkdir("/data/saves"); I.removeRemoteEntry = (store, path, ok) => ok(null);
+        const put = I.storeRemoteEntry; I.storeRemoteEntry = (store, path, entry, ok) => /\.srm$/.test(path) && !path.endsWith(`/${g.id}.srm`) ? ok(null) : put(store, path, entry, ok);      // and writes only the save of the game that is played: another window may have a newer one of the others
         // one spoiled save of another game, or a folder nobody wrote down, must not close all games: it stays in the store as it is and is left out here. Only this game's own has to be readable
         const lay = I.storeLocalEntry; I.storeLocalEntry = (path, entry, ok) => { try { F.mkdirTree(path.slice(0, path.lastIndexOf("/"))); } catch (x) { } lay(path, entry, x => ok(x && path.endsWith(`/${g.id}.srm`) ? x : null)); };
         const m = F.mount(I, { autoPersist: true }, "/data/saves").mount; m.idbPersistState = "reading";
