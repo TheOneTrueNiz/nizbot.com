@@ -22,7 +22,28 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
      load is carried out some pictures later, in the pause not at all: until 60 have gone by nothing is learned either. */
   let known = false, back = false, order = -Infinity;
   const other = () => { known = false; order = m.getFrameNum?.() ?? Infinity; };
-  for (const name of ["loadState", "restart", "toggleRewind"]) { const was = m.functions[name]; if (was) m.functions[name] = (...a) => { other(); if (name === "toggleRewind") back = !!a[0]; return was(...a); }; }
+  /* An older state loaded within some 12 pictures after the game saved: the engine has not handed that save out yet, and after the load it would hand out the loaded one
+     for good. Nobody can see from outside whether one is on its way (Plumb 33846). So every load waits 24 pictures, less than half a second, until any save is out. Nothing is
+     held or put back: what the game writes afterwards counts. A restart or rewinding in between counts instead of the load; so does leaving. The state's bytes are read when it
+     is ordered and given under a name of their own: the slot they came from may have been saved into again meanwhile. "Continue" does not pass here. */
+  const load = m.functions.loadState, WAIT = "/nizbot-wait.state"; let waiting = null, looping = false;
+  async function later() {
+    looping = true;
+    try {
+      while (waiting && !over && !going) {
+        const n = m.getFrameNum(); if (n < waiting.at) waiting.at = n; if (n - waiting.at >= 24) break;
+        await new Promise(r => setTimeout(r, 16));
+      }
+      const w = waiting; waiting = null; if (!w || over || going) return;                // left meanwhile: the newest save and the place before the load are kept
+      m.functions.saveSaveFiles(); m.FS.writeFile(WAIT, w.data); other(); load(WAIT, ...w.rest); setTimeout(() => { if (!waiting) try { m.FS.unlink(WAIT); } catch (x) { } }, 5000);
+    } finally { looping = false; }
+  }
+  if (load) m.functions.loadState = (name, ...rest) => {
+    let data = null; if (/^(gbc?|gba)$/.test(game.ext) && !over && !going) try { data = m.FS.readFile(name); } catch (x) { }     // an empty slot: the engine says so itself, as ever
+    if (!data) { waiting = null; other(); return load(name, ...rest); }
+    waiting = { data, rest, at: m.getFrameNum() }; if (!looping) later().catch(x => console.warn("NizBot Pocket: the state was not loaded.", x)); return 1;
+  };
+  for (const name of ["restart", "toggleRewind"]) { const was = m.functions[name]; if (was) m.functions[name] = (...a) => { waiting = null; other(); if (name === "toggleRewind") back = !!a[0]; return was(...a); }; }
   function mend(state, only) {
     try {
       const path = m.getSaveFilePath(), file = m.FS.readFile(path), inside = NizbotKeep.saveIn(state, game.ext, file.length); if (!inside) return;
