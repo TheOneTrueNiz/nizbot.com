@@ -98,6 +98,12 @@ The two files in `out` must be the same, byte for byte, as the two in `core-sms`
 `core-sms/sms-free-sound.patch` shows everything we changed. For `.md` do the same with `core-md` in place of `core-sms`;
 there `md-loop.patch` is our change: it moves one loop, which makes the game run two and a half times as fast in a browser.
 
+## Notes for the makers of the game
+
+`nizbot-replay.js` can note which key was pressed at which picture, so that a game can be watched again later. It is **off**: it only ever asks for the
+cartridges whose SHA-256 stands in its list `BUILDS`, and that list is empty here. Where a build is named, Pocket asks before every single game, a red dot
+shows that it is noting, and a tap on the dot ends it. The notes stay on the phone until the player gives them away; no name, time or device is in them.
+
 ## Good to know
 
 - Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems, plus `.sms`, `.md` and `.gen` files on this page. Other versions and systems are not tested.

@@ -174,6 +174,6 @@ window.NizbotStore = (() => {
     return count.size;
   }
   const keep = async () => { try { return await navigator.storage.persisted() || await navigator.storage.persist(); } catch (x) { return false; } };   // may the browser clear this when room runs short?
-  return { add, house, older, games, file: id => use(ours, "files", "readonly", s => done(s.get(id))).then(u8), picture: id => use(ours, "shots", "readonly", s => done(s.get(id))).then(u8),
+  return { add, cartridge: g => readSrm(srm(g.ext, g.id)), house, older, games, file: id => use(ours, "files", "readonly", s => done(s.get(id))).then(u8), picture: id => use(ours, "shots", "readonly", s => done(s.get(id))).then(u8),
            rename: (id, name) => change(id, g => ({ ...g, name: String(name).trim().slice(0, 120) || g.name })), removeGame, removeSave, forget, saved, oldSave, oldOnes, adopt, leave, moment, copyOut, copyIn, keep };
 })();

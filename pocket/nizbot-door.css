@@ -79,6 +79,8 @@
 
 /* on the real page */
 #door { min-height: 100%; } #door a { color: var(--light); } .playing #door, .playing #note:not(.inplay) { display: none; } #note.inplay { bottom: auto; top: calc(14px + var(--t)); }
+.same .quiet { width: 100%; } .sheet .asked { margin: 8px 0 14px; } .sheet p + .asked { color: var(--ink); font-weight: 600; margin-bottom: 0; } .sheet > .quiet { width: 100%; margin-top: 14px; }
+#noting { all: unset; box-sizing: border-box; cursor: pointer; position: fixed; z-index: 15; left: calc(4px + var(--l)); bottom: calc(4px + var(--b)); width: 44px; height: 44px; display: grid; place-items: center; } #noting::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #ff5a6e; box-shadow: 0 0 0 4px #ffffffb0, 0 0 0 5px #0005; } #noting:focus-visible { outline: 3px solid #fff; }
 #stuck { font: 16px/1.45 system-ui, sans-serif; position: fixed; z-index: 20; left: 50%; top: 50%; transform: translate(-50%, -50%); box-sizing: border-box; width: min(86vw, 380px); padding: 20px; border-radius: 20px; background: #2c2450; color: var(--ink); text-align: center; box-shadow: 0 8px 30px #000a; } #stuck p { margin: 0 0 16px; } #file, #copy { display: none; }
 #player { position: fixed; inset: 0; display: none; background: #000; } .playing #player { display: block; } .leaving #player { opacity: .4; transition: opacity .3s; }
 #note { position: fixed; z-index: 10; pointer-events: none; left: 50%; bottom: calc(18px + var(--b)); transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: min(92vw, 440px); margin: 0; padding: 12px 18px; border-radius: 16px; background: #2c2450; color: var(--ink); font-size: 15px; box-shadow: 0 8px 30px #000a; } #note:empty { display: none; }

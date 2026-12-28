@@ -86,7 +86,14 @@
     root.replaceChildren(el("div.mix" + (rows.length ? "" : ".alone"), {}, bar(true), wheelNow, rows.map(row), el("p.hint", {}, "Hold a game to rename or delete it."))); wheelNow.start(); scrollTo(0, y);
   }
   addEventListener("resize", () => { if (wheelNow && wheelNow.isConnected) wheelNow.start(); });
-  async function load() { games = await S.games(); shelf(); }
+  async function load() { games = await S.games(); shelf(); const r = window.NizbotReplay.kept(); if (r && r.fresh) { window.NizbotReplay.seen(); await mine(); } }
+  /* the noted keys of the last game: given to us by the player's own tap, kept, or deleted */
+  async function mine() {
+    const r = window.NizbotReplay.kept(); if (!r) return; const s = Math.round(r.pictures / 59.7275), long = s < 90 ? s + " seconds" : Math.round(s / 60) + " minutes";
+    const what = await sheet(close => [el("h2", {}, "Your keys are noted"), el("p.asked", {}, `${long} of play, on this phone only. In it: which key at which picture, nothing about you.`), line("out", "Give it to us", () => close("give")), line("bin", "Delete it", () => close("bin"), true), el("button.quiet", { type: "button", onclick: () => close(null) }, "Later")]);
+    if (what === "bin") { window.NizbotReplay.drop(); say("Deleted."); }
+    if (what === "give") { const f = window.NizbotReplay.file(); if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer: coarse)").matches) await navigator.share({ files: [f] }).catch(() => {}); else { const a = el("a", { href: URL.createObjectURL(f), download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say("The file is in your downloads."); } }
+  }
   /* games that come with Pocket: put on the shelf once, renewed when their file is; one that was deleted stays away until it is asked back */
   const gone = to => { const l = keep("nizbot-house-gone").split(" ").filter(Boolean); if (to) keep("nizbot-house-gone", to(l).join(" ")); return l; };
   async function house() {
@@ -145,7 +152,8 @@
   /* holding a game */
   async function hold(g) {
     const name = names.get(g.id), kept = g.played ? `.${g.ext}, ${W.played(g.played).replace(/^P/, "p")}` : `.${g.ext}, not played yet`;
-    const what = await sheet(close => [el("div.who", {}, face(g, name), el("div", {}, el("h2", {}, name), el("p", {}, kept))), main("play", g.played ? "Continue" : "Play", () => close("play")), line("pen", "Rename", () => close("name")), g.played ? line("save", "Delete the save, start over", () => close("save")) : null, line("bin", "Delete the game", () => close("game"), true)]);
+    const what = await sheet(close => [el("div.who", {}, face(g, name), el("div", {}, el("h2", {}, name), el("p", {}, kept))), main("play", g.played ? "Continue" : "Play", () => close("play")), line("pen", "Rename", () => close("name")), g.played ? line("save", "Delete the save, start over", () => close("save")) : null, (window.NizbotReplay.kept() || {}).id === g.id ? line("out", "Your noted keys", () => close("keys")) : null, line("bin", "Delete the game", () => close("game"), true)]);
+    if (what === "keys") await mine();
     if (what === "play") play(g);
     if (what === "name") {
       const field = el("input.name", { type: "text", value: name, maxLength: 120, "aria-label": "Name", autocomplete: "off", spellcheck: false, enterKeyHint: "done" });
@@ -153,7 +161,7 @@
       if (to && to.trim() && to.trim() !== name) { await S.rename(g.id, to); front = g; await load(); }
     }
     if (what === "save" && await ask("Delete the save?", `${name} begins from the very start. There is no way back.`, "Keep it", "Delete", true)) { await S.removeSave(g); await S.forget(g.id); front = g; await load(); say("The save is gone."); }
-    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save and your place stay: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
+    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save and your place stay: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); window.NizbotReplay.drop(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
   }
 
   /* once before the very first game, and later behind the small key */
@@ -162,10 +170,21 @@
   const keep = (key, to) => { try { if (to !== undefined) localStorage.setItem(key, to); return localStorage.getItem(key) || ""; } catch (x) { return to || ""; } };
 
   /* playing */
-  let running = null;
+  let running = null, asking = false;
   async function play(g) {
     if (running || !g) return;
     if (!keep("nizbot-how") && matchMedia("(pointer: coarse)").matches) { keep("nizbot-how", "1"); if (!await how("Play")) return; }     // closed without Play: the shelf again, and it is not shown twice
+    // a build of our own game that we want to watch again: asked before every game, and only when it begins from switching on
+    let note = null; const R = window.NizbotReplay;
+    if (R.any && !asking) try {
+      asking = true; const d = await S.file(g.id).catch(() => null), sum = d && await R.may(d, await S.moment(g).catch(() => null)).catch(() => null);
+      if (sum) {
+        const yes = await sheet(close => [el("h2", {}, "May we keep which keys you press?"), el("p", {}, "It stays on this phone until you give it to us."), el("p.asked", {}, "Under 18: ask a parent first."), el("div.pair.same", {}, el("button.quiet", { type: "button", onclick: () => close(false) }, "No"), el("button.quiet", { type: "button", onclick: () => close(true) }, "Yes"))]);
+        if (yes === null) return;                                                      // just closed: the shelf again
+        if (yes) note = { sum, save: await S.cartridge(g).catch(() => null) };
+      }
+    } finally { asking = false; }
+    if (running) return;
     running = {}; const data = await S.file(g.id).catch(() => null);
     if (!data) { running = null; say("This game cannot be read any more. Please add it again."); return; }
     // the engines may follow later (sw.js): without a network, and without the one this game needs, the player would only say "error"
@@ -187,6 +206,7 @@
       NizbotLooks.use(window.EJS_emulator, sys, keep("nizbot-picture") || "Plain", text => { const n = document.getElementById("note"); n.classList.add("inplay"); say(text, 8000); setTimeout(() => n.classList.remove("inplay"), 8000); });
       // put in by hand: 4.2.3 takes every key it does not know for a mistake, also the ones it calls custom
       window.EJS_emulator.elements.menu.prepend(el("button.ejs_menu_button.nizbot-home", { type: "button", onclick: leave }, icon("shelf"), el("span.ejs_menu_text", {}, "My games")));
+      if (note) try { running.replay = R.start(window.EJS_emulator, g.id, note.sum, note.save); } catch (x) { console.warn("NizBot Pocket: the keys are not noted.", x); }
       running.ready = (async () => {
         const was = await S.moment(g).catch(() => null), order = was ? await NizbotKeep.goOn(window.EJS_emulator, was).catch(() => 0) : 1;
         running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4 });
@@ -211,6 +231,7 @@
   let leaving = false, left = false;
   async function leave() {
     if (leaving) return; leaving = true; document.documentElement.classList.add("leaving");
+    if (running && running.replay) await Promise.race([running.replay.end("player"), new Promise(r => setTimeout(r, 2500))]);
     if (running && running.ready) await Promise.race([running.ready.then(() => running.keep.stop()), new Promise(r => setTimeout(r, 15000))]);      // save and place belong together: on a slow phone that takes its time
     left = true; if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload();
   }

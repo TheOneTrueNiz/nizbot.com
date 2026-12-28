@@ -47,6 +47,6 @@
   // a browser may refuse to keep the screen awake; the core does not expect a no, and nothing depends on it
   addEventListener("unhandledrejection", ev => { if (ev.reason && ev.reason.name === "NotAllowedError" && /wake lock/i.test(ev.reason.message)) ev.preventDefault(); });
 </script>
-<script src="nizbot-store.js"></script><script src="nizbot-words.js"></script><script src="nizbot-keep.js"></script><script src="nizbot-looks.js"></script><script src="nizbot-house.js"></script><script src="nizbot-door.js"></script>
+<script src="nizbot-store.js"></script><script src="nizbot-words.js"></script><script src="nizbot-keep.js"></script><script src="nizbot-looks.js"></script><script src="nizbot-house.js"></script><script src="nizbot-replay.js"></script><script src="nizbot-door.js"></script>
 </body>
 </html>

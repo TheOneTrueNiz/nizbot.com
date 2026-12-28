@@ -4,13 +4,15 @@
    quiet: for so many ms no moment is written, only the cartridge's own save. Give 60000 when goOn gave 0: else a kept moment that did not load this once would be
    overwritten by the start of the game, and be gone. */
 window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
-  const m = emu.gameManager; let busy = null, again = false, picture = null, looking = false, over = false, owed = false, last = Date.now();      // owed: only the cartridge's save was written, the moment comes when the quiet time is over
+  const m = emu.gameManager; let busy = null, again = false, picture = null, looking = false, over = false, going = false, owed = false, last = Date.now();      // owed: only the cartridge's save was written, the moment comes when the quiet time is over
   const since = Date.now() + quiet;
   async function write() {
     do {
       again = false;
       // the game's own save and the state are read in one go, and nothing newer is read until both are stored: they always belong together
-      m.functions.saveSaveFiles(); const can = m.supportsStates(), early = Date.now() < since; let state = can ? m.getState() : null;
+      const can = m.supportsStates(), early = Date.now() < since; if (!going) m.functions.saveSaveFiles(); let state = can ? m.getState() : null;
+      // leaving: the moment is the one of the tap. Then 24 pictures go by: mGBA hands out a save only some 15 pictures after the game last wrote (measured by Plumb)
+      if (going) { const n = m.getFrameNum(), end = Date.now() + 2500; while (!emu.paused && Date.now() < end && m.getFrameNum() - n < 24) await new Promise(r => setTimeout(r, 16)); m.functions.saveSaveFiles(); }
       await new Promise(r => m.FS.syncfs(false, r)); if (state && early && await store.moment(game)) state = null;      // quiet: the older moment is still good, it stays. If the save has moved on, it is not, and this one counts
       if (state) await store.leave(game, state, picture); owed = !state && can; last = Date.now();
     } while (again);
@@ -27,7 +29,7 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   // save and moment belong together: once both are stored for the last time, the player's own save on closing the page must not follow
   const seal = () => { m.functions.saveSaveFiles = m.saveSaveFiles = () => {}; m.FS.syncfs = (into, done) => { (done || into)(null); }; };
   // leaving: the moment first, just as it was at the tap; the picture for the tile after it, it can be missed
-  return { now, async stop() { await now(); if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { }); over = true; clearInterval(tick); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
+  return { now, async stop() { going = true; await now(); if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { }); over = true; clearInterval(tick); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
 };
 /* Goes on at a kept moment. A core says "fine" to the order in any case, may carry it out some pictures later, and in the first second not at
    all (measured: SMS Plus GX). So this looks for itself, picture by picture: in how many bytes is the game another than the kept moment? When the
