@@ -18,7 +18,7 @@ body{margin:0;background:radial-gradient(120% 70% at 50% 0%,var(--ground2) 0%,va
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.screen{min-height:86vh;min-height:86svh;display:grid;place-content:center;justify-items:center;gap:18px;padding:64px max(20px,env(safe-area-inset-left,0px)) 64px max(20px,env(safe-area-inset-right,0px))}
+.screen{min-height:86vh;min-height:86svh;display:grid;place-content:center;justify-items:center;gap:18px;padding:64px max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px))}
 .hero{min-height:100vh;min-height:100svh;gap:10px}
 .object{height:min(44vh,400px);width:auto;max-width:72vw;margin-bottom:6px}
 h1{margin:0;font:700 clamp(3.4rem,13vw,9.5rem)/.95 var(--display);letter-spacing:-.045em}
