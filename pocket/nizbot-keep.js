@@ -84,9 +84,13 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   const tick = setInterval(async () => { if (runs() && (Date.now() - last > 25e3 || owed && Date.now() >= since)) { await look(); now(); } }, 5e3);
   document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", now);
   // save and moment belong together: once both are stored for the last time, the player's own save on closing the page must not follow
-  const seal = () => { m.functions.saveSaveFiles = m.saveSaveFiles = () => {}; m.FS.syncfs = (into, done) => { (done || into)(null); }; };
+  const seal = () => { m.functions.saveSaveFiles = m.saveSaveFiles = () => {}; m.FS.syncfs = (into, done) => { (done || into)(null); }; if (emu.nizbotFolder) Object.defineProperty(emu.nizbotFolder, "idbPersistState", { get: () => "sealed", set() { } }); };      // nor the folder by itself
   // leaving: the moment first, just as it was at the tap; the picture for the tile after it, it can be missed
-  return { now, async stop() { going = true; await now(); if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { }); over = true; clearInterval(tick); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now); } };
+  return { now, async stop() {
+    going = true; clearInterval(short); m.simulateInput = m.functions.simulateInput = () => { };                // no key after the tap: it could make the game save once more, newer than the moment, and Continue would go back behind that
+    await now(); over = true; clearInterval(tick); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now);      // 2: from here on nobody writes, then the picture
+    if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { });
+  } };
 };
 /* Where mGBA keeps the cartridge's save inside a saved state: after RetroArch's head (16 bytes) and mGBA's own block stands a table of
    tag, size and offset; tag 2 is the save. length: that of the save file. Gives a view of it, or null when anything is not as expected. */

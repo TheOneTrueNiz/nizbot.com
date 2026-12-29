@@ -170,7 +170,7 @@ window.NizbotStore = (() => {
     const replace = differ.size ? await ask([...new Set(todo.filter(t => differ.has(t.id)).map(t => t.name))]) : false; let count = new Set();
     for (const t of todo) {                                                            // a game is taken whole: never a new state beside an old save
       if (differ.has(t.id) && !replace) continue;
-      if (t.at) await use(ours, ["moments", "games"], "readwrite", async (moments, all) => { moments.put(t.at, t.id); const g = await done(all.get(t.id)); if (g && !g.played) all.put({ ...g, played: t.at.at }, t.id); });
+      if (t.at) await use(ours, ["moments", "games"], "readwrite", async (moments, all) => { moments.put(t.at, t.id); const g = await done(all.get(t.id)); if (!g) moments.put({ name: t.name, ext: t.e, house: t.at.house }, "gone:" + t.id); else if (!g.played) all.put({ ...g, played: t.at.at }, t.id); });
       else if (t.isState) await writeState(`${t.id}.${t.e}.state`, t.data); else await writeSrm(t.e, t.id, t.data); count.add(t.id);
     }
     return count.size;

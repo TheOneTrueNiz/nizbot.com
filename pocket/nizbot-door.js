@@ -173,7 +173,7 @@
   /* playing */
   let running = null, asking = false;
   async function play(g) {
-    if (running || !g) return;
+    if (running || !g) return; gift = false;
     if (!keep("nizbot-how") && matchMedia("(pointer: coarse)").matches) { keep("nizbot-how", "1"); if (!await how("Play")) return; }     // closed without Play: the shelf again, and it is not shown twice
     // a build of our own game that we want to watch again: asked before every game, and only when it begins from switching on
     let note = null; const R = window.NizbotReplay;
@@ -204,7 +204,7 @@
     // EmulatorJS leaves the keys off when a touch screen does not call itself a phone (a tablet, "Desktop site")
     if (matchMedia("(pointer: coarse)").matches) window.EJS_defaultOptions["virtual-gamepad"] = "enabled";
     // the engine writes "Fast-Forward." and the like over the game; our own sign on the key says it already
-    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, was = p.getRetroArchCfg;
+    window.EJS_ready = () => { const p = window.EJS_GameManager.prototype, config = p.getRetroArchCfg;
       /* The engine writes its save folder back to the store by itself, and takes what is missing in the folder for deleted. It did so while it was still reading the folder in:
          saves of all games went out of the store for some milliseconds, and for good if the page ended just then (found by Plumb). So: no writing back while it reads,
          and it never takes anything out; only Pocket deletes a save, when you say so. Not readable, four times: the game does not start, else it would begin without its save and write over it. */
@@ -213,10 +213,10 @@
         const put = I.storeRemoteEntry; I.storeRemoteEntry = (store, path, entry, ok) => /\.srm$/.test(path) && !path.endsWith(`/${g.id}.srm`) ? ok(null) : put(store, path, entry, ok);      // and writes only the save of the game that is played: another window may have a newer one of the others
         // one spoiled save of another game, or a folder nobody wrote down, must not close all games: it stays in the store as it is and is left out here. Only this game's own has to be readable
         const lay = I.storeLocalEntry; I.storeLocalEntry = (path, entry, ok) => { try { F.mkdirTree(path.slice(0, path.lastIndexOf("/"))); } catch (x) { } lay(path, entry, x => ok(x && path.endsWith(`/${g.id}.srm`) ? x : null)); };
-        const m = F.mount(I, { autoPersist: true }, "/data/saves").mount; m.idbPersistState = "reading";
-        const read = left => F.syncfs(true, x => { if (!x) { m.idbPersistState = 0; done(); } else if (left) setTimeout(read, 300, left - 1); else { console.warn("NizBot Pocket: the saves could not be read.", x); if (running) running.unread = true; this.EJS.failedToStart = true; } }); read(3);
+        const m = F.mount(I, { autoPersist: true }, "/data/saves").mount; m.idbPersistState = "reading"; this.EJS.nizbotFolder = m;
+        const read = left => F.syncfs(true, x => { if (!x) { m.idbPersistState = 0; (unread ? Promise.resolve() : S.moment(g).then(n => { was = n; }, () => { })).then(done); } else if (left) setTimeout(read, 300, left - 1); else { console.warn("NizBot Pocket: the saves could not be read.", x); if (running) running.unread = true; this.EJS.failedToStart = true; } }); read(3);
       }); };
-      p.getRetroArchCfg = function () { return was.call(this) + 'video_font_enable = "false"\n' + (/^gbc?$/.test(g.ext) ? 'aspect_ratio_index = "21"\n' : ""); }; };      // 21: square dots. mGBA reports 8:7 for a .gb, which left bars above and below
+      p.getRetroArchCfg = function () { return config.call(this) + 'video_font_enable = "false"\n' + (/^gbc?$/.test(g.ext) ? 'aspect_ratio_index = "21"\n' : ""); }; };      // 21: square dots. mGBA reports 8:7 for a .gb, which left bars above and below
     window.EJS_onGameStart = async () => {
       NizbotLooks.use(window.EJS_emulator, sys, keep("nizbot-picture") || "Plain", text => { const n = document.getElementById("note"); n.classList.add("inplay"); say(text, 8000); setTimeout(() => n.classList.remove("inplay"), 8000); });
       // put in by hand: 4.2.3 takes every key it does not know for a mistake, also the ones it calls custom
@@ -261,6 +261,7 @@
   async function info() {
     const sure = await S.keep(), looks = el("div.looks", {}, LOOKS.map(([k, n]) => el("button" + (look() === k ? ".on" : ""), { type: "button", "aria-pressed": String(look() === k), onclick: ev => { look(k); for (const x of looks.children) { x.classList.toggle("on", x === ev.currentTarget); x.setAttribute("aria-pressed", String(x === ev.currentTarget)); } } }, el("img", { src: `look-${k.slice(5)}.webp`, alt: "", width: 336, height: 155 }), n)));
     const phone = APP ? null : install ? line("home", "Put Pocket on the home screen", async () => { const p = install; install = null; p.prompt(); }) : iphone && !standalone ? el("p", {}, "In Safari tap Share, then Add to Home Screen. Opened from there it has a shelf of its own, so add your games there.") : !standalone && matchMedia("(pointer: coarse)").matches ? el("p", {}, "In your browser's menu tap Add to Home screen. It then starts like an app, also without a network.") : null, links = document.getElementById("links").content.cloneNode(true);
+    if (APP) for (const a of links.querySelectorAll('a[href^="mailto:"]')) a.replaceWith(a.textContent);
     root.replaceChildren(el("main.info", {}, el("header", {}, round("back", "Back to your games", () => history.back()), el("h1", {}, "Pocket")), el("h2", {}, "Look"), looks,
       el("h2", {}, "Picture"), three("nizbot-picture", [["", "Plain"], ["Lines", "Lines"], ["CRT", "CRT"]]), el("p", {}, "Lines and CRT look like an old screen. Where a game is drawn too small for them, it stays plain."),
       el("h2", {}, "Keys"), three("nizbot-keys", [["small", "Small"], ["", "Normal"], ["large", "Large"]]), el("p", {}, "Large keys grow as far as your screen has room."), line("page", "How to play", () => how("Good")),
