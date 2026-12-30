@@ -114,6 +114,7 @@ window.NizbotStore = (() => {
   async function leave(g, state, picture, wanted = () => true) {                         // wanted: asked again right before it is written; a page that is ending has something newer
     const had = state && await use(ours, "moments", "readonly", s => done(s.get(g.id))), m = state && { state: new Uint8Array(state).buffer, save: await mark(g, had?.save), at: Date.now(), house: g.house };                        // without a state: only the picture
     if (m && !wanted()) return; await use(ours, ["moments", "shots", "games"], "readwrite", async (moments, shots, all) => {
+      if (m && !wanted()) return;                                                      // and once more with the store open: a page can be halted at any "await"
       if (m) moments.put(m, g.id); if (picture) shots.put(new Uint8Array(picture).buffer, g.id);
       const x = await done(all.get(g.id)); if (x && m) all.put({ ...x, played: m.at }, g.id);
     });
@@ -167,20 +168,23 @@ window.NizbotStore = (() => {
   }
   const houseNow = async id => ((await use(ours, "games", "readonly", s => done(s.get(id)))) || {}).house || ((window.NizbotHouse || []).find(h => h.id === id) || {}).version || 0;
   /* ask(names): the games whose saves are there already and differ; true = replace them, false = leave them. */
-  async function copyIn(file, ask) {
+  /* before: called when the file has proved to be a copy, before anything here is compared with it */
+  async function copyIn(file, ask, before) {
     if (file.size > MAX_COPY) no("This file is too large for a copy of saves.");
     const b = new Uint8Array(await file.arrayBuffer()); if (!NizbotOpen.isZip(b)) no("This is not a copy of saves from NizBot Pocket.");
     const found = list(b, /^([0-9a-f]{32}(\.srm|\.(gbc?|gba|nes|sms|md|gen)\.(state|moment))|names\.json)$/), head = found.find(x => x.name === "names.json");
     if (!head || head.size > 1 << 20) no("This is not a copy of saves from NizBot Pocket.");
     let names; try { names = JSON.parse(new TextDecoder().decode(await take(b, head))).names; } catch (x) { if (x.plain) throw x; } if (!names || typeof names !== "object") no("This copy of saves is damaged.");
-    const todo = [], differ = new Set();
+    if (before) await before(); const todo = [], differ = new Set();
     for (const x of found) {
       if (x === head) continue; const id = x.name.slice(0, 32), n = Object.hasOwn(names, id) ? names[id] : null, e = n && String(n.ext); if (!e || !Object.hasOwn(FOLDER, e)) continue;
       const isState = x.name.endsWith(".state"), isMoment = x.name.endsWith(".moment"); if (isState && x.name !== `${id}.${e}.state` || isMoment && (x.name !== `${id}.${e}.moment` || !n.moment || typeof n.moment.save !== "string")) continue;
       if (x.size > MAX_SAVE) no("This copy of saves is damaged.");
       if ((isState || isMoment) && (n.house || 0) !== await houseNow(id)) continue;                  // a game of our own keeps one place through all versions; a state belongs to one version only. Its save always comes back
       const data = await take(b, x), there = isMoment ? await moment({ id, ext: e, house: n.house }) : isState ? await readState(x.name) : await readSrm(srm(e, id));
-      if (there && same(there, data)) continue; if (there) differ.add(id); todo.push({ id, e, isState, data, name: String(n.name).slice(0, 120), at: isMoment ? { state: data.slice().buffer, save: n.moment.save, at: Math.min(Number(n.moment.at) || 1, Date.now()), house: n.house } : null });
+      if (there && same(there, data)) continue;
+      // a save alone would make a place that was kept without one old, and it would be gone without a word (Gemini, 12-30)
+      if (there || !isState && !isMoment && await moment({ id, ext: e, house: await houseNow(id) || undefined })) differ.add(id); todo.push({ id, e, isState, data, name: String(n.name).slice(0, 120), at: isMoment ? { state: data.slice().buffer, save: n.moment.save, at: Math.min(Number(n.moment.at) || 1, Date.now()), house: n.house } : null });
     }
     const replace = differ.size ? await ask([...new Set(todo.filter(t => differ.has(t.id)).map(t => t.name))]) : false; let count = new Set();
     for (const t of todo) {                                                            // a game is taken whole: never a new state beside an old save

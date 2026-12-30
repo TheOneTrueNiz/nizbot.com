@@ -161,8 +161,8 @@
       const to = await sheet(close => { field.onkeydown = ev => { if (ev.key === "Enter") close(field.value); }; setTimeout(() => { field.focus(); field.select(); }, 50); return [el("h2", {}, "What shall it be called?"), field, el("div.pair", {}, el("button.quiet", { type: "button", onclick: () => close(null) }, "Cancel"), el("button.main", { type: "button", onclick: () => close(field.value) }, "Rename"))]; });
       if (to && to.trim() && to.trim() !== name) { await S.rename(g.id, to); front = g; await load(); }
     }
-    if (what === "save" && await ask("Delete the save?", `${name} begins from the very start. There is no way back.`, "Keep it", "Delete", true)) { await S.removeSave(g); await S.forget(g.id); front = g; await load(); say("The save is gone."); }
-    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save and your place stay: add the game again and you go on from there.", "Keep it", "Delete", true)) { await S.removeGame(g.id); window.NizbotReplay.drop(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
+    if (what === "save" && await ask("Delete the save?", `${name} begins from the very start. There is no way back.`, "Keep it", "Delete", true)) { await One.clear(g.id); await S.removeSave(g); await S.forget(g.id); front = g; await load(); say("The save is gone."); }
+    if (what === "game" && await ask(`Delete ${name}?`, g.house ? "It leaves the shelf. Its save stays, and you find the game again behind the small key." : "The game leaves this device. Its save and your place stay: add the game again and you go on from there.", "Keep it", "Delete", true)) { await One.clear(g.id); await S.removeGame(g.id); window.NizbotReplay.drop(g.id); if (g.house) gone(l => [...l, g.id]); await load(); say("The game is gone, its save is still here."); }
   }
 
   /* once before the very first game, and later behind the small key */
@@ -171,7 +171,7 @@
   const keep = (key, to) => { try { if (to !== undefined) localStorage.setItem(key, to); return localStorage.getItem(key) || ""; } catch (x) { return to || ""; } };
 
   /* playing */
-  let running = null, asking = false;
+  const One = window.NizbotOne; let running = null, asking = false;
   async function play(g) {
     if (running || !g) return; gift = false;
     if (!keep("nizbot-how") && matchMedia("(pointer: coarse)").matches) { keep("nizbot-how", "1"); if (!await how("Play")) return; }     // closed without Play: the shelf again, and it is not shown twice
@@ -187,12 +187,13 @@
     } finally { asking = false; }
     if (running) return;
     running = {}; const data = await S.file(g.id).catch(() => null);
+    if (data) await One.begin(g.id, elsewhere);                                        // before the save is read: another window with this game keeps it now and lets go
     // where to go on is read now, before the engine is there: once it starts it writes its store anew, and for a moment the save is missing in it. unread: not the same as "no place"
     let was = null, unread = false; try { was = await S.moment(g); } catch (x) { unread = true; }
     if (!data) { running = null; say("This game cannot be read anymore. Please add it again."); return; }
     // the engines may follow later (sw.js): without a network, and without the one this game needs, the player would only say "error"
     if (!APP && !navigator.onLine && window.caches && !await caches.match(new URL(`emulatorjs/data/cores/${CORE[system(g.ext)] || "mgba"}-legacy-wasm.data`, document.baseURI).href).catch(() => true)) {
-      running = null; say("This kind of game has not been loaded onto this device yet. Please start it once with a network, then it works without one.", 10000); return;
+      One.letGo(); running = null; say("This kind of game has not been loaded onto this device yet. Please start it once with a network, then it works without one.", 10000); return;
     }
     say("", 0); history.pushState("play", "");
     const sys = system(g.ext), skin = look(); document.documentElement.dataset.nizbotSkin = skin; document.documentElement.dataset.nizbotKeys = keep("nizbot-keys"); document.documentElement.classList.add("playing");
@@ -210,7 +211,7 @@
          and it never takes anything out; only Pocket deletes a save, when you say so. Not readable, four times: the game does not start, else it would begin without its save and write over it. */
       p.mountFileSystems = function () { return new Promise(done => {
         const F = this.FS, I = F.filesystems.IDBFS; this.mkdir("/data"); this.mkdir("/data/saves"); I.removeRemoteEntry = (store, path, ok) => ok(null);
-        const put = I.storeRemoteEntry; I.storeRemoteEntry = (store, path, entry, ok) => /\.srm$/.test(path) && !path.endsWith(`/${g.id}.srm`) ? ok(null) : put(store, path, entry, ok);      // and writes only the save of the game that is played: another window may have a newer one of the others
+        const put = I.storeRemoteEntry; I.storeRemoteEntry = (store, path, entry, ok) => /\.srm$/.test(path) && !(path.endsWith(`/${g.id}.srm`) && One.mine()) ? ok(null) : put(store, path, entry, ok);      // and writes only the save of the game that is played: another window may have a newer one of the others
         // one spoiled save of another game, or a folder nobody wrote down, must not close all games: it stays in the store as it is and is left out here. Only this game's own has to be readable
         const lay = I.storeLocalEntry; I.storeLocalEntry = (path, entry, ok) => { try { F.mkdirTree(path.slice(0, path.lastIndexOf("/"))); } catch (x) { } lay(path, entry, x => ok(x && path.endsWith(`/${g.id}.srm`) ? x : null)); };
         const m = F.mount(I, { autoPersist: true }, "/data/saves").mount; m.idbPersistState = "reading"; this.EJS.nizbotFolder = m;
@@ -224,7 +225,7 @@
       if (note) try { running.replay = R.start(window.EJS_emulator, g.id, note.sum, note.save); } catch (x) { console.warn("NizBot Pocket: the keys are not noted.", x); }
       running.ready = (async () => {
         const order = unread ? 0 : was ? await NizbotKeep.goOn(window.EJS_emulator, was).catch(() => 0) : 1;
-        running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4 });
+        running.keep = NizbotKeep(window.EJS_emulator, g, { quiet: order ? 0 : 6e4, mine: One.mine, lost: () => elsewhere(false) });
       })();
       await running.ready;
     };
@@ -241,6 +242,18 @@
       document.body.append(el("div", { id: "stuck", role: "alert" }, el("p", {}, running.unread ? "Your saves could not be read just now, so the game was not started. Nothing is lost. Please try again." : broken ? "This game could not be started. A part of the player did not arrive: with a network it works again." : "This takes long. The network may be slow."), main("shelf", "My games", () => { leaving = left = true; if (history.state === "play") { history.back(); setTimeout(() => location.reload(), 300); } else location.reload(); })));
     }
     removeEventListener("unhandledrejection", lost); removeEventListener("error", lost); const box = document.getElementById("stuck"); if (box && !leaving) box.remove();
+  }
+  /* The same game was begun in another window, and that one has it now. may: this window is still the owner, so save and place are kept once more, then it lets go.
+     Otherwise it slept too long and what it holds is old: nothing is written. */
+  async function elsewhere(may) {
+    if (leaving) return;                                                               // already on the way to the shelf and still writing: the lock goes with the page, and mine() stops what comes too late
+    if (!running) return One.letGo(); leaving = true; const e = window.EJS_emulator, slow = ms => new Promise(r => setTimeout(r, ms));
+    try {
+      if (running.replay) await Promise.race([running.replay.end("player"), slow(1000)]);
+      if (running.ready && may) await Promise.race([running.ready.then(() => running.keep.stop(One.letGo)), slow(2600)]); else if (running.keep) running.keep.drop();
+    } catch (x) { console.warn("NizBot Pocket: the game was not kept once more.", x); }
+    if (running.keep) running.keep.drop(); One.letGo(); left = true; try { e && e.pause && e.pause(true); } catch (x) { }
+    document.body.append(el("div", { id: "stuck", role: "alert" }, el("p", {}, "This game goes on in another window. Your save went with it."), main("shelf", "My games", () => location.reload())));
   }
   // back to the shelf: the moment is kept, then the page starts anew, because the engine cannot be started twice
   let leaving = false, left = false;
@@ -280,7 +293,7 @@
   }
   copy.onchange = async () => {
     if (!copy.files[0]) return;
-    try { const n = await S.copyIn(copy.files[0], list => ask(list.length === 1 ? `Replace the save of ${W.title(list[0])}?` : `Replace the saves of ${list.length} games?`, "There is another save here already. The one from the copy would take its place.", "Leave it", "Replace", true)); say(n ? `The saves of ${n} game${n === 1 ? " are" : "s are"} back.` : "Nothing had to be changed."); } catch (x) { say(plain(x)); }
+    try { const n = await S.copyIn(copy.files[0], list => ask(list.length === 1 ? `Replace the save of ${W.title(list[0])}?` : `Replace the saves of ${list.length} games?`, "There is another save here already. The one from the copy would take its place.", "Leave it", "Replace", true), One.clearAll); say(n ? `The saves of ${n} game${n === 1 ? " are" : "s are"} back.` : "Nothing had to be changed."); } catch (x) { say(plain(x)); }
   };
 
   /* on the home screen, and without a network: only where the browser allows it (https, or this computer itself). A new version waits until the

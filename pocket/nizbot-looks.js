@@ -37,7 +37,7 @@ void main() {
   // soft sideways, a bright line fatter than a dark one, fine color stripes one screen dot wide
   const CRT = `${HEAD}
 vec3 row(vec2 p, float y) {
-  float x = floor(p.x), a = p.x - x - .5; vec3 w = exp(-pow((vec3(a) + vec3(1., 0., -1.)) / .42, vec3(2.)));
+  float x = floor(p.x), a = p.x - x - .5; vec3 k = (vec3(a) + vec3(1., 0., -1.)) / .42, w = exp(-k * k);
   return (dot_(vec2(x - 1., y)) * w.x + dot_(vec2(x, y)) * w.y + dot_(vec2(x + 1., y)) * w.z) / (w.x + w.y + w.z);
 }
 void main() {
