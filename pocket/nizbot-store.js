@@ -111,12 +111,27 @@ window.NizbotStore = (() => {
   /* had: what the save was when last looked at. The engine takes it out of its store and puts it back some milliseconds later (seen by Claude: 11):
      so where there was one, "none" is only believed after a fifth of a second. */
   const mark = async (g, had = "none") => { let s = await readSrm(srm(g.ext, g.id)); for (let i = 0; !s && had !== "none" && i < 8; i++) { await new Promise(r => setTimeout(r, 25)); s = await readSrm(srm(g.ext, g.id)); } return s ? `${s.length}:${crc32(s)}` : "none"; };
-  async function leave(g, state, picture) {
+  async function leave(g, state, picture, wanted = () => true) {                         // wanted: asked again right before it is written; a page that is ending has something newer
     const had = state && await use(ours, "moments", "readonly", s => done(s.get(g.id))), m = state && { state: new Uint8Array(state).buffer, save: await mark(g, had?.save), at: Date.now(), house: g.house };                        // without a state: only the picture
-    await use(ours, ["moments", "shots", "games"], "readwrite", async (moments, shots, all) => {
+    if (m && !wanted()) return; await use(ours, ["moments", "shots", "games"], "readwrite", async (moments, shots, all) => {
       if (m) moments.put(m, g.id); if (picture) shots.put(new Uint8Array(picture).buffer, g.id);
       const x = await done(all.get(g.id)); if (x && m) all.put({ ...x, played: m.at }, g.id);
     });
+  }
+  /* For the last moment of a page: there is no time to open a store then, nor to wait for one step before the next. So both stand open while a game runs, and save and place are
+     handed over in one breath; the browser finishes what was handed over. The save first: a place without its save is not used, a save without its place still counts. */
+  function readiness(g) {
+    const open = [null, null], hold = (n, d) => { open[n] = d; d.onversionchange = d.onclose = () => { d.close(); open[n] = null; }; }; let shut = false;
+    [cartridge, ours].forEach((f, n) => f().then(d => shut ? d.close() : hold(n, d)).catch(() => { }));
+    return {
+      give(save, state) {
+        const [a, b] = open; if (!a || !b) return false; const at = new Date();
+        if (save) { const t = a.transaction("FILE_DATA", "readwrite"); t.objectStore("FILE_DATA").put({ timestamp: at, mode: 33206, contents: save }, srm(g.ext, g.id)); t.commit?.(); }
+        if (state) { const t = b.transaction("moments", "readwrite"); t.objectStore("moments").put({ state: new Uint8Array(state).buffer, save: save ? `${save.length}:${crc32(save)}` : "none", at: +at, house: g.house }, g.id); t.commit?.(); }
+        return true;
+      },
+      close() { shut = true; open.forEach((d, n) => { d?.close(); open[n] = null; }); }
+    };
   }
   async function moment(g, whole) { const m = await use(ours, "moments", "readonly", s => done(s.get(g.id))); return m && m.house === g.house && m.save === await mark(g, m.save) ? whole ? m : new Uint8Array(m.state) : null; }
   /* Everybody who has something worth keeping: the shelf, and games that were deleted while their saves stayed. */
@@ -177,5 +192,5 @@ window.NizbotStore = (() => {
   }
   const keep = async () => { try { return await navigator.storage.persisted() || await navigator.storage.persist(); } catch (x) { return false; } };   // may the browser clear this when room runs short?
   return { add, cartridge: g => readSrm(srm(g.ext, g.id)), house, older, games, file: id => use(ours, "files", "readonly", s => done(s.get(id))).then(u8), picture: id => use(ours, "shots", "readonly", s => done(s.get(id))).then(u8),
-           rename: (id, name) => change(id, g => ({ ...g, name: String(name).trim().slice(0, 120) || g.name })), removeGame, removeSave, forget, saved, oldSave, oldOnes, adopt, leave, moment, copyOut, copyIn, keep };
+           rename: (id, name) => change(id, g => ({ ...g, name: String(name).trim().slice(0, 120) || g.name })), removeGame, removeSave, forget, saved, oldSave, oldOnes, adopt, leave, readiness, moment, copyOut, copyIn, keep };
 })();

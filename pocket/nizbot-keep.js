@@ -4,7 +4,7 @@
    quiet: for so many ms no moment is written, only the cartridge's own save. Give 60000 when goOn gave 0: else a kept moment that did not load this once would be
    overwritten by the start of the game, and be gone. */
 window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
-  const m = emu.gameManager; let busy = null, again = false, picture = null, looking = false, over = false, going = false, owed = false, last = Date.now();      // owed: only the cartridge's save was written, the moment comes when the quiet time is over
+  const m = emu.gameManager; let ended = false, busy = null, again = false, picture = null, looking = false, over = false, going = false, owed = false, last = Date.now();      // owed: only the cartridge's save was written, the moment comes when the quiet time is over
   const since = Date.now() + quiet;
   async function write() {
     do {
@@ -14,7 +14,7 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
       // leaving: the moment is the one of the tap. Then 24 pictures go by: mGBA hands out a save only some 15 pictures after the game last wrote (measured by Plumb)
       if (going) { const n = m.getFrameNum(), end = Date.now() + 2500; while (!emu.paused && Date.now() < end && m.getFrameNum() - n < 24) await new Promise(r => setTimeout(r, 16)); m.functions.saveSaveFiles(); if (state && m.getFrameNum() - n < 24) mend(state); }      // stood still in the pause
       await new Promise(r => m.FS.syncfs(false, r)); if (state && early && await store.moment(game)) state = null;      // quiet: the older moment is still good, it stays. If the save has moved on, it is not, and this one counts
-      if (state) await store.leave(game, state, picture); owed = !state && can; last = Date.now();
+      if (state && !ended) await store.leave(game, state, picture, () => !ended); owed = !state && can; last = Date.now();
     } while (again);
   }
   /* The save as it lies inside the state, put into the save file. The file may only change because the GAME wrote, never because an older state was loaded or
@@ -94,7 +94,7 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   // looked at once, so that also a save in the first second is right (Plumb), and at most seven times: each look costs a slow phone a picture.
   // After that every regular writing looks along. Only for the engine whose states we can read
   const learn = (/^(gbc?|gba)$/.test(game.ext) ? [0, .25, .5, 1, 2, 6, 14] : []).map(s => setTimeout(() => { if (!known && !over && !going && runs() && m.supportsStates() && m.FS.readFile) { m.functions.saveSaveFiles(); mend(m.getState(), true); } }, s * 1000));
-  const now = () => { if (over) return Promise.resolve(); if (busy) { again = true; return busy; } return busy = write().catch(x => console.warn("NizBot Pocket: the last moment was not kept.", x)).finally(() => { busy = null; }); };
+  const now = () => { if (over || ended) return Promise.resolve(); if (busy) { again = true; return busy; } return busy = write().catch(x => console.warn("NizBot Pocket: the last moment was not kept.", x)).finally(() => { busy = null; }); };
   if (holds && emu.nizbotSave) { newest = emu.nizbotSave; from = -Infinity; m.functions.saveSaveFiles(); } emu.nizbotSave = null;      // Continue: its moment may be older than the file, and is loaded by now
   const runs = () => !document.hidden && !emu.paused;
   async function look() {                                                              // the picture for the tile; it comes only from a running game
@@ -103,13 +103,42 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   }
   const hidden = () => { if (document.hidden) now(); }, first = setTimeout(async () => { if (runs()) { await look(); now(); } }, 5e3);
   const tick = setInterval(async () => { if (runs() && (Date.now() - last > 25e3 || owed && Date.now() >= since)) { await look(); now(); } }, 5e3);
-  document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", now);
+  /* The game has saved: keep it at once, not with the next beat. A page may be gone without a word, and a plain reload leaves no time to store step by step: until v0.13.7
+     that lost the place, on some engines the newest saves too (found by Gemini, measured 12-30). So the save file is looked at every 0.6 s. That alone stores nothing: the folder is told not
+     to, else it would write every time. A save written in several goes is waited for, up to 2 s; a game that writes there all the time is kept every 10 s. */
+  const quietly = work => { const f = emu.nizbotFolder; if (f && f.idbPersistState) return false; if (f) f.idbPersistState = "looking"; try { work(); } finally { if (f) f.idbPersistState = 0; } return true; };
+  const same = (a, b) => { if (!a || !b || a.length !== b.length) return a === b; const n = a.length >> 2, x = new Uint32Array(a.buffer, a.byteOffset, n), y = new Uint32Array(b.buffer, b.byteOffset, n); for (let i = 0; i < n; i++) if (x[i] !== y[i]) return false; for (let i = n << 2; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
+  let saw = null, turns = 0, rest = 0;
+  const glance = () => {
+    if (over || ended || going || busy || back || waiting || !runs() || Date.now() < rest) return; let s = null;
+    if (!quietly(() => { m.functions.saveSaveFiles(); s = read(); })) return;
+    if (!s) { rest = Date.now() + 1e4; return; }                                       // a game without a save, or without one yet: every ten seconds is enough
+    if (!saw) { saw = s; return; }
+    if (!same(s, saw)) { saw = s; turns++; if (turns < 8) return; rest = Date.now() + 1e4; } else if (!turns) return;      // changed: once more, until it stands still
+    turns = 0; now();
+  };
+  const eye = setInterval(() => { glance(); if (turns) setTimeout(glance, 250); }, 600);
+  /* The page ends. On a computer "beforeunload" comes first, and the engine then saves, RESTARTS the game and saves again. Its ear was there first, and a browser asks
+     the ears of a window in that order, whatever they ask for (measured). So we stand in its own order "exit": take save and place in one go, hand both over, and let nobody write after that. A phone says only "pagehide", and a page may come back from there: then the game goes on and is kept as before. */
+  const lastGo = store.readiness?.(game);
+  const end = sure => {
+    if (over || ended || going || !lastGo) return; ended = true;
+    try {
+      m.functions.saveSaveFiles(); let state = m.supportsStates() ? m.getState() : null; if (state) mend(state); const save = read();      // in this order: the engine reuses the memory of a state with its next order
+      if (state && Date.now() < since) state = null;                                     // quiet: an older moment is still good and stays
+      if (!lastGo.give(save && new Uint8Array(save), state)) { ended = false; now(); return; }
+    } catch (x) { ended = false; now(); return; }
+    if (sure) seal();
+  };
+  const closing = () => end(true), hiding = () => { if (!lastGo) now(); else if (!ended) end(false); }, shown = e => { if (e.persisted) ended = false; };
+  document.addEventListener("visibilitychange", hidden); addEventListener("pagehide", hiding);
+  const call = emu.callEvent; if (call) emu.callEvent = (name, ...more) => { if (name === "exit") closing(); return call.call(emu, name, ...more); }; addEventListener("pageshow", shown);
   // save and moment belong together: once both are stored for the last time, the player's own save on closing the page must not follow
   const seal = () => { m.functions.saveSaveFiles = m.saveSaveFiles = () => {}; m.FS.syncfs = (into, done) => { (done || into)(null); }; if (emu.nizbotFolder) Object.defineProperty(emu.nizbotFolder, "idbPersistState", { get: () => "sealed", set() { } }); };      // nor the folder by itself
   // leaving: the moment first, just as it was at the tap; the picture for the tile after it, it can be missed
   return { now, async stop() {
     going = true; clearInterval(short); m.simulateInput = m.functions.simulateInput = () => { };                // no key after the tap: it could make the game save once more, newer than the moment, and Continue would go back behind that
-    await now(); over = true; clearInterval(tick); cancelAnimationFrame(watch); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now);      // 2: from here on nobody writes, then the picture
+    await now(); over = true; clearInterval(tick); clearInterval(eye); cancelAnimationFrame(watch); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", hiding); removeEventListener("pageshow", shown); lastGo?.close();      // 2: from here on nobody writes, then the picture
     if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { });
   } };
 };

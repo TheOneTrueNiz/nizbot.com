@@ -61,7 +61,7 @@ No game at hand? `python3 test/make_test_rom.py test.gb` writes a small home-mad
 square, A beeps, B inverts the screen. `make_test_gba.py`, `make_test_nes.py`, `make_test_sms.py` and `make_test_md.py` do the same for the others.
 
 Your progress is kept in this browser in three ways: the game's own save; **Save State** and **Load State** in the menu, one per game;
-and the last moment, taken when you leave the game or the phone hides it, and every half minute. A game is known by its checksum, not by its name.
+and the last moment, taken when the game itself has saved (within about a second), when you leave the game, the phone hides it or the page is closed or loaded again, and every half minute. A game is known by its checksum, not by its name.
 Deleting a game leaves its saves: add it again and you go on. Clearing the browser's data for the page deletes everything, so **save a copy** now and then.
 
 **Coming from version 0.5 or older?** Add your games again. The page finds the saves of that name and asks whether to use them; the old ones are copied, never changed.
@@ -109,6 +109,8 @@ every single game of that build Pocket asks first; a red dot shows that it is no
 - Made for EmulatorJS **4.2.3** and its `gb`, `gba` and `nes` systems, plus `.sms`, `.md` and `.gen` files on this page. Other versions and systems are not tested.
 - Tested in Chrome's phone mode at 360x640, 390x844 and 844x390. Needs a browser from 2023 or later
   (Chrome 105, Safari 16.4, Firefox 121). Reports from real phones are welcome.
+- Loading an older state or rewinding never puts an old save over a newer one, with one limit on `.nes`, `.sms`, `.md` and `.gen`: if the game saves within the four
+  pictures right after a load or a rewind, that save is taken for the old one until the game saves again.
 - A `.zip` may be 64 MB, a game 32 MB. Zips with a password and packed files inside a zip are refused, in plain words.
 
 ## Something is wrong?
