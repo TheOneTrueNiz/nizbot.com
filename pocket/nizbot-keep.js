@@ -26,6 +26,25 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
      for good. Nobody can see from outside whether one is on its way (Plumb 33846). So every load waits 24 pictures, less than half a second, until any save is out. Nothing is
      held or put back: what the game writes afterwards counts. A restart or rewinding in between counts instead of the load; so does leaving. The state's bytes are read when it
      is ordered and given under a name of their own: the slot they came from may have been saved into again meanwhile. "Continue" does not pass here. */
+  /* .nes .sms .md: these engines hand the save out in the very picture the game writes it, but after a load they hand out the loaded, older one (measured from outside:
+     0 pictures; a load takes hold after 1 or 2). So no waiting. newest: the save before the load. loaded: what is handed out right after it. While the engine hands out just that,
+     the game has not saved since, and the newest stays in the file. Anything else the game wrote: it counts. (The very bytes of the loaded one, saved again, cannot be told from it.) */
+  const holds = !/^(gbc?|gba)$/.test(game.ext), hand = m.functions.saveSaveFiles, bring = m.functions.loadSaveFiles, equal = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  let newest = null, loaded = null, from = 0, wound = false, watch = 0;
+  const read = () => { try { return m.FS.readFile(m.getSaveFilePath()); } catch (x) { return null; } };      // null: a game without a save
+  function settle() {
+    const now = newest && read(); if (!now) return; const n = m.getFrameNum(), older = !equal(now, newest); if (n < from) from = n;
+    if (loaded || !back && (n - from >= 4 || older && !wound)) {                       // the load has been carried out. Rewinding: only once it stands still
+      if (loaded && !equal(now, loaded)) { newest = loaded = null; return; }            // the game has saved
+      loaded = now;
+    }
+    if (older) m.FS.writeFile(m.getSaveFilePath(), newest);
+  }
+  if (holds) m.functions.saveSaveFiles = (...a) => { const r = hand(...a); settle(); return r; };
+  if (holds && bring) m.functions.loadSaveFiles = (...a) => { newest = loaded = null; return bring(...a); };      // a save file put in by hand counts
+  // looked at with every picture, not by a timer: a busy phone lets several pictures pass between two ticks, and what the game saved in them would be taken for the loaded one (seen with .md)
+  const follow = () => { cancelAnimationFrame(watch); from = m.getFrameNum(); loaded = null; const look = () => { if (over || !newest || loaded) return; if (!back && m.getFrameNum() !== from) m.functions.saveSaveFiles(); watch = requestAnimationFrame(look); }; watch = requestAnimationFrame(look); };
+  const before = () => { m.functions.saveSaveFiles(); newest = NizbotKeep.used(read()); wound = false; if (newest) follow(); };      // a second load before the game has saved: the file holds the first newest
   const load = m.functions.loadState, WAIT = "/nizbot-wait.state"; let waiting = null, looping = false;
   async function later() {
     looping = true;
@@ -42,13 +61,14 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
     } finally { looping = false; }
   }
   if (load) m.functions.loadState = (name, ...rest) => {
-    let data = null; if (/^(gbc?|gba)$/.test(game.ext) && !over && !going) try { data = m.FS.readFile(name); } catch (x) { }     // an empty slot: the engine says so itself, as ever
-    if (!data) { waiting = null; other(); return load(name, ...rest); }
+    let data = null; if (!over && !going) try { data = m.FS.readFile(name); } catch (x) { }     // an empty slot: the engine says so itself, as ever
+    if (data && holds) before();
+    if (!data || holds) { waiting = null; other(); return load(name, ...rest); }
     if (short) turn(0);                                                                // a load ends a short press that is still being made up for
     waiting = { data, rest, at: m.getFrameNum() }; if (!looping) later().catch(x => console.warn("NizBot Pocket: the state was not loaded.", x)); return 1;
   };
   let short = 0;                                                                       // the end of a short press on rewinding; any other order takes its place
-  const reset = m.functions.restart, wind = m.functions.toggleRewind, turn = on => { clearInterval(short); short = 0; other(); back = !!on; return wind(on); };
+  const reset = m.functions.restart, wind = m.functions.toggleRewind, turn = on => { clearInterval(short); short = 0; other(); if (holds && on) before(); back = !!on; if (holds && !on && newest) { wound = true; follow(); } return wind(on); };
   if (reset) m.functions.restart = (...a) => { waiting = null; if (back) turn(0); other(); return reset(...a); };
   // rewinding waits like a load; a key let go before that is made up for afterwards, as long as it was held
   if (wind) m.functions.toggleRewind = on => {
@@ -75,6 +95,7 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   // After that every regular writing looks along. Only for the engine whose states we can read
   const learn = (/^(gbc?|gba)$/.test(game.ext) ? [0, .25, .5, 1, 2, 6, 14] : []).map(s => setTimeout(() => { if (!known && !over && !going && runs() && m.supportsStates() && m.FS.readFile) { m.functions.saveSaveFiles(); mend(m.getState(), true); } }, s * 1000));
   const now = () => { if (over) return Promise.resolve(); if (busy) { again = true; return busy; } return busy = write().catch(x => console.warn("NizBot Pocket: the last moment was not kept.", x)).finally(() => { busy = null; }); };
+  if (holds && emu.nizbotSave) { newest = emu.nizbotSave; from = -Infinity; m.functions.saveSaveFiles(); } emu.nizbotSave = null;      // Continue: its moment may be older than the file, and is loaded by now
   const runs = () => !document.hidden && !emu.paused;
   async function look() {                                                              // the picture for the tile; it comes only from a running game
     if (looking || !runs()) return; looking = true;
@@ -88,7 +109,7 @@ window.NizbotKeep = (emu, game, { store = NizbotStore, quiet = 0 } = {}) => {
   // leaving: the moment first, just as it was at the tap; the picture for the tile after it, it can be missed
   return { now, async stop() {
     going = true; clearInterval(short); m.simulateInput = m.functions.simulateInput = () => { };                // no key after the tap: it could make the game save once more, newer than the moment, and Continue would go back behind that
-    await now(); over = true; clearInterval(tick); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now);      // 2: from here on nobody writes, then the picture
+    await now(); over = true; clearInterval(tick); cancelAnimationFrame(watch); learn.forEach(clearTimeout); clearTimeout(first); document.removeEventListener("visibilitychange", hidden); removeEventListener("pagehide", now);      // 2: from here on nobody writes, then the picture
     if (m.supportsStates()) seal(); await look(); if (picture) await store.leave(game, null, picture).catch(() => { });
   } };
 };
@@ -106,6 +127,8 @@ NizbotKeep.saveIn = (state, ext, length) => {
   }
   return null;
 };
+// a save the game has written into: an unused one is the same two bytes throughout, and nothing is lost with it
+NizbotKeep.used = save => save && save.some((x, i) => x !== save[i & 1]) ? save : null;
 /* Goes on at a kept moment. A core says "fine" to the order in any case, may carry it out some pictures later, and in the first second not at
    all (measured: SMS Plus GX). So this looks for itself, picture by picture: in how many bytes is the game another than the kept moment? When the
    order takes hold that number falls at once to less than half. Half a second first, because a game still starting up can grow like the kept
@@ -114,6 +137,7 @@ NizbotKeep.saveIn = (state, ext, length) => {
    Gives which order took hold, 0 = none could be seen to. */
 NizbotKeep.goOn = async (emu, state) => {
   const m = emu.gameManager, wait = ms => new Promise(r => setTimeout(r, ms)), from = m.getFrameNum(), until = Date.now() + 1e4;
+  try { emu.nizbotSave = NizbotKeep.used(m.FS.readFile(m.getSaveFilePath())); } catch (x) { }      // for .nes .sms .md: the save as it lies in the file, before the moment brings its own
   while (m.getFrameNum() - from < 30 && Date.now() < until) await wait(16);
   const apart = now => { let n = 0; for (let i = 0; i < state.length; i++) if (now[i] !== state[i]) n++; return n; };
   for (let order = 1; order <= 4; order++) {

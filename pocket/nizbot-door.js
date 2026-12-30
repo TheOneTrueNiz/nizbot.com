@@ -214,7 +214,7 @@
         // one spoiled save of another game, or a folder nobody wrote down, must not close all games: it stays in the store as it is and is left out here. Only this game's own has to be readable
         const lay = I.storeLocalEntry; I.storeLocalEntry = (path, entry, ok) => { try { F.mkdirTree(path.slice(0, path.lastIndexOf("/"))); } catch (x) { } lay(path, entry, x => ok(x && path.endsWith(`/${g.id}.srm`) ? x : null)); };
         const m = F.mount(I, { autoPersist: true }, "/data/saves").mount; m.idbPersistState = "reading"; this.EJS.nizbotFolder = m;
-        const read = left => F.syncfs(true, x => { if (!x) { m.idbPersistState = 0; (unread ? Promise.resolve() : S.moment(g).then(n => { was = n; }, () => { })).then(done); } else if (left) setTimeout(read, 300, left - 1); else { console.warn("NizBot Pocket: the saves could not be read.", x); if (running) running.unread = true; this.EJS.failedToStart = true; } }); read(3);
+        const read = left => F.syncfs(true, x => { if (!x) { m.idbPersistState = 0; (unread ? Promise.resolve() : S.moment(g).then(n => { was = n; }, () => { unread = true; })).then(done); } else if (left) setTimeout(read, 300, left - 1); else { console.warn("NizBot Pocket: the saves could not be read.", x); if (running) running.unread = true; this.EJS.failedToStart = true; } }); read(3);
       }); };
       p.getRetroArchCfg = function () { return config.call(this) + 'video_font_enable = "false"\n' + (/^gbc?$/.test(g.ext) ? 'aspect_ratio_index = "21"\n' : ""); }; };      // 21: square dots. mGBA reports 8:7 for a .gb, which left bars above and below
     window.EJS_onGameStart = async () => {

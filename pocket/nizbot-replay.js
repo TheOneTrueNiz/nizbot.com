@@ -35,8 +35,8 @@ window.NizbotReplay = (() => {
         if (name && !over && player === 0) {
           const n = m.getFrameNum(), down = value ? 1 : 0; if (down) held.add(name); else held.delete(name);
           const now = [...held].sort().join("+") || "-", at = list.at(-1);
-          // a tap shorter than one picture would vanish: its end is written into the next picture
-          if (at && at[0] >= n) { if (down) at[1] = now; else { list.push([at[0] + 1, now]); size += 24; } } else if (!at || at[1] !== now) { list.push([n, now]); size += 12 + now.length; }
+          // the engine looks at the keys once a picture: only what is held at its end counts, and a tap that goes down and up within one it never sees (measured, all five kinds of game)
+          if (at && at[0] === n) { at[1] = now; size += now.length; } else if (!at || at[1] !== now) { list.push([n, now]); size += 12 + now.length; }
         }
       } catch (x) { fail(x); }
       return press(player, key, value);
