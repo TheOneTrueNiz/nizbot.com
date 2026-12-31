@@ -46,3 +46,12 @@
 .ask3 button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}.ask3 .left{font-size:1.25rem;margin:.4rem 0}.ask3 .left:empty{margin:0}.ask3 button[hidden]{display:none}
 @media (max-width:760px){.tablewrap.wide{display:none}.mow dl>div{grid-template-columns:5.6rem 1fr}}
 @media print{.ask3{display:none}}
+
+/* the e-bikes: no scene yet = a quiet dark first screen */
+.bikes .ghead .home{color:var(--text)}.bikes .hero{background:var(--ground)}.bikes .hero::after{background:linear-gradient(0deg,var(--ground),transparent 13%)}.bikes .hero h1,.bikes .guide h2{font-weight:300;letter-spacing:-.02em}.bikes .hero h1,.bikes .hero p{color:var(--text)!important}.bikes .hero h1{font-size:4.6vw}.bikes .hero>div{top:9vw}
+.bikes .hero.plain{aspect-ratio:auto;height:auto;padding:9vw 5.2vw 3vw}.bikes .hero.plain>div{position:static}.bikes .hero.plain::after{display:none}
+.bikes .ask{margin-top:2.4rem}.bikes #road p.treads.upto{max-width:44rem;color:var(--text);font-size:1.15rem;line-height:1.45}
+@media (max-width:760px){.bikes .hero h1{font-size:clamp(2rem,10vw,3.4rem);white-space:normal}.bikes .hero.plain{padding:84px 20px 28px;min-height:0}.bikes .hero.plain>div>p:last-child{position:static}}
+
+.bikes .mow dd,.bikes .mow details p{overflow-wrap:anywhere}.bikes .mows{margin-bottom:2.4rem}
+@media (max-width:360px){.bikes .mow .go{white-space:normal;padding:0 1.1rem}}

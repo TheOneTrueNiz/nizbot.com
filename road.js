@@ -9,7 +9,7 @@ import { bikes as read, rolling } from './ebikes-list.js';
   let bikes;
   try {
     bikes = read(body.closest('table')).map(b => ({ id: b.id, maker: b.maker, model: b.model, lo: b.low, hi: b.high, claim: `${b.upTo ? 'up to ' : b.low + ' to '}${b.high} mi${b.rangeNote ? ' ' + b.rangeNote : ''}`,
-      price: b.priceText.match(/^\$[\d,]+(?:-[\d,]+)?/)[0].replace('-', ' to ') + (/\(sale\b/.test(b.priceText) ? ', sale' : '') }));
+      weight: b.pounds ? b.pounds + ' lb' : 'weight not stated' }));
   } catch (e) { console.warn('road:', e.message); return; }
   const N = bikes.length;
   if (N < 2 || N > 16) return;                                 // 16 lanes is what the shader holds
@@ -30,10 +30,10 @@ import { bikes as read, rolling } from './ebikes-list.js';
   keys.append(less, more); at.append(num, say); stage.append(gl0, lamp, at);
   const items = bikes.map(b => {
     const li = el('li'), a = el('a'), sw = el('canvas', 'road-tread'), t = el('span', 'road-text');
-    a.href = '#' + b.id; sw.width = 56; sw.height = 60; sw.setAttribute('aria-hidden', 'true');
-    t.append(el('span', 'road-maker', b.maker + ' '), el('span', 'road-model', b.model + ' '), el('span', 'road-claim', b.claim), el('span', 'road-price', b.price)); a.append(sw, t); li.append(a); list.append(li); return li;
+    a.href = '#m-' + b.id; sw.width = 56; sw.height = 60; sw.setAttribute('aria-hidden', 'true');
+    t.append(el('span', 'road-maker', b.maker + ' '), el('span', 'road-model', b.model + ' '), el('span', 'road-claim', b.claim), el('span', 'road-price', b.weight)); a.append(sw, t); li.append(a); list.append(li); return li;
   });
-  const WORD = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const WORD = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
 
   // ---- shaders
   const HEAD = `#version 300 es
@@ -46,6 +46,7 @@ float ed(float lo,float x,float g){return clamp((x-lo)*g+.5,0.,1.);}
 float tread(int k,float u,float v){float a=abs(v);
  if(k==0)return ed(.26,saw(u/21.+a*.9),9.)*ed(.07,a,20.);
  if(k==1)return max(a<.42?ed(.30,saw(u/19.),9.):0.,a>.50?ed(.30,saw(u/19.+.5),9.):0.);
+ if(k==10)return ed(.12,abs(a-.52)*2.8,9.)*ed(.12,saw(u/22.+a*.9)*step(.52,a)+step(a,.52),9.)*ed(.08,a,20.);
  if(k==2)return ed(.10,abs(a-.33)*2.6,9.)*ed(.10,abs(a-.70)*3.,9.);
  if(k==3)return min(ed(.26,saw(u/15.+v*1.2),9.),ed(.26,saw(u/15.-v*1.2),9.));
  if(k==4)return max(a<.28?ed(.12,saw(u/30.),9.):0.,a>.38?ed(.28,saw(u/24.+a*.7),9.):0.);
@@ -54,7 +55,7 @@ float tread(int k,float u,float v){float a=abs(v);
  if(k==7)return ed(.10,abs(a-.20)*3.,9.)*ed(.16,saw(u/36.+a*.45),9.);
  if(k==8)return max(a<.34?ed(.36,saw(u/22.+.5),9.):0.,a>.44?ed(.34,saw(u/22.),9.):0.);
  return ed(.26,saw(u/27.-a*1.1),9.)*ed(.07,a,20.);}
-float width(int k){float w[10]=float[10](19.,22.,15.,16.5,22.,25.,20.,19.,24.,23.);return w[k%10]*uTw;}
+float width(int k){float w[11]=float[11](19.,22.,15.,16.5,22.,25.,20.,19.,24.,23.,21.);return w[k%11]*uTw;}
 `;
   const VS = `#version 300 es
 void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}`;
@@ -71,7 +72,7 @@ void main(){vec4 s=vec4(0.);
    if(abs(v)>1.15||mi<0.||mi>hi)continue;
    // how wet: "up to" dries from the first mile, a span is wet to its low figure and dries toward the high one
    float moist=lo<=0.?1.25-1.02*pow(clamp(mi/hi,0.,1.),1.3):1.5-1.27*clamp((mi-lo)/(hi-lo),0.,1.);
-   wet=max(wet,clamp((moist-.12+.30*(.34*sl+.75*fi-.25*st))*1.9,0.,1.)*clamp(mi/1.6,0.,1.)*clamp((hi-mi)/1.2,0.,1.)*tread(i%10,gy*uTread,v)*clamp((1.-abs(v))*hw*sc/1.3+.5,0.,1.));}
+   wet=max(wet,clamp((moist-.12+.30*(.34*sl+.75*fi-.25*st))*1.9,0.,1.)*clamp(mi/1.6,0.,1.)*clamp((hi-mi)/1.2,0.,1.)*tread(i%11,gy*uTread,v)*clamp((1.-abs(v))*hw*sc/1.3+.5,0.,1.));}
   float gl=.10+.55*pow(clamp(.55+.45*fi+.25*sl,0.,3.),1.6)+1.5*clamp(rip-.95,0.,3.);
   s+=vec4(wet*gl/4.,st/4.,wet,.5-.5*cos(6.2832*(sl*.20+gx*uTread/1400.)));}
  o=s*.25;}`;
@@ -94,7 +95,7 @@ void main(){vec2 uv=gl_FragCoord.xy/uSize,p=vec2(gl_FragCoord.x,uSize.y-gl_FragC
  float top=clamp(p.y/120.,0.,1.),foot=clamp((uSize.y/uTex-p.y)/34.,0.,1.);c*=pow(top,1.3)*foot;
  c=pow(1.-exp(-c*1.7),vec3(1./2.2));o=vec4(c+(h1(gl_FragCoord.xy)-.5)/255.,1.);}`;
   const FS_SWATCH = HEAD + `out vec4 o;void main(){vec2 p=gl_FragCoord.xy;int k=int(p.y/60.);vec2 u=vec2(p.x/28.-1.,fract(p.y/60.));float e=u.y*2.-1.;
- o=vec4(vec3(.925,.905,.878)*tread(k%10,u.y*63.,u.x)*clamp((1.-abs(u.x))*14.,0.,1.)*clamp((1.-abs(e))*14.,0.,1.)*mix(.8,.5,u.y),1.);}`;
+ o=vec4(vec3(.925,.905,.878)*tread(k%11,u.y*63.,u.x)*clamp((1.-abs(u.x))*14.,0.,1.)*clamp((1.-abs(e))*14.,0.,1.)*mix(.8,.5,u.y),1.);}`;
 
   let P = null, noiseTex, groundTex, fbo, G = null;
   const program = fs => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h) || 'shader'); gl.attachShader(p, h); }
