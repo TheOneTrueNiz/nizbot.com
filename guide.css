@@ -33,9 +33,10 @@
   .guide tbody th{font-size:1.2rem;margin-bottom:6px}
   .guide td::before{content:attr(data-col) ": ";color:var(--muted)}
 }
-@media (prefers-contrast:more){main.guide .claim{color:var(--text)}}
+main #road .treads:first-of-type{display:block}          /* "Prices change" stands there also without the drawing: no script, or on paper */
+@media (prefers-contrast:more){main.guide .claim,main #road :is(p,span,b,a,button){color:var(--text)}}
 @media print{
-  main.guide .claim{color:var(--text)}
+  main.guide .claim,main #road :is(p,span,b,a){color:var(--text)}main #road .treads~.treads,.road-tread{display:none!important}
   .guide{padding:0;display:block}.guide>*+*{margin-top:12px}
   .tablewrap{overflow:visible}.guide table{min-width:0;font-size:9pt}.guide tr{break-inside:avoid}.guide thead{display:table-header-group}
   .clip,#road .road-stage,.road-keys{display:none}

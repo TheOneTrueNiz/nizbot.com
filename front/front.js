@@ -52,8 +52,8 @@ vec3 shade(vec3 p,vec3 rd,float id){vec3 n=nor(p),r=reflect(rd,n);float a=ao(p,n
   float w=PX*TT*.75,v=9.;
   if(id>1.5){v=vz(q.xy);vec2 gv=normalize(vec2(vz(q.xy+vec2(.003,0.))-vz(q.xy-vec2(.003,0.)),vz(q.xy+vec2(0.,.003))-vz(q.xy-vec2(0.,.003)))+1e-5);
     float bv=smoothstep(.034,.0,v)*smoothstep(.10,.45,dot(n,-rd));vec3 m=n-vec3(gv,0.)*bv*.85;n=normalize(m);r=reflect(rd,n);}                                       // the head rolls softly into the opening
-  float k=max(dot(n,normalize(vec3(-.45,.85,.35))),0.);vec3 al=vec3(.030,.030,.032);vec3 c=al*(k*.85+.10*max(n.y,0.)+.05)*a;
-  vec3 sp=env(r)*(.18+.82*fr)*.62;vec3 hf=normalize(l-rd);sp+=glow()*pow(max(dot(n,hf),0.),46.)*fc*.95/(d2+.3)*step(p.y,3.2);c+=sp*mix(.35,1.,a)+g*.17;
+  float kw=pow(clamp(dot(n,normalize(vec3(-.45,.85,.35)))*.62+.38,0.,1.),1.6),kf=clamp(dot(n,normalize(vec3(.85,-.10,.5)))*.6+.4,0.,1.);vec3 al=vec3(.74,.725,.70),c=al*((kw*.85+.06*max(n.y,0.)+.035)*a+vec3(.55,.72,1.)*.16*kf*kf*a);          // white (LENS 9828829b): the light wraps round him, a cool one answers from the right
+  vec3 sp=env(r)*(.18+.82*fr)*.62;vec3 hf=normalize(l-rd);sp+=glow()*pow(max(dot(n,hf),0.),46.)*fc*.95/(d2+.3)*step(p.y,3.2);c+=sp*mix(.35,1.,a)+g*.30;
   if(id<1.5&&p.y>1.7&&p.y<2.4){float e=abs(p.y-1.98-.05*p.x*p.x),ww=max(.0075,PX*TT*.8);c*=1.-.80*smoothstep(ww+PX*TT,ww*.35,e);}               // one fine seam round the chest, never thinner than a point
 #ifdef BAKE
   c=mix(c,vec3(.0012),smoothstep(w,-w,v));          // seen only in the floor: dark glass
@@ -92,9 +92,9 @@ void main(){vec2 fc=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);PX=1./(2.9*uF);
   float e=smoothstep(0.,uD*150.,fc.x)*smoothstep(0.,uD*60.,uR.y-fc.y)*smoothstep(0.,uD*60.,fc.y);s=mix(vec3(.0018),s,e);s=mix(s*12.92,1.055*pow(max(s,1e-5),vec3(1./2.4))-.055,step(.0031308,s));s+=(h1(fc+vec2(11.,3.))+h1(fc+vec2(5.,91.))-1.)*1.2/255.;o=vec4(s,1.);
 #endif
 }`;
-let gl=null,P=[],A={},raf=0,mode=0,M=[0,0,0,0],E=[-.45,0],O=1,L=1,shown=0,tex,fb,row=0,baked=false,Z=0,px=null,seen=true,last=0,slow=0,cnt=0;M[0]=1;
+let gl=null,P=[],A={},raf=0,mode=0,M=[0,0,0,0],E=[-.82,-.35],O=1,L=1,shown=0,tex,fb,row=0,baked=false,Z=0,px=null,seen=true,last=0,slow=0,cnt=0;M[0]=1;
 const finger=matchMedia('(hover: none)');
-function still_(){gl=null;cv.style.display='none';window.ready='still'}            // no 3D, too slow, or the card went away: the picture under it stays
+function still_(){gl=null;document.documentElement.classList.add('flat');cv.style.display='none';window.ready='still'}            // no 3D, too slow, or the card went away: the picture under it stays
 async function init(){const g=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});if(!g)return false;
   const N=g.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|softpipe|basic render|software/i.test(g.getParameter(N?N.UNMASKED_RENDERER_WEBGL:g.RENDERER)))return false;          // a computer without a graphics chip is not even tried: the picture stays. The name is looked at here and goes nowhere
   if(!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return false;
@@ -103,7 +103,7 @@ async function init(){const g=cv.getContext('webgl2',{antialias:false,alpha:fals
   const X=g.getExtension('KHR_parallel_shader_compile');if(X)while(P.some(q=>!g.getProgramParameter(q.p,X.COMPLETION_STATUS_KHR))){if(g.isContextLost())return false;await new Promise(r=>setTimeout(r,60))}
   for(const q of P){if(!g.getProgramParameter(q.p,g.LINK_STATUS)){console.warn(g.getShaderInfoLog(q.f)||'link');return false}for(const n of['uR','uC','uF','uT','uD','uM','uE','uAA','uO','uS'])q.u[n]=g.getUniformLocation(q.p,n)}
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);tex=g.createTexture();fb=g.createFramebuffer();if(g.isContextLost())return false;gl=g;return true}
-function size(){if(!gl)return;const b=cv.parentNode,w=b.clientWidth,h=b.clientHeight,ph=document.documentElement.clientWidth<=innerHeight,B=ph?{w,h,cx:w*.5,cy:h*.485,f:h*.70}:{w,h,cx:w*.52,cy:h*.475,f:Math.min(h*.78,document.documentElement.clientWidth*.60)};
+function size(){if(!gl)return;const b=cv.parentNode,w=b.clientWidth,h=b.clientHeight,ph=document.documentElement.clientWidth<=innerHeight,B=ph?{w,h,cx:w*.5,cy:h*.485,f:h*.70}:{w,h,cx:w*.5,cy:h*.475,f:Math.min(h*.78,document.documentElement.clientWidth*.60)};
   const z=Math.min(devicePixelRatio||1,1.5)*(Z||1),W=Math.round(B.w*z),H=Math.round(B.h*z);if(W===cv.width&&H===cv.height&&A.f===B.f&&baked)return;
   A=B;A.z=z;cv.width=W;cv.height=H;cv.style.transition='';cv.style.opacity=0;baked=false;row=0;gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,W,H,0,gl.RGBA,gl.HALF_FLOAT,null);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)still_()}
@@ -112,13 +112,22 @@ const STRIPS=20;
 function bake(){const H=cv.height,a=Math.floor(H*row/STRIPS),b=Math.floor(H*(row+1)/STRIPS);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,a,cv.width,b-a);put(0,1);gl.disable(gl.SCISSOR_TEST);if(++row>=STRIPS)baked=true}                                     // the body, a strip at a time, so nothing stutters
 function draw(t){if(gl&&baked)put(t,0)}
 function show(){cv.style.transition=still.matches?'':'opacity .7s';cv.style.opacity=1;window.ready=true}
-function line(m){document.querySelectorAll('.made a').forEach((x,i)=>x.classList.toggle('on',i+1===m))}
-function choose(m){mode=m;line(m);if(still.matches&&gl&&baked){M=[0,0,0,0];M[shown=m]=1;O=L=1;draw(1.9)}}
-document.querySelectorAll('.made a').forEach(a=>{const m=+a.dataset.m;a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&choose(m));a.addEventListener('focus',()=>a.matches(':focus-visible')&&choose(m));a.addEventListener('blur',()=>choose(0))});$('.made').addEventListener('pointerleave',()=>choose(0));
+// the doors: every link in the first picture he may look at. data-m (1 game, 2 strings, 3 paint) puts a picture into his visor, without it he keeps his eyes and turns them to the door
+const D=[...document.querySelectorAll('.first .made a,.first [data-look]')],pic=a=>+(a&&a.dataset.m)||0,cut=v=>Math.max(-1,Math.min(1,v));let at=null,had=null,since=0;const YOU=[-.82,-.35];                 // -.82: the camera stands 16 degrees to his left, so that is straight at the visitor; left and right door lie evenly beside it
+function to(a){if(!a||!A.w)return null;const b=cv.getBoundingClientRect(),r=a.getBoundingClientRect();return[-.82+1.13*cut((r.left+r.width/2-b.left-A.cx)/innerWidth*3),cut(-(r.top+r.height/2-b.top-A.cy+A.f*.36)/innerHeight*1.5)]}
+function line(){D.forEach(x=>x.classList.toggle('on',x===at))}
+function choose(a){at=a;mode=pic(a);line();if(still.matches&&gl&&baked){M=[0,0,0,0];M[shown=mode]=1;O=L=1;E=!mode&&(a&&a.dataset.look==='you'?YOU:to(a))||[-.45,0];draw(1.9)}}
+D.forEach(a=>{a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&choose(a));a.addEventListener('focus',()=>a.matches(':focus-visible')&&choose(a));a.addEventListener('blur',()=>choose(null))});new Set(D.map(a=>a.parentNode)).forEach(b=>b.addEventListener('pointerleave',()=>choose(null)));
+// his four notes: only after a tap on him. The lid shuts on the third note and opens on the last, read off the sound itself, so it fits on a slow line too
+const sing=$('#notes');let au=null,tap=0;
+sing.addEventListener('click',()=>{tap=performance.now();was=0;go();if(!sing.dataset.src)return;if(!au){au=new Audio(sing.dataset.src);au.addEventListener('playing',()=>{was=0;go()})}au.currentTime=0;au.play().catch(()=>{})});
+function lid(){const on=au&&!au.paused,s=on?au.currentTime-(+sing.dataset.first||0):tap?(performance.now()-tap)/1000+(sing.dataset.src?0:.6):9,r=(a,b)=>Math.max(0,Math.min(1,(s-a)/(b-a)));return 1-r(.70,.76)+r(.93,1.03)}      // with the sound: on its third note; without: right after the tap
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&A.w){const b=cv.getBoundingClientRect();px=[(e.clientX-b.left-A.cx)/innerWidth*2,-(e.clientY-b.top-A.cy*.45)/innerHeight*2]}});
-function step(dt,t){let m=mode;const c=v=>Math.max(-1,Math.min(1,v)),a=m?[-.10,0]:px?px.map(c):[-.45*(Math.sin(t*.37)>.2),.12*Math.sin(t*.29)];
-  if(finger.matches&&!mode){const c=[0,...[...document.querySelectorAll('.made a')].filter(a=>a.offsetParent).map(a=>+a.dataset.m)];m=c[Math.floor(t/4.2)%c.length];line(m)}                      // a finger cannot point: the face goes through the three by itself
-  if(m!==shown){L=Math.max(0,L-dt/.16);if(!L){M=[0,0,0,0];M[shown=m]=1}}else L=Math.min(1,L+dt/.34);O=L*L*(3-2*L);   // first the lid closes, then the next thing opens
+function step(dt,t){
+  if(finger.matches&&D.length){const c=[null,...D.filter(a=>a.offsetParent)],a=c[Math.floor(t/4.2)%c.length];if(a!==at){at=a;mode=pic(a);line()}}          // a finger cannot point: he looks from door to door by himself
+  if(at!==had){had=at;since=t}          // data-look="you": first a glance at the door, then he looks at you
+  const m=mode,a=m?[-.10,0]:at&&at.dataset.look==='you'&&t-since>1.1?YOU:to(at)||(px?px.map(cut):[-.45*(Math.sin(t*.37)>.2),.12*Math.sin(t*.29)]);
+  if(m!==shown){L=Math.max(0,L-dt/.16);if(!L){M=[0,0,0,0];M[shown=m]=1}}else L=Math.min(1,L+dt/.34);O=L*L*(3-2*L)*lid();   // first the lid closes, then the next thing opens
   const q=1-Math.exp(-dt*3.4);for(let i=0;i<2;i++)E[i]+=(a[i]-E[i])*q}
 let was=0,t0=0,bad=0;
 function frame(n){raf=0;const t=n/1000;if(!gl)return;
@@ -128,5 +137,6 @@ function frame(n){raf=0;const t=n/1000;if(!gl)return;
 function go(){if(!raf&&gl&&seen&&!document.hidden&&(!baked||!still.matches))raf=requestAnimationFrame(frame)}
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;was=0;go()}).observe(cv);document.addEventListener('visibilitychange',()=>{was=0;go()});still.addEventListener('change',go);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();still_()});
+addEventListener('hashchange',()=>{at=null;mode=0;line();size();go()});      // a door opened or closed: his place may be another size
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();go()},160)});
 const start=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(async()=>{if(await init()){size();go()}else still_()})));document.readyState==='complete'?start():addEventListener('load',start);          // first the page stands there, then he learns to move
