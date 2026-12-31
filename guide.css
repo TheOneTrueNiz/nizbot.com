@@ -40,3 +40,9 @@
   .tablewrap{overflow:visible}.guide table{min-width:0;font-size:9pt}.guide tr{break-inside:avoid}.guide thead{display:table-header-group}
   .clip,#road .road-stage,.road-keys{display:none}
 }
+/* sources.html: one film beside its words, on a phone above them */
+.case{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:2.5rem;align-items:start;margin-top:3rem}
+.case video{width:100%;height:auto;display:block;background:#0b0907;border-radius:6px}
+.case h2{margin-top:0}
+.case li{margin-bottom:.75rem}
+@media (max-width:760px){.case{grid-template-columns:minmax(0,1fr);gap:1.5rem}.case video{max-width:20rem}}
