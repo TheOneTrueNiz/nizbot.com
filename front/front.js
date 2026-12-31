@@ -8,7 +8,7 @@ float rb(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(m
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
 const vec3 HP=vec3(0.,3.52,.04);const float VW=.60,VH=.235;
 mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-vec3 head(vec3 p){vec3 q=p-HP;q.xz*=rt(-uE.x*.34);q.yz*=rt(uE.y*.20);return q;}
+vec3 head(vec3 p){vec3 q=p-HP;q.xz*=rt(uE.x*.34);q.yz*=rt(uE.y*.20);return q;}
 float hd(vec3 q){return rb(q,vec3(.80,.60,.64),.575);}
 float vz(vec2 p){vec2 v=abs(p)-vec2(VW,VH)+.225;return length(max(v,0.))+min(max(v.x,v.y),0.)-.225;}   // the opening of the visor
 float bd(vec3 p){float d=rb(p-vec3(0.,1.42,0.),vec3(1.06,1.18,.86),.84);return d;}
@@ -95,9 +95,9 @@ void main(){vec2 fc=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y);PX=1./(2.9*uF);
 let gl=null,P=[],A={},raf=0,mode=0,M=[0,0,0,0],E=[-.45,0],O=1,L=1,shown=0,tex,fb,row=0,baked=false,Z=0,px=null,seen=true,last=0,slow=0,cnt=0;M[0]=1;
 const finger=matchMedia('(hover: none)');
 function still_(){gl=null;cv.style.display='none';window.ready='still'}            // no 3D, too slow, or the card went away: the picture under it stays
-async function init(){const g=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
-  const I=g&&g.getExtension('WEBGL_debug_renderer_info');if(I&&/swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(I.UNMASKED_RENDERER_WEBGL)))return false;          // only an imitated card: the picture at once. The name is looked at here and goes nowhere
-  if(!g||!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return false;
+async function init(){const g=cv.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});if(!g)return false;
+  const N=g.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|softpipe|basic render|software/i.test(g.getParameter(N?N.UNMASKED_RENDERER_WEBGL:g.RENDERER)))return false;          // a computer without a graphics chip is not even tried: the picture stays. The name is looked at here and goes nowhere
+  if(!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float')))return false;
   const s=(t,x)=>{const h=g.createShader(t);g.shaderSource(h,x);g.compileShader(h);return h},v=s(g.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
   P=['','#define BAKE\n'].map(d=>{const p=g.createProgram(),f=s(g.FRAGMENT_SHADER,FS.replace('\n','\n'+d));g.attachShader(p,v);g.attachShader(p,f);g.bindAttribLocation(p,0,'a');g.linkProgram(p);return{p,f,u:{}}});          // two small programs build far quicker than one with everything in it
   const X=g.getExtension('KHR_parallel_shader_compile');if(X)while(P.some(q=>!g.getProgramParameter(q.p,X.COMPLETION_STATUS_KHR))){if(g.isContextLost())return false;await new Promise(r=>setTimeout(r,60))}
