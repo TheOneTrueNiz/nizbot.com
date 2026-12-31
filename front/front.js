@@ -119,9 +119,9 @@ function line(){D.forEach(x=>x.classList.toggle('on',x===at))}
 function choose(a){at=a;mode=pic(a);line();if(still.matches&&gl&&baked){M=[0,0,0,0];M[shown=mode]=1;O=L=1;E=!mode&&(a&&a.dataset.look==='you'?YOU:to(a))||[-.45,0];draw(1.9)}}
 D.forEach(a=>{a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&choose(a));a.addEventListener('focus',()=>a.matches(':focus-visible')&&choose(a));a.addEventListener('blur',()=>choose(null))});new Set(D.map(a=>a.parentNode)).forEach(b=>b.addEventListener('pointerleave',()=>choose(null)));
 // his four notes: only after a tap on him. The lid shuts on the third note and opens on the last, read off the sound itself, so it fits on a slow line too
-const sing=$('#notes');let au=null,tap=0;
-sing.addEventListener('click',()=>{tap=performance.now();was=0;go();if(!sing.dataset.src)return;if(!au){au=new Audio(sing.dataset.src);au.addEventListener('playing',()=>{was=0;go()})}au.currentTime=0;au.play().catch(()=>{})});
-function lid(){const on=au&&!au.paused,s=on?au.currentTime-(+sing.dataset.first||0):tap?(performance.now()-tap)/1000+(sing.dataset.src?0:.6):9,r=(a,b)=>Math.max(0,Math.min(1,(s-a)/(b-a)));return 1-r(.70,.76)+r(.93,1.03)}      // with the sound: on its third note; without: right after the tap
+const sing=$('#notes');let au=null,tap=0,mute=!sing.dataset.src;
+sing.addEventListener('click',()=>{tap=performance.now();was=0;go();if(!sing.dataset.src)return;mute=false;if(!au){au=new Audio(sing.dataset.src);au.addEventListener('playing',()=>{was=0;go()})}au.currentTime=0;au.play().catch(()=>{mute=true;tap=performance.now();was=0;go()})});
+function lid(){const on=!mute&&au&&!au.paused,s=on?au.currentTime-(+sing.dataset.first||0):tap?(performance.now()-tap)/1000+(mute?.6:0):9,r=(a,b)=>Math.max(0,Math.min(1,(s-a)/(b-a)));return 1-r(.70,.76)+r(.93,1.03)}      // with the sound: on its third note; without: right after the tap
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&A.w){const b=cv.getBoundingClientRect();px=[(e.clientX-b.left-A.cx)/innerWidth*2,-(e.clientY-b.top-A.cy*.45)/innerHeight*2]}});
 function step(dt,t){
   if(finger.matches&&D.length){const c=[null,...D.filter(a=>a.offsetParent)],a=c[Math.floor(t/4.2)%c.length];if(a!==at){at=a;mode=pic(a);line()}}          // a finger cannot point: he looks from door to door by himself

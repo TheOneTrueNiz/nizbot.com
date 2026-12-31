@@ -51,3 +51,7 @@ html,body{background:#000}
   .road-text .road-model{font-size:1.0625rem}.road-text>span{font-size:.9375rem;line-height:1.45}
   .road-keys{justify-content:center;padding:14px 0 0}
 }
+/* room for the road before it is drawn, measured at 14 widths. If it never comes, the room closes after 6 seconds */
+@media (scripting:enabled){#road:not(.ready){min-height:1504px;animation:road-off 1ms 6s forwards}main #road:not(.ready) .treads{visibility:hidden;animation:road-say 1ms 6s forwards}}
+@media (scripting:enabled) and (min-width:310px){#road:not(.ready){min-height:1392px}}@media (scripting:enabled) and (min-width:345px){#road:not(.ready){min-height:1310px}}@media (scripting:enabled) and (min-width:380px){#road:not(.ready){min-height:1287px}}@media (scripting:enabled) and (min-width:415px){#road:not(.ready){min-height:1260px}}@media (scripting:enabled) and (min-width:560px){#road:not(.ready){min-height:1171px}}@media (scripting:enabled) and (min-width:1000px){#road:not(.ready){min-height:1087px}}@media (scripting:enabled) and (min-width:1100px){#road:not(.ready){min-height:1065px}}@media (scripting:enabled) and (min-width:1400px){#road:not(.ready){min-height:1045px}}
+@keyframes road-off{to{min-height:0}}@keyframes road-say{to{visibility:visible}}@media print{#road:not(.ready){min-height:0}main #road:not(.ready) .treads{visibility:visible}}

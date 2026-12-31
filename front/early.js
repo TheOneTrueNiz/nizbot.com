@@ -1,0 +1,2 @@
+// runs before the first picture: can this device draw the robot live? If not, the page starts in its simple layout and nothing moves later
+(()=>{let ok=false;try{const c=document.createElement('canvas'),g=c.getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(g){const n=g.getExtension('WEBGL_debug_renderer_info');ok=!/swiftshader|llvmpipe|softpipe|basic render|software/i.test(g.getParameter(n?n.UNMASKED_RENDERER_WEBGL:g.RENDERER));const l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(e){}if(!ok)document.documentElement.classList.add('flat')})();

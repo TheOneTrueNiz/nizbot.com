@@ -1,4 +1,6 @@
 /* A list: a table on wide screens, one block for each thing on a phone. Colors and letters come from site.css. */
+@font-face{font-family:"Face wait";src:local("Arial"),local("Liberation Sans"),local("Helvetica"),local("Roboto");size-adjust:102.5%;ascent-override:106.3%;descent-override:31.2%;line-gap-override:0%}
+:root{--display:Face,"Face wait","Helvetica Neue",Arial,sans-serif}
 .ghead{max-width:1180px;margin:0 auto;padding:14px 20px 0}
 .ghead .home{display:inline-flex;align-items:center;min-height:44px;font:400 1.35rem/1 var(--display);letter-spacing:-.02em;color:var(--text);text-decoration:none}
 .guide{max-width:1180px;margin:0 auto;padding:20px 20px 64px;display:grid;gap:18px}
@@ -34,6 +36,12 @@
   .guide td::before{content:attr(data-col) ": ";color:var(--muted)}
 }
 main #road .treads:first-of-type{display:block}          /* "Prices change" stands there also without the drawing: no script, or on paper */
+/* the answer as large as the window (neo, fcc) */
+.ans{min-height:calc(90vh - 80px);min-height:calc(90svh - 80px);display:flex;flex-direction:column;justify-content:center;padding-bottom:4vh}
+.guide .ans h1{margin:0;font:400 clamp(1.15rem,1.7vw,1.7rem)/1.4 var(--display);letter-spacing:0;color:var(--muted)}
+.guide .ans .big{max-width:none;margin:.12em 0 .22em -.045em;font:250 clamp(4rem,min(13vw,25vh),13rem)/.95 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.guide .ans .sm{max-width:34em;margin:0;font-size:clamp(1.15rem,1.7vw,1.6rem);line-height:1.4}.guide .ans .disclosure{margin-top:2.2em;color:var(--muted)}
+@media print{.ans{min-height:0}.guide .ans .big{font-size:3rem}}
 @media (prefers-contrast:more){main.guide .claim,main #road :is(p,span,b,a,button){color:var(--text)}}
 @media print{
   main.guide .claim,main #road :is(p,span,b,a){color:var(--text)}main #road .treads~.treads,.road-tread{display:none!important}

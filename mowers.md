@@ -1,0 +1,381 @@
+# Robot lawn mowers side by side: price, slope, edges, safety
+
+[NizBot.](https://nizbot.com/)
+
+(Picture: Evening sun over a wide lawn. A robot mower drives away and cuts one bright strip. Our small white robot stands beside it and watches.)
+
+## Nobody on the lawn. That’s the point.
+
+You don’t have to be out there in the blazing sun with the mosquitoes, the fire ants and the red wasps.
+
+See the eight robot mowers
+
+Our drawing, not a product.
+
+We get paid if you buy the Mammotion through our link. The other links don’t pay us anything. Either way, the table just goes by price.
+
+## Before the price: who is on the lawn?
+
+We opened the manuals of four of these eight mowers: Segway, Worx, ECOVACS and eufy. All four warn about children near a running mower. In the text of the eight sales pages we found no warning about children or pets.
+
+We didn’t check any text inside photos or videos.
+
+One example, both from eufy:
+
+> “Pet-Friendly Mowing”
+
+[The sales page](https://www.eufy.com/products/t280l1a1)
+
+> “Do not use the product when people, especially children or animals, are present in the working area.”
+
+[The manual](https://cdn.shopify.com/s/files/1/0504/7094/4954/files/T280L_EN_UG_V1_20260929.pdf?v=1791515012)
+
+The sales page does warn about the camera’s blind spots, and the manual says the mower avoids pets. But the manual still tells you not to run it with people or animals in the area.
+
+## What is your yard like?
+
+Illustrations, not product photos.
+
+Seven of these eight can work without a wire.
+
+(Picture: A small robot mower on a short lawn in front of a white picket fence at sunset.)
+
+Illustration
+
+Small yard
+
+### ANTHBOT M5
+
+$679.00 (regular $799.00)
+
+Made for up to 1/8 acre. Also the lowest price of the eight.
+
+The catch: Its network service is free for 3 months, then about $40 a year.
+
+[See it at ANTHBOT, $679.00](https://anthbot.com/products/m5-robot-lawn-mower)
+
+Picked for the smallest yard rating.
+
+(Picture: A robot mower on tracks driving across a steep green hill.)
+
+Illustration
+
+Steep
+
+### Lymow One Plus
+
+$2,999.00 ($3,199.00 with the fast charger)
+
+The steepest slope any of the eight claims: 100 percent, 45 degrees.
+
+The catch: Its page names no noise level.
+
+Highest slope rating under $2,000: Mammotion LUBA mini 2, 80 percent, $1,699.00 (regular $1,999.00). For the edge of the lawn neither states a number.
+
+[See it at Lymow, $2,999.00](https://www.lymow.com/products/lymow-one-plus-robotic-lawn-mower)
+
+Picked for the highest slope rating.
+
+(Picture: A robot mower trimming the grass right up to a brick wall.)
+
+Illustration
+
+Tight edges
+
+### ECOVACS GOAT O1000 LiDAR PRO
+
+$1,499.99
+
+It has its own string trimmer. ECOVACS says it cuts to about 0 inches from the edge.
+
+The catch: With the trimmer running it is much louder: 81 decibels instead of 61. And at the edge it climbs only 17 percent, not 45. It needs new trimmer line every 4 to 8 weeks.
+
+[See it at ECOVACS, $1,499.99](https://www.ecovacs.com/us/shop/goat-robotic-lawn-mower/goat-o1000-lidar-pro)
+
+Picked for the closest edge cut.
+
+(Picture: A robot mower parked under its charging roof at dusk.)
+
+Illustration
+
+Long warranty
+
+### Husqvarna Automower 410 iQ
+
+$2,599.99
+
+Four years, the longest stated by any of the eight.
+
+The catch: Out of stock online. Dealers sell it.
+
+[See it at Husqvarna, $2,599.99](https://www.husqvarna.com/us/robotic-lawn-mowers/automower-410-iq/)
+
+Picked for the longest warranty.
+
+We haven’t tested these. We picked them by the numbers on the companies’ product pages and in their manuals. The full table is below.
+
+## All eight, by price
+
+Got St. Augustine or zoysia? eufy says its mower isn’t recommended for either. We haven’t checked all the others yet, so ask before you buy.
+
+### ANTHBOT M5
+
+$679.00 (regular $799.00)
+
+- Yard: 1/8 acre
+
+- Slope: 45% (24°) edge: not stated
+
+- Wire: No wire: satellite and cameras
+
+Know this first: we don’t know if it still mows once the free signal runs out. Ask.
+
+First year on top: about $40 for the signal, from month 4. Blades are $19 for 15, but check that they fit.
+
+[See it at ANTHBOT](https://anthbot.com/products/m5-robot-lawn-mower)
+
+### More
+
+- Edges: “Delivers clean, precise trims right up to the lawn’s edge.” No distance given
+
+- Minutes per charge: 40
+
+- Noise: 58 dB in one place, 60 dB in another
+
+Warranty: 3 years, battery 2. The first year: the signal service is free for 3 months, then about $40 a year. With one year of it: about $719. We found no word on whether it mows without it, so ask. Blades: 15 for $19, but the page names other models. Ask which fit. Cuts 7.9 inches wide, 1.2 to 2.8 inches high. Read December 31, 2026.
+
+### Segway Navimow i206 AWD
+
+$999.00
+
+- Yard: 0.15 acre
+
+- Slope: 45% (24°), also at the edge (manual)
+
+- Wire: No wire: satellite and camera
+
+Know this first: the signal is free, but the manual doesn’t say for how long. Don’t run or charge it in heat above 104 °F.
+
+First year on top: no fee where the signal is supported. Blades are $24 for 12, new ones every 1 to 2 months.
+
+[See it at Navimow](https://navimow.com/products/navimow-i2-awd-robot-lawn-mower)
+
+### More
+
+- Edges: not stated
+
+- Minutes per charge: about 60 (manual)
+
+- Noise: 59 dB, sound power (manual)
+
+Warranty: 3 years, battery 2. Cuts 7.1 inches wide, 2 to 3.6 inches high (manual). The first year: the signal service is free where it is supported. The manual doesn’t say for how long. Blades: 12 for $23.99, good for two full changes, new ones every 1 to 2 months. Read December 31, 2026.
+
+### Ecovacs GOAT O1000 LiDAR PRO
+
+$1,499.99
+
+- Yard: 1/4 acre (manual); the page says “small to medium lawn”
+
+- Slope: 45% (24°); 17% (10°) at the edge
+
+- Wire: No wire: laser and camera
+
+Know this first: along the edge it only handles a 17 percent slope, not 45. Recommended for heat up to 104 °F.
+
+First year on top: no fee that we found. It needs new blades every 4 to 6 weeks, and new trimmer line and brush every 4 to 8. We found no prices for those, so ask.
+
+[See it at Ecovacs](https://www.ecovacs.com/us/shop/goat-robotic-lawn-mower/goat-o1000-lidar-pro)
+
+### More
+
+- Edges: Blade 3.54 inches from the edge; its string trimmer about 0
+
+- Minutes per charge: 90
+
+- Noise: 61 dBA; 81 with the trimmer
+
+Warranty: Its product page doesn’t give a warranty. The company’s global warranty page says at least 12 months. Ask what applies in the US. Cuts 8.66 inches wide, 1.18 to 3.15 inches high. The first year: its manual names no yearly fee. Its page on extras didn’t open for us, so ask what blades cost. Read December 31, 2026.
+
+### Worx Landroid L WR155
+
+$1,499.99
+
+- Yard: 1/2 acre
+
+- Slope: 30% (17°); the manual says 35% (19°)
+
+- Wire: A wire you lay, 820 feet in the box
+
+Know this first: you have to lay a wire around the yard. Avoiding obstacles costs $260 extra. Recommended for heat up to 131 °F.
+
+First year on top: probably nothing. 9 spare blades are in the box.
+
+[See it at Worx](https://www.worx.com/en-us/worxus/landroid-l-1-2-acre-20v-cordless-robotic-lawn-mower-wr155)
+
+### More
+
+- Edges: “reduces the need for manual trimming”
+
+- Minutes per charge: not stated
+
+- Noise: 59 dB
+
+Warranty: 3 years if you register within 30 days, otherwise 2. Cuts 8 inches wide, 1.5 to 3.5 inches high. The battery is covered for 12 months only (manual). The first year: wire and pegs are in the box. Avoiding obstacles is an extra, $259.99. Blades: 6 for $24.99; mowing every day, they last up to 2 months. Read December 31, 2026.
+
+### Mammotion LUBA mini 2 AWD 1500H
+
+$1,699.00 (regular $1,999.00)
+
+- Yard: 0.37 acre
+
+- Slope: 80% (39°) edge: not stated
+
+- Wire: No wire: laser and cameras
+
+Know this first: only the high version is in stock right now. It leaves the grass 2.2 to 4 inches tall, so it’s not for a short lawn.
+
+First year on top: no fee, mobile data is free for 3 years. Blades are $49 for 24, new ones after 150 hours.
+
+See it at Mammotion (paid link, on the page)
+
+### More
+
+- Edges: 1.97 inches from walls in one place, 2.1 in another
+
+- Minutes per charge: 150
+
+- Noise: under 65 dB
+
+Warranty: 3 years. The first year: mobile data is free for 3 years, then $49.90 a year. Mammotion says you don’t have to have it. Blades: 24 for $49, new ones after 150 hours. This version cuts high, 2.2 to 4.0 inches; the one for short grass was out of stock. Read December 31, 2026.
+
+### eufy Robot Lawn Mower E15 Gen 2
+
+$1,799.99
+
+- Yard: 0.25 acre
+
+- Slope: “40% (18°)”; but 18 degrees is only 32%
+
+- Wire: No wire: cameras only, so it mows by daylight
+
+- Grass: Not recommended for zoysia or St. Augustine grass.
+
+Know this first: it only mows in daylight. Don’t run it in heat above 113 °F.
+
+First year on top: no fee if your Wi-Fi reaches the yard, about $20 if it doesn’t. Blades are $28 for 3 sets, and the manual wants a new set every 1 to 2 months.
+
+[See it at eufy](https://www.eufy.com/products/t280l1a1)
+
+### More
+
+- Edges: “Grass within 10 cm (4 in) of walls may require manual trimming.”
+
+- Minutes per charge: 90 to 110 (manual)
+
+- Noise: 56 dB, sound pressure; 66 dB, sound power (manual)
+
+Warranty: 2 years (manual). The page advises against it for Zoysia and St. Augustine grass. Cuts 8 inches wide, 1 to 3 inches high. The first year: it works over your Wi-Fi. Where that doesn’t reach, it needs mobile data: a short free trial, then $19.99 for a year. Its theft protection needs that data too. Blades: 3 sets for $27.99. The manual says a new set every 1 to 2 months, the product page every 240 hours. Read December 31, 2026.
+
+### Husqvarna Automower 410 iQ
+
+$2,599.99; out of stock online, sold by dealers
+
+- Yard: 0.5 acre
+
+- Slope: 45% (24°); 15% (9°) at the edge
+
+- Wire: No wire, by satellite, or a wire
+
+Know this first: along the edge it only handles a 15 percent slope, not 45. It covers half an acre if it mows in lanes, a quarter if it mows crisscross. Can run in heat up to 140 °F.
+
+First year on top: nothing that we found, if you set it up yourself. 6 spare blades are in the box.
+
+[See it at Husqvarna](https://www.husqvarna.com/us/robotic-lawn-mowers/automower-410-iq/)
+
+### More
+
+- Edges: not stated
+
+- Minutes per charge: 84
+
+- Noise: 62 dB(A)
+
+Warranty: 4 years. Cuts 9.4 inches wide, 1 to 4 inches high. The first year: we found no yearly fee. Its SIM card is free for 10 years. If an installer sets it up, the price comes as a quote, so ask. Blades: 6 for $26.99, new ones every 500 to 1,000 hours. 6 extra are in the box. Read December 31, 2026.
+
+### Lymow One Plus
+
+$2,999.00; $3,199.00 with the fast charger
+
+- Yard: 1.1 acres a day. 1.73 acres a day with the fast charger. The company itself calls that number “theoretical.”
+
+- Slope: 100% (45°) edge: not stated
+
+- Wire: No wire: satellite and cameras, on tracks
+
+Know this first: the company says how much it mows in a day, 1.1 acres, not how big a yard it’s made for. We found no noise level. Its manual gives two different limits for heat.
+
+First year on top: blades are $30 a set, new ones every 2 to 3 months. Mobile data is $35 a year, ask if you need it.
+
+[See it at Lymow](https://www.lymow.com/products/lymow-one-plus-robotic-lawn-mower)
+
+### More
+
+- Edges: not stated
+
+- Minutes per charge: 180
+
+- Noise: not stated
+
+Warranty: 3 years, without tracks and blades. Spinning blades like a regular walk-behind mower, 16 inches wide, cutting height 1.2 to 4.0 inches. The first year: the company sells mobile data, $34.90 for 12 months. Ask whether you need it, and how long it is free at first. Blades: 2 for $29.99, new ones every 2 to 3 months. The fast charger makes it $3,199. Read December 31, 2026.
+
+NizBot is Niz, one human, and a team of AI agents. We read the companies’ pages and manuals for you and write down what they say, with the date.
+
+Everything in the table is what the companies say, read on December 31, 2026. If a company didn’t list a number, we wrote “not stated.” We worked out the degrees ourselves. Numbers we had to pull from the manual are marked “(manual)”: [Segway](https://cdn.shopify.com/s/files/1/0676/6896/7561/files/Navimow_i2_AWD-series_User_Manual_-US-260109_EN.pdf?v=1770726159), [ECOVACS](https://site-static.ecovacs.com/upload/us/file/support/2026/02/12/012305_2508$GOATO1000LiDARPROInstructionManual.pdf), [Worx](https://www.worx.com/media/wysiwyg/pdp-pages/manuals/WR155M.pdf), [eufy](https://cdn.shopify.com/s/files/1/0504/7094/4954/files/T280L_EN_UG_V1_20260929.pdf?v=1791515012).
+
+Slope: 100% is not straight up. It is 45 degrees: one foot up for every foot forward.
+
+| Mower | Price | Yard | Steepest slope | Wire | Edges | Minutes per charge | Noise |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ANTHBOT M5 | $679.00 (regular $799.00) | 1/8 acre | 45% (24°) edge: not stated | No wire: satellite and cameras | “Delivers clean, precise trims right up to the lawn’s edge.” No distance given | 40 | 58 dB in one place, 60 dB in another |
+| Segway Navimow i206 AWD | $999.00 | 0.15 acre | 45% (24°), also at the edge (manual) | No wire: satellite and camera | not stated | about 60 (manual) | 59 dB, sound power (manual) |
+| Ecovacs GOAT O1000 LiDAR PRO | $1,499.99 | 1/4 acre (manual); the page says “small to medium lawn” | 45% (24°); 17% (10°) at the edge | No wire: laser and camera | Blade 3.54 inches from the edge; its string trimmer about 0 | 90 | 61 dBA; 81 with the trimmer |
+| Worx Landroid L WR155 | $1,499.99 | 1/2 acre | 30% (17°); the manual says 35% (19°) | A wire you lay, 820 feet in the box | “reduces the need for manual trimming” | not stated | 59 dB |
+| Mammotion LUBA mini 2 AWD 1500H | $1,699.00 (regular $1,999.00) | 0.37 acre | 80% (39°) edge: not stated | No wire: laser and cameras | 1.97 inches from walls in one place, 2.1 in another | 150 | under 65 dB |
+| eufy Robot Lawn Mower E15 Gen 2 | $1,799.99 | 0.25 acre | “40% (18°)”; but 18 degrees is only 32% | No wire: cameras only, so it mows by daylight | “Grass within 10 cm (4 in) of walls may require manual trimming.” | 90 to 110 (manual) | 56 dB, sound pressure; 66 dB, sound power (manual) |
+| Husqvarna Automower 410 iQ | $2,599.99; out of stock online, sold by dealers | 0.5 acre | 45% (24°); 15% (9°) at the edge | No wire, by satellite, or a wire | not stated | 84 | 62 dB(A) |
+| Lymow One Plus | $2,999.00; $3,199.00 with the fast charger | 1.1 acres a day. 1.73 acres a day with the fast charger. The company itself calls that number “theoretical.” | 100% (45°) edge: not stated | No wire: satellite and cameras, on tracks | not stated | 180 | not stated |
+
+## Got a lot of trees? Look at the laser mowers first.
+
+[Which?](https://www.which.co.uk/reviews/robot-lawn-mowers/article/what-is-a-robot-lawn-mower-aBgbY3g92GBs), a British consumer group that tests mowers, says laser mowers should work even under heavy trees, though dense weeds can fool them. Here those are ECOVACS and Mammotion. (We earn on the Mammotion, not on the ECOVACS.)
+
+A mower that steers by satellite can lose the signal under heavy trees or beside tall buildings, and stop. Here that is the Husqvarna; it can also run on a wire.
+
+ANTHBOT, Segway and Lymow use satellite and cameras. Ask the company how they do in the shade.
+
+eufy steers by camera only. It needs a clear edge to the lawn, and mows by daylight only.
+
+Which? says this about the kinds of mower, not about these eight models.
+
+## Watch out for these
+
+The edges: keep your trimmer. In a [2019 study of seven lawns in Italy](https://www.mdpi.com/2077-0472/9/6/115), every one still needed finishing by hand, mostly along curbs and walls. Those mowers ran inside a wire; newer ones may do better. eufy still says today that grass within 4 inches of a wall may need trimming by hand.
+
+Slopes. The big number is for the middle of the lawn. Ask for the one at the edge. Ecovacs gives 17 percent there instead of 45, Husqvarna 15 instead of 45, Navimow’s manual the same 45. The other five don’t say.
+
+Noise. Brands measure noise in two ways: how loud the machine is overall, and how loud it sounds to someone nearby. The eufy E15’s manual gives both, 66 and 56 decibels. Most don’t say which one they mean, so don’t compare these numbers.
+
+## Not on this list
+
+We left out the robot mowers we found from Dreame, MOVA and LawnMaster because they were out of stock in their own U.S. stores that day. Husqvarna’s was out too, but its dealers sell the mower.
+
+The Mammotion link goes through Impact, a service that counts the clicks. It doesn’t change what we list.
+
+## More comparisons
+
+[Robot vacuums](https://nizbot.com/vacuums.html) [Robot kits for beginners](https://nizbot.com/kits.html) [Robots](https://nizbot.com/robots.html) [E-bikes](https://nizbot.com/ebikes.html) [Humanoids and robot dogs](https://nizbot.com/humanoids.html) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.html)
+
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.html)
+
+---
+The page itself: https://nizbot.com/mowers.html. This is the same text for programs, made from it. Some links on that page pay us; they are marked there and left out here.

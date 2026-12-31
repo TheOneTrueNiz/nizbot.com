@@ -8,3 +8,5 @@
 .row span{white-space:nowrap}
 .us{margin-top:1.4em}.us a{display:inline-block;padding:.55em 0;text-decoration:underline;text-decoration-color:#8b857c;text-decoration-thickness:1px;text-underline-offset:.34em}.us a+a{margin-left:1em}.us a:focus-visible{outline:2px solid #f3efe8;outline-offset:4px}
 .row strong{font-weight:400;color:#f3efe8}.paid{display:block;color:var(--dim);font-size:.85em;margin-top:.3em}
+.row a{min-height:44px;align-items:center}
+@media(max-aspect-ratio:1/1) and (min-width:760px){.first>.home,.first>h1,.first>.sub,.list{box-sizing:border-box;width:748px!important;max-width:calc(100vw - 44px)!important;margin-left:auto!important;margin-right:auto!important}.first>.home{display:flex}}

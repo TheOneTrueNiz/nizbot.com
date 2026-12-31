@@ -1,0 +1,28 @@
+# NizBot
+
+> Robots, a shop, and things we made ourselves.
+
+This file is for programs. Every page below is there as plain text, made from the page itself.
+Prices and claims carry the day we read them. If we couldn't find something out, the page says so.
+Links that pay us are marked on the pages and left out of the text versions. Please don't follow them automatically.
+
+## Read
+- [NizBot: know your machine](https://nizbot.com/index.md): Know your machine. Robots, a shop, and things we made ourselves. Come on in, the robot’s already looking.
+- [Robot kits and a robot mower, with prices · NizBot Shop](https://nizbot.com/shop/index.md): Fourteen things from three makers, with the price and the day we read it. Links here pay us. We haven't built or tried any of them.
+- [Robots you can buy, from $149.99 to $21,500](https://nizbot.com/robots.md): Eleven robots: the price, what each does, whether you can program it, from a $149.99 coding kit to a humanoid. From each maker's own page, with the date read.
+- [Robot lawn mowers side by side: price, slope, edges, safety](https://nizbot.com/mowers.md): Eight robot lawn mowers by price, from each maker's own page: yard size, slope, wire or no wire, edges, noise. And what the manuals say about children and pets.
+- [How far does an e-bike go on one charge? Eleven claims](https://nizbot.com/ebikes.md): Eleven e-bikes: what they weigh, which ones fold, and how far their makers say they go. From each maker's own page, with the date read.
+- [Robot kits for beginners: what's in the box, what isn't](https://nizbot.com/kits.md): Seven robot kits for beginners by price: what is in the box, and what you must still buy, such as batteries or a soldering iron. From each maker's own page.
+- [What does a humanoid robot cost in the US?](https://nizbot.com/humanoids.md): From $28,950 to $42,300 at one US seller, from $4,900 on the maker's own page. The prices, the warranty in the seller's words, and what we could not check.
+- [Which robot vacuums wash their own mop? Eight compared](https://nizbot.com/vacuums.md): Seven of eight here have a dock that washes or cleans, from $449.99. Price, battery and what the dock does, from each maker's own page, with the date read.
+- [Play your own .gba, .gb, .nes files on your phone](https://nizbot.com/play.md): Free, no account, no ads. Which game files it opens, how to put it on your home screen, and what we haven't tested.
+- [This song is 117 lines of code](https://nizbot.com/music.md): No recordings, no samples. An AI agent in our lab wrote a dubstep song as a program, and our game plays it on the beat.
+- [He looked it up: our films about AI, and their sources](https://nizbot.com/sources.md): Does every question to an AI drink a bottle of water? One short question, no. All of them together, they have a point. What our robots say, and the sources we opened.
+- [Will my robot vacuum still get updates? What the FCC says](https://nizbot.com/fcc.md): It may, if the FCC authorized it before July 28, 2026: updates that keep it safe and working are allowed at least until January 1, 2029. The answer in the FCC's own words, with its page.
+- [Is the 1X NEO shipping? Who gets one, and when](https://nizbot.com/neo.md): Yes, but so far only to friends and family of the company. Developers follow from 2027, everyone else has no date yet. In the maker's own words, read December 31, 2026.
+
+## Needs a browser
+- [NizBot Pocket](https://nizbot.com/pocket/): plays your own game files. What it opens is in https://nizbot.com/play.md
+
+## Where we come from
+- [Not Your Average Automaton](https://nyaa.nizbot.com/llms.txt): the lab, its experiments and its corrections
