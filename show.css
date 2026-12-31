@@ -25,3 +25,7 @@
 .pick .go{margin-top:.6rem}.pick .rule{margin:1rem 0 0;color:var(--muted);font-size:.95rem}
 @media (max-width:760px){.show .ghead{padding:14px 20px}.hero{aspect-ratio:auto;height:88svh;min-height:560px}.hero img,.hero video{object-position:50% 0}.hero h1{font-size:clamp(2rem,9.8vw,3.6rem)}.hero .dot{opacity:1}.hero .wish{font-size:1.12rem;line-height:1.4;margin:.7rem 0 1.1rem}.hero>div{left:20px;right:20px;top:max(8.5%,64px)}.ours{right:20px;bottom:10px}.pick,.pick:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:1.2rem}.pick:nth-of-type(even) figure{order:0}.pick figure{margin-inline:-20px}.pick img{border-radius:0}.pick figcaption{padding-inline:20px}}
 @media (max-width:460px){.hero>div{bottom:0}.hero>div>p:last-child{position:absolute;bottom:3.4rem;margin:0}}
+
+@media (max-width:460px) and (max-height:520px){.hero>div{bottom:auto}.hero>div>p:last-child{position:static}.hero .wish{margin-bottom:.8rem}}
+
+.paid{display:inline-block;margin-left:.35em;color:var(--muted);font-size:.9rem;font-weight:400;white-space:nowrap}
