@@ -1,32 +1,42 @@
-/* The e-bike guide: same tokens as the landing page; a table on wide screens, one card per bike on a phone. */
-.ghead{max-width:1180px;margin:0 auto;padding:22px 20px 0;text-align:left}
-.ghead .home{font:700 1.4rem/1 var(--display);letter-spacing:-.03em;color:var(--text);text-decoration:none}
-.guide{max-width:1180px;margin:0 auto;padding:24px 20px 64px;text-align:left;display:grid;gap:18px}
-.disclosure{margin:0;padding:12px 16px;border:1px solid var(--hairline);border-radius:12px;color:var(--text);font-size:.98rem}
-.guide h1{margin:12px 0 0;font:700 clamp(2.4rem,7vw,4.6rem)/1 var(--display);letter-spacing:-.04em}
+/* A list: a table on wide screens, one block for each thing on a phone. Colors and letters come from site.css. */
+.ghead{max-width:1180px;margin:0 auto;padding:14px 20px 0}
+.ghead .home{display:inline-flex;align-items:center;min-height:44px;font:400 1.35rem/1 var(--display);letter-spacing:-.02em;color:var(--text);text-decoration:none}
+.guide{max-width:1180px;margin:0 auto;padding:20px 20px 64px;display:grid;gap:18px}
+.guide>*{min-width:0}
+.disclosure{margin:0;max-width:72ch;color:var(--text);font-size:1rem}
+.disclosure b{font-weight:600}
+.guide h1{margin:12px 0 0;text-wrap:balance}
 .lede{margin:0;max-width:62ch;font-size:1.15rem;color:var(--text)}
-.note{margin:0;max-width:70ch;color:var(--muted);font-size:.98rem}
-.tablewrap{overflow-x:auto;border:1px solid var(--hairline);border-radius:14px}
-.guide table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:900px}
-.guide th,.guide td{text-align:left;vertical-align:top;padding:12px 12px;border-bottom:1px solid var(--hairline)}
-.guide thead th{font-weight:600;color:var(--muted);font-size:.82rem}
+.note{margin:0;max-width:70ch;color:var(--muted);font-size:1rem}
+.tablewrap{overflow-x:auto;margin-top:10px}
+.guide table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.45;min-width:960px}
+.guide th,.guide td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-bottom:1px solid var(--hairline)}
+.guide thead th{font-weight:400;color:var(--muted);font-size:.9rem}
 .guide tbody th{font-weight:600}
-.guide tbody th a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
-.guide tbody tr:last-child th,.guide tbody tr:last-child td{border-bottom:0}
-.sources h2{margin:24px 0 6px;font:700 1.5rem/1.2 var(--display);letter-spacing:-.02em}
-.sources ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:10px;max-width:80ch;color:var(--muted);font-size:.95rem}
-.sources b{color:var(--text);font-weight:600}
+.guide tbody tr{scroll-margin-top:20px}
+.guide tbody tr:target th,.guide tbody tr:target td{background:#141311}
+.guide h2{margin:24px 0 6px;font:300 1.75rem/1.2 var(--display);letter-spacing:-.02em}
+.guide section>p,.guide section li,.guide blockquote{max-width:72ch}
+.sources ul,.notyet ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:10px;max-width:80ch;color:var(--muted);font-size:1rem}
+.sources b,.notyet b{color:var(--text);font-weight:600}
+.guide .cite{opacity:1;color:var(--muted)}
+.guide.song h2{font:300 1.75rem/1.2 var(--display);letter-spacing:-.02em}
+.guide .clip video{border-radius:0}
+.guide.song pre{border-radius:0;background:var(--code);color:var(--text)}
 @media (max-width:760px){
-  .tablewrap{overflow:visible;border:0}
+  .tablewrap{overflow:visible}
   .guide table{min-width:0}
   .guide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .guide table,.guide tbody,.guide tr,.guide th,.guide td{display:block;width:100%}
-  .guide tr{border:1px solid var(--hairline);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .guide tr{padding:18px 0;border-top:1px solid var(--hairline)}
   .guide th,.guide td{border:0;padding:3px 0}
-  .guide tbody th{font-size:1.1rem;margin-bottom:6px}
+  .guide tbody th{font-size:1.2rem;margin-bottom:6px}
   .guide td::before{content:attr(data-col) ": ";color:var(--muted)}
 }
-
-.notyet h2{margin:24px 0 6px;font:700 1.5rem/1.2 var(--display);letter-spacing:-.02em}
-.notyet ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:10px;max-width:80ch;color:var(--muted);font-size:.95rem}
-.notyet b a{color:var(--text)}
+@media (prefers-contrast:more){main.guide .claim{color:var(--text)}}
+@media print{
+  main.guide .claim{color:var(--text)}
+  .guide{padding:0;display:block}.guide>*+*{margin-top:12px}
+  .tablewrap{overflow:visible}.guide table{min-width:0;font-size:9pt}.guide tr{break-inside:avoid}.guide thead{display:table-header-group}
+  .clip,#road .road-stage,.road-keys{display:none}
+}
