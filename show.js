@@ -8,7 +8,7 @@
 (() => {
   const h = document.querySelector(".hero"), c = navigator.connection || {};
   const film = h && (matchMedia("(max-width:760px)").matches ? h.dataset.filmPhone : h.dataset.film);
-  if (!film || matchMedia("(prefers-reduced-motion: reduce)").matches || c.saveData || /2g|3g/.test(c.effectiveType || "")) return;
+  if (!film || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(min-width:761px) and (max-height:500px)").matches || c.saveData || /2g|3g/.test(c.effectiveType || "")) return;
   const v = document.createElement("video"), bar = document.createElement("div"), LEN = 12, SPARE = .5; let stopped = false, seen = true, want = false, busy = false, rounds = 0, ctx, sound, now, zero = 0;
   const button = (words, press) => { const b = document.createElement("button"); b.type = "button"; b.textContent = words; b.onclick = press; bar.append(b); return b; };
   const runs = () => !stopped && seen && !document.hidden;
