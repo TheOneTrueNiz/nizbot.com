@@ -28,14 +28,16 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/show.css">
 </head>
-<body>
+<body class="show">
 <header class="ghead"><a class="home" href="/">NizBot.</a></header>
-<main class="guide">
+<main>
+<section class="hero"><picture><source media="(max-width:760px)" srcset="/share/mow-hero-phone.jpg" width="800" height="1422"><img src="/share/mow-hero.jpg" width="1920" height="1080" alt="Evening sun over a wide lawn. A robot mower drives away and cuts one bright strip. Our small white robot stands beside it and watches." fetchpriority="high"></picture>
+  <div><h1>Nobody on the lawn.<br>That&rsquo;s the point<span class="dot">.</span></h1><p class="wish">Want your Saturdays back? Keep your trimmer, though.</p><p><a class="go" href="#who">See the eight mowers</a></p></div><p class="ours">Our drawing, not a product.</p></section>
+<div class="guide">
   <p class="disclosure"><b>Disclosure.</b> No link on this page earns us anything.</p>
-  <p class="note">Robot lawn mowers, side by side</p>
-  <h1>Before the price: who is on the lawn?</h1>
-  <section aria-label="Children, pets and edges">
+  <section class="who" id="who" aria-labelledby="h-who"><h2 id="h-who">Before the price: who is on the lawn?</h2>
   <p class="lede">We opened the manuals of four of these eight mowers: Segway, Worx, ECOVACS and eufy. All four warn about children near a running mower. In the text of the eight sales pages we found no warning about children or pets.</p>
   <p class="note">Words inside pictures and films we did not search.</p>
   <p>One example, both from eufy:</p>
@@ -45,7 +47,27 @@
   </div>
   <p>To be fair: the sales page does tell people to stay out of the camera&rsquo;s blind spots, and the manual says the mower avoids pets. It still wants the lawn empty.</p>
   <p>So before you buy any of them, open its manual and read the safety pages first.</p>
+</section>
+  <section class="picks" id="picks" aria-labelledby="h-picks"><h2 id="h-picks">What is your yard like?</h2><p class="lede seven">Seven of these eight can work without a wire.</p>
+    <article class="pick" id="pick-small">
+      <figure><img data-src="/share/mow-small.jpg" width="1200" height="900" decoding="async" alt="A small robot mower on a short lawn in front of a white picket fence at sunset."><noscript><img src="/share/mow-small.jpg" width="1200" height="900" alt="A small robot mower on a short lawn in front of a white picket fence at sunset."></noscript><figcaption>Our drawing, not the product.</figcaption></figure>
+      <div><p class="for">Small yard</p><h3>ANTHBOT M5</h3><p class="price">$679.00 <small>(regular $799.00)</small></p><p class="why">Made for up to 1/8 acre. Also the lowest price of the eight.</p><p class="catch"><b>The catch:</b> Its network service is free for 3 months, then $39.90 a year.</p><a class="go" href="https://anthbot.com/products/m5-robot-lawn-mower">See it at ANTHBOT, $679.00</a><p class="rule">Rule: the smallest yard size.</p></div>
+    </article>
+    <article class="pick" id="pick-steep">
+      <figure><img data-src="/share/mow-steep.jpg" width="1200" height="900" decoding="async" alt="A robot mower on tracks driving across a steep green hill."><noscript><img src="/share/mow-steep.jpg" width="1200" height="900" alt="A robot mower on tracks driving across a steep green hill."></noscript><figcaption>Our drawing, not the product.</figcaption></figure>
+      <div><p class="for">Steep</p><h3>Lymow One Plus</h3><p class="price">$2,999.00 <small>($3,199.00 with the faster charger)</small></p><p class="why">The steepest slope any of the eight claims: 100 percent, 45 degrees.</p><p class="catch"><b>The catch:</b> Its page names no noise level.</p><p class="also">Under $2,000: <a href="#mammotion-luba-mini-2">Mammotion LUBA mini 2</a>, $1,699.00 (regular $1,999.00), claims 80 percent. For the edge of the lawn neither states a number.</p><a class="go" href="https://www.lymow.com/products/lymow-one-plus-robotic-lawn-mower">See it at Lymow, $2,999.00</a><p class="rule">Rule: the largest slope number.</p></div>
+    </article>
+    <article class="pick" id="pick-edges">
+      <figure><img data-src="/share/mow-edges.jpg" width="1200" height="900" decoding="async" alt="A robot mower trimming the grass right up to a brick wall."><noscript><img src="/share/mow-edges.jpg" width="1200" height="900" alt="A robot mower trimming the grass right up to a brick wall."></noscript><figcaption>Our drawing, not the product.</figcaption></figure>
+      <div><p class="for">Tight edges</p><h3>ECOVACS GOAT O1000 LiDAR PRO</h3><p class="price">$1,499.99</p><p class="why">It has its own string trimmer. The maker says it cuts to about 0 inches from the edge.</p><p class="catch"><b>The catch:</b> With the trimmer running it is much louder: 81 decibels instead of 61. And at the edge it climbs only 17 percent, not 45.</p><a class="go" href="https://www.ecovacs.com/us/shop/goat-robotic-lawn-mower/goat-o1000-lidar-pro">See it at ECOVACS, $1,499.99</a><p class="rule">Rule: the smallest distance to the edge.</p></div>
+    </article>
+    <article class="pick" id="pick-warranty">
+      <figure><img data-src="/share/mow-warranty.jpg" width="1200" height="900" decoding="async" alt="A robot mower parked under its charging roof at dusk."><noscript><img src="/share/mow-warranty.jpg" width="1200" height="900" alt="A robot mower parked under its charging roof at dusk."></noscript><figcaption>Our drawing, not the product.</figcaption></figure>
+      <div><p class="for">Long warranty</p><h3>Husqvarna Automower 410 iQ</h3><p class="price">$2,599.99</p><p class="why">Four years, the longest stated by any of the eight.</p><p class="catch"><b>The catch:</b> Out of stock online. Dealers sell it.</p><a class="go" href="https://www.husqvarna.com/us/robotic-lawn-mowers/automower-410-iq/">See it at Husqvarna, $2,599.99</a><p class="rule">Rule: the most years.</p></div>
+    </article>
+    <p class="note">Picked from the makers&rsquo; own numbers, by us. We have not tested them. The whole table is below.</p>
   </section>
+  <section class="all" aria-labelledby="h-all"><h2 id="h-all">All eight, by price</h2></section>
   <p class="note">We have not tested these mowers. Everything in the table is what the makers say, read on December 31, 2026. Sorted by price, nothing else. Where a maker does not say it, we write &ldquo;not stated&rdquo;. A figure from the manual says &ldquo;(manual)&rdquo;: <a href="https://cdn.shopify.com/s/files/1/0676/6896/7561/files/Navimow_i2_AWD-series_User_Manual_-US-260109_EN.pdf?v=1770726159">Segway</a>, <a href="https://site-static.ecovacs.com/upload/us/file/support/2026/02/12/012305_2508$GOATO1000LiDARPROInstructionManual.pdf">ECOVACS</a>, <a href="https://www.worx.com/media/wysiwyg/pdp-pages/manuals/WR155M.pdf">Worx</a>, <a href="https://cdn.shopify.com/s/files/1/0504/7094/4954/files/T280L_EN_UG_V1_20260929.pdf?v=1791515012">eufy</a>.</p>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col">Mower</th><th scope="col">Price</th><th scope="col">Yard</th><th scope="col">Steepest slope</th><th scope="col">Wire</th><th scope="col">Edges</th><th scope="col">Minutes per charge</th><th scope="col">Noise</th></tr></thead>
@@ -84,7 +106,9 @@
     <h2 id="h-more">More from us, side by side</h2>
     <p class="links"><a href="/vacuums.html">Robot vacuums</a> <a href="/kits.html">Robot kits for beginners</a> <a href="/robots.html">Robots</a> <a href="/ebikes.html">E-bikes</a> <a href="/humanoids.html">Humanoids and robot dogs</a> <a href="/fcc.html">Will my robot vacuum still get updates?</a></p>
   </section>
+</div>
 </main>
 <footer class="foot"><span>nizbot.com &middot; No visitor counts and no logs of our own.</span><span>Write to us: <a href="mailto:nizbotlab@gmail.com">nizbotlab@gmail.com</a>. A person reads this.</span><span>Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. <a href="/LICENSE">License</a></span></footer>
+<script src="/show.js" defer></script>
 </body>
 </html>
