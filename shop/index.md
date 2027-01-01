@@ -1,84 +1,62 @@
-# Robot kits and a robot mower, with prices · NizBot Shop
+# Model kits: when you're done, each one does something
 
 [NizBot](https://nizbot.com/index.md)
 
-## NizBot Shop.
+## Model kits.
 
-Links here pay us. Buy through one, and the store pays us a small share. That doesn’t change what we list or the order.
+Plenty of models just stand there. These eight do something.
 
-We have not built or tried any of these. What we say about them is what the makers say.
+Robotime’s store pays us a small share when you buy through our links. Small parts, so not for small children.
 
-## Elecrow
+- It prints.ROKR Printing Press $59.99 · Age 14+ · About 5 hours to build See it at Robotime Paid link (paid link, on the page)
 
-Taxes and import duties are not included. You pay them. The store does not say where it ships from. Air mail takes 7 to 25 days, from $3.18, for parcels up to 2 kg (4.4 pounds). Before you pay, look at the store's page for returns and warranty. We haven't read those yet.
+Set your own words and press the handle. The ink is in the box. The two AA batteries it needs aren’t. 303 pieces, difficulty 4 of 6. Built, it’s 8.5 by 5.7 by 10.6 inches.
 
-- Crowbits Explorer Kit $59.90 (paid link, on the page)
+- It plays records.ROKR Gramophone $89.99 · Age 18+ · About 10 hours to build See it at Robotime Paid link (paid link, on the page)
 
-Snap-together blocks with 13 sensors. Fits LEGO, no coding needed. The maker says for kids 10 and up.
+Plays 7 and 10 inch records, and you wind it by hand. One record with three tunes is in the box. 424 pieces, difficulty 6 of 6. Built, it’s 8.9 by 10.3 by 16.9 inches.
 
-- Crowbits Master Kit $69.90 (paid link, on the page)
+- It shows a movie.ROKR Vitascope $49.99 · Age 14+ · About 5 hours to build See it at Robotime Paid link (paid link, on the page)
 
-Build a radar, a phone and a game console. Coding by dragging blocks. The maker gives no age.
+Turn the crank for a black and white Chaplin film, 58 pictures long. No battery. 183 pieces, difficulty 4.5 of 6. Built, it’s 9.1 by 5.2 by 10 inches.
 
-- Raspberry Pi Pico Advanced Kit $37.99 (paid link, on the page)
+- It magnifies.ROKR Microscope $56.99 · Age 14+ · About 6 hours to build See it at Robotime Paid link (paid link, on the page)
 
-32 modules, 32 projects, a small car among them. For people who already know some electronics and some programming. You also need the board, which is not in this price: $5 more.
+Magnifies 4, 10 or 40 times. No glue. It needs two AAA batteries, and they aren’t in the box. 260 pieces, difficulty 4 of 6. Built, it’s 7.3 by 5.7 by 11.8 inches.
 
-- CrowPanel round knob display $29.00 (paid link, on the page)
+- It clicks and flashes.ROKR Morse Telegraph $23.99 · Age 8+ · About 1 hour to build See it at Robotime Paid link (paid link, on the page)
 
-A round touch screen, 1.28 inches, inside a knob that turns. A part for makers, not a finished thing.
+Learn Morse code on it. You need your own USB-C cable. 60 pieces, difficulty 2 of 6. Plastic, not wood.
 
-- CrowBot BOLT from $17.90 (paid link, on the page)
+- The marbles run.ROKR Marble Parkour $39.99 · Age 14+ · About 6 hours to build See it at Robotime Paid link (paid link, on the page)
 
-A small robot car to put together yourself. The simplest version costs this, others cost more.
+Turn the crank, and 10 marbles go down a big funnel. Difficulty 4 of 6. Built, it’s 10 by 9.3 by 7.3 inches.
 
-## Robotime
+- It tells the time.ROKR Owl Clock $42.99 · Age 14+ · About 4 hours to build See it at Robotime Paid link (paid link, on the page)
 
-Wooden kits you build yourself, and then they work. They have small parts. The store says tax is included and shipping is free from $65. The one we looked at ships from the US. We found no age given. Before you pay, look at the store's page for returns and warranty. We haven't read those yet.
+The clock runs on a battery. You wind up the pendulum. It has a timer that rings, up to 30 minutes. 161 pieces, difficulty 4 of 6. Built, it’s 8.1 by 5 by 10.4 inches.
 
-- ROKR Morse Telegraph $23.99 (paid link, on the page)
+- The planets turn.ROKR Starry Night Orrery $32.99 · Age 14+ · About 2.5 hours to build See it at Robotime Paid link (paid link, on the page)
 
-Learn Morse code on a small telegraph that clicks and flashes. You need your own USB-C cable.
+Wind it up, and it plays music too. Many gears and small parts. 84 pieces, difficulty 4 of 6. Built, it’s 5.3 by 5.3 by 6.1 inches.
 
-- ROKR Starry Night Orrery $32.99 (paid link, on the page)
+All eight are from Robotime. ROKR is the brand. Seven are wood, the telegraph is plastic. How hard each one is, the store says. For all but the microscope and the telegraph, have a candle ready: they need wax, and it may not be in the box. We don’t stock or ship anything, the store does that.
 
-Wind it up and the planets turn to music. Many gears and small parts.
+### Shipping, returns and repairs
 
-- ROKR Marble Parkour $39.99 (paid link, on the page)
+- Gets to you: 4 to 7 business days. Usually from the US, maybe in more than one package.
 
-233 pieces and 10 marbles. Turn the crank and they run down a big funnel.
+- Shipping: $5, free from $65. Not to Alaska, Hawaii or military addresses.
 
-- ROKR Owl Clock $42.99 (paid link, on the page)
+- Tax: Included, the store says.
 
-A battery clock with a pendulum you wind up, and a timer that rings, up to 30 minutes.
+- Send it back: 30 days from getting it. Unused, in its packaging. You pay the way back.
 
-- ROKR Vitascope $49.99 (paid link, on the page)
+- If it's broken: New parts for free. Only if it arrives broken or incomplete. Write within 3 months, keep the packaging.
 
-A hand-cranked movie projector, 183 wooden pieces, about 5 hours to build. Plays a short black and white Chaplin film. No battery.
+Looking for robots you build and program? [Robot kits](https://nizbot.com/kits.md)
 
-- ROKR Microscope $56.99 (paid link, on the page)
-
-Wood, no glue, and it magnifies 4, 10 and up to 40 times. Needs two AAA batteries.
-
-- ROKR Printing Press $59.99 (paid link, on the page)
-
-Set your own words, press the handle, and it prints them.
-
-- ROKR Gramophone $89.99 (paid link, on the page)
-
-Wind it by hand and it plays records, 7 and 10 inch. One with three tunes is in the box.
-
-## Mammotion
-
-A big buy, so look twice. The store says shipping is free and you have 30 days to send it back. Tax comes on top. We do not know where it ships from.
-
-- LUBA mini 2 AWD from $1,699.00 (paid link, on the page)
-
-Make sure it says 1500H at the store. That’s the one we describe. Only the high version is in stock right now. It leaves the grass 2.2 to 4 inches tall, so it’s not for a short lawn. A robot that mows the lawn by itself, for yards up to 0.37 acre. It needs no wire in the ground: it finds its way with laser and cameras. The maker gives a 3-year warranty. This is a sale price, the regular one is $1,999.00. Keep children and pets off the lawn while it mows.
-
-Prices read on December 31, 2026. They can change. Check the store page for the current price. A click goes through Awin or Impact, services that count it for us. This page itself counts nothing.
-
-We write these pages. We don't stock or ship anything on this page, the store does that.
+Prices and small print read on December 31, 2026. They can change. Check the store page for the current price. What the kits do is from the maker. We haven’t built one yet. A click goes through Awin, a service that counts it for the store. This page itself counts nothing.
 
 No visitor counts and no logs of our own. Write to us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A person reads this. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Letters](https://nizbot.com/front/OFL.txt)
 

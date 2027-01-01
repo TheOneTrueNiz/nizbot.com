@@ -14,6 +14,8 @@ We get paid if you buy from Elecrow through our link. The other links don’t pa
 
 ## Robot kits for beginners: what is in the box, and what you still need.
 
+No code, just gears? [Model kits](https://nizbot.com/shop/index.md)
+
 Seven robot kits you can order from the maker’s own store. Every figure is copied from the maker’s own page, read on November 13, 2026, the two Reachy Minis on December 30, 2026. Sorted by price, nothing else. We have not built them.
 
 “Needs, not in the box” lists what the page says you must add, most often batteries. Where a page does not say a thing is included, we do not assume it is. This list covers four makers so far. The Reachy Mini can take a while: its maker says it ships within 90 days of purchase, often sooner.

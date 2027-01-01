@@ -1,15 +1,15 @@
 # NizBot
 
-> Robots, a shop, and things we made ourselves.
+> Robots, kits, and things we made ourselves.
 
 This file is for programs. Every page below is there as plain text, made from the page itself.
-All prices are US prices, in US dollars. The same address with .html instead of .md is the page for people. (The shop and the front page are https://nizbot.com/shop/ and https://nizbot.com/.)
+All prices are US prices, in US dollars. The same address with .html instead of .md is the page for people. (The kits page and the front page are https://nizbot.com/shop/ and https://nizbot.com/.)
 Prices and claims carry the day we read them. If we couldn't find something out, the page says so.
 Links that pay us are marked on the pages and left out of the text versions. Please don't follow them automatically.
 
 ## Read
-- [NizBot: know your machine](https://nizbot.com/index.md): Know your machine. Robots, a shop, and things we made ourselves. Come on in, the robot’s already looking.
-- [Robot kits and a robot mower, with prices · NizBot Shop](https://nizbot.com/shop/index.md): Fourteen things from three makers, with the price and the day we read it. Links here pay us. We haven't built or tried any of them. The three makers are Elecrow, Robotime (ROKR) and Mammotion.
+- [NizBot: know your machine](https://nizbot.com/index.md): Know your machine. Robots, kits, and things we made ourselves. Come on in, the robot’s already looking.
+- [Model kits: when you're done, each one does something](https://nizbot.com/shop/index.md): Eight model kits that do something when they're done: print, play records, show a movie. With prices, ages and what the store charges. Links pay us. The maker is Robotime (ROKR).
 - [Robots you can buy, from $139.99 up](https://nizbot.com/robots.md): Twelve robots: the price, what each does, whether you can program it, from a $139.99 desk pet to a humanoid. From each maker's own page, with the date read.
 - [Robot lawn mowers side by side: price, slope, edges, safety](https://nizbot.com/mowers.md): Eight robot lawn mowers by price, from each maker's own page: yard size, slope, wire or no wire, edges, noise. And what the manuals say about children and pets.
 - [How far does an e-bike go on one charge? Eleven claims](https://nizbot.com/ebikes.md): Eleven e-bikes: what they weigh, which ones fold, and how far their makers say they go. From each maker's own page, with the date read.

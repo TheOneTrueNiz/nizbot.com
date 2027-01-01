@@ -2,13 +2,13 @@
 
 Know your machine.
 
-Robots Would you let one in the house? [Shop Some of it comes in pieces.](https://nizbot.com/shop/index.md) Made by us Go ahead, try one.
+Robots Would you let one in the house? [Model kits All of it comes in pieces.](https://nizbot.com/shop/index.md) Made by us Go ahead, try one.
 
 [Mowers](https://nizbot.com/mowers.md)
 
 [E-bikes](https://nizbot.com/ebikes.md)
 
-[Kits](https://nizbot.com/kits.md)
+[For beginners](https://nizbot.com/kits.md)
 
 [Desk pets and humanoids](https://nizbot.com/robots.md)
 

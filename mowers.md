@@ -264,13 +264,13 @@ $1,699.00 (regular $1,999.00)
 
 - Heat: Recommended up to 104 °F
 
-Know this first: only the high version is in stock right now. It leaves the grass 2.2 to 4 inches tall, so it’s not for a short lawn.
+Know this first: it cuts high: your grass stays 2.2 to 4 inches long. If you like it shorter, this isn’t the one. At the store, pick the 1500H.
 
 First year on top: no fee, mobile data is free for 3 years. Blades are $49 for 24, new ones after 150 hours.
 
 See it at Mammotion (paid link, on the page)
 
-Make sure it says 1500H at the store. That’s the one we describe.
+Comes in 3 to 9 business days, free, to the 48 connected states. You can send it back within 30 days, if it’s unused. Ask who pays the way back, their page isn’t clear. Paid by card? They may keep a card fee, about $65. Read December 31, 2026.
 
 ### More
 
