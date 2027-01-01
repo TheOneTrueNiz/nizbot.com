@@ -2,15 +2,19 @@
 
 [NizBot.](https://nizbot.com/index.md)
 
-## How far does an e-bike go on one charge?
+## Can you carry it up the stairs?
 
-Eleven e-bikes, lightest first.
+Eleven e-bikes, the lightest at the top, by the weights the makers give.
 
-See the eleven bikes
+(Picture: A dark stairway. A white e-bike stands at the top, its taillight on. Our small white robot stands at the bottom and looks up at it.)
+
+Our drawing, not a product.
 
 We don’t earn anything from the links on this page.
 
 By the companies’ own words, from 20-40 miles (Ride1Up Roadster V3) up to 120 miles (Monarc Marker, with both batteries). Read on November 10, 2026, the XP Lite on December 31.
+
+## How far does an e-bike go on one charge?
 
 How far is “up to”? Lectric’s manual for the XP Lite 2.0 says it: 45 miles if you pedal and use the weakest help, 35 with medium help, 25 if you only use the throttle or the strongest help.
 

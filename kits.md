@@ -2,9 +2,17 @@
 
 [NizBot.](https://nizbot.com/index.md)
 
-## Robot kits for beginners: what is in the box, and what you still need.
+## What’s not in the box?
+
+Mostly batteries. Once a soldering iron. Once a computer.
+
+(Picture: An open box of robot parts on a workbench at night: wheels, a circuit board, gears, a motor, springs, and a battery holder with nothing in it. Beside it lies a hot soldering iron. Our small white robot looks into the box.)
+
+Our drawing, not a product.
 
 We get paid if you buy from Elecrow through our link. The other links don’t pay us anything. Either way, the list just goes by price.
+
+## Robot kits for beginners: what is in the box, and what you still need.
 
 Seven robot kits you can order from the maker’s own store. Every figure is copied from the maker’s own page, read on November 13, 2026, the two Reachy Minis on December 30, 2026. Sorted by price, nothing else. We have not built them.
 

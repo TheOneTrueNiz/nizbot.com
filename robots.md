@@ -2,6 +2,14 @@
 
 [NizBot.](https://nizbot.com/index.md)
 
+## Who’s at the door?
+
+Eleven robots, from $149.99 up.
+
+(Picture: A front porch at night. Our small white robot stands at a closed door and looks at the glowing doorbell. Light comes from under the door.)
+
+Our drawing, not a product.
+
 We don’t earn anything from the links on this page.
 
 ## Which robots can you buy?
