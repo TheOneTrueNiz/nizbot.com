@@ -55,3 +55,20 @@
 
 .bikes .mow dd,.bikes .mow details p{overflow-wrap:anywhere}.bikes .mows{margin-bottom:2.4rem}
 @media (max-width:360px){.bikes .mow .go{white-space:normal;padding:0 1.1rem}}
+
+.vac .guide h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.08;margin:3.5rem 0 1.2rem;text-wrap:balance}.vac .sources h2,.vac .notyet h2,.vac .more h2{font-size:1.6rem}.vac .guide h3{font-weight:600;font-size:1.15rem;margin:0 0 .4rem}
+.vac .pair blockquote p{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.35}
+
+.vac .mow dd,.vac .mow details p{overflow-wrap:anywhere}.vac .mow .for{color:var(--muted);margin:0 0 .3rem}.vac .mows{margin-bottom:2.4rem}.vac .mow.but{order:1}.vac .mow.no{order:2}
+@media (max-width:360px){.vac .mow .go{white-space:normal;padding:0 1.1rem}}
+
+.fold{border-top:1px solid var(--line,#333);margin-top:1.2rem}.fold+.fold{margin-top:0}.fold summary{cursor:pointer;min-height:52px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.3em}.fold[open]{padding-bottom:1.6rem}.vac .short h2{margin-bottom:.6rem}.vac .short .lede{max-width:34em}.vac .foot2{margin-top:3.5rem;color:var(--muted);font-size:1rem}.vac .fold h3{margin-top:1.2rem}
+/* the vacuums: a dark picture, so light words; the second question comes after the first answer */
+.vac .hero:not(.plain){background:#080504}.vac .hero:not(.plain) h1,.vac .hero:not(.plain) .wish{color:#f3efe8!important}.vac .hero .ours{color:#b0aaa1}.vac .hero:not(.plain)::after{background:linear-gradient(0deg,#060606,transparent 10%)}
+.vac .big2{font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 .5em;max-width:none}.vac .skip{margin:.4em 0 0}.vac .skip a{min-height:44px;display:inline-flex;align-items:center}
+.vac .couch{position:relative;margin:0 calc(50% - 50vw) 1.6rem;overflow:hidden}.vac .couch img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.vac .couch::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060606,transparent 12%),linear-gradient(180deg,#060606,transparent 14%);pointer-events:none}.vac .couch .big2{position:absolute;z-index:1;left:5.2vw;top:9%;margin:0;max-width:9.5em}
+.vac .tight{display:none;color:var(--muted);margin:.2em 0 .6em}.vac .ask3:has(input[name=gap][value="4"]:checked) .tight{display:block}
+@supports selector(:has(*)){.vac .ask3:not(:has(input[name=gap]:checked)) fieldset+fieldset{display:none}}.vac .ask3:has(button[type=reset]:not([hidden])) .skip{display:none}
+@media (max-width:760px){.vac .hero:not(.plain){height:auto;min-height:0;display:flex;flex-direction:column;background:#060606}.vac .hero:not(.plain)>div{position:static;order:0;padding:84px 20px 0}.vac .hero:not(.plain)>div>p:last-child{position:static;margin-bottom:0}.vac .hero:not(.plain) picture{order:1}.vac .hero:not(.plain) img{position:static;display:block;width:100%;height:auto;aspect-ratio:1/1.2;object-fit:cover;object-position:50% 78%}.vac .hero .ours{bottom:.6rem}
+.vac .couch{display:flex;flex-direction:column}.vac .couch .big2{position:static;order:0;padding:0 20px;max-width:none}.vac .couch picture{order:1}.vac .couch img{aspect-ratio:1/1.12;object-position:50% 84%}.vac .couch::after{background:linear-gradient(0deg,#060606,transparent 10%)}}
+html:has(.vac),.vac{overflow-x:clip}

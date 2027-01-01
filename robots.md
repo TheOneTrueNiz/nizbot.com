@@ -1,18 +1,18 @@
-# Robots you can buy, from $149.99 to $21,500
+# Robots you can buy, from $149.99 up
 
-[NizBot.](https://nizbot.com/)
+[NizBot.](https://nizbot.com/index.md)
 
 We don’t earn anything from the links on this page.
 
 ## Which robots can you buy?
 
-Eleven of them, from the Makeblock mBot2 coding kit, on sale at $149.99, to the Unitree G1 humanoid at $13,500 and more. A desktop robot arm is $299 (Seeed SO-ARM101 Pro), a robot dog you build and program in Python $270.99 on sale (Petoi Bittle X). Prices read on November 10, 2026, six of them again on December 31; those say so in the table.
+Eleven of them, from the Makeblock mBot2 coding kit, on sale at $149.99, to the Unitree G1 humanoid at $13,500. A desktop robot arm is $299 (Seeed SO-ARM101 Pro), a robot dog you build and program in Python $270.99 on sale (Petoi Bittle X). Prices read on November 10, 2026, six of them again on December 31; those say so in the table.
 
 Eleven robots you can order today: robot dogs, humanoids, desktop arms, coding kits and home companions. Every figure is copied from the maker's own page, read on November 10, 2026, except where a price carries a later date. Sorted by price, nothing else. We have not used them.
 
-Robots like these, if made outside the US, can fall under a July 28, 2026 FCC notice: new models can’t get FCC authorization without a conditional approval. What it says and doesn’t: [the notice in plain words](https://nizbot.com/fcc.html).
+Robots like these, if made outside the US, can fall under a July 28, 2026 FCC notice: new models can’t get FCC authorization without a conditional approval. What it says and doesn’t: [the notice in plain words](https://nizbot.com/fcc.md).
 
-Humanoids and robot dogs with a price on a US seller’s own listing, and the warranty in the seller’s words: [a first look](https://nizbot.com/humanoids.html).
+Humanoids and robot dogs with a price on a US seller’s own listing, and the warranty in the seller’s words: [a first look](https://nizbot.com/humanoids.md).
 
 Prices change. These were read on November 10, 2026, except where a price carries a later date, and some were holiday sale prices then; each one says so. Battery and runtime figures are the maker's claims. Where a page did not state a figure, the cell says "not stated". "Ships to the US" is filled in only where the maker's page says so.
 
@@ -28,13 +28,13 @@ Prices change. These were read on November 10, 2026, except where a price carrie
 | [Elephant Robotics myCobot 280 Pi (bundle)](https://shop.elephantrobotics.com/products/holiday-mycobot-pi-raspberry-pi-powered-6-dof-collaborative-robot) | $1,489.57 (sale; regular $1,567.97) | A 6-axis desktop arm with a built-in Raspberry Pi | 6 axes; 250 g payload | Not battery-powered: not stated | Yes: Python, C++, C#, Arduino; ROS | not stated | Ships from a China warehouse in 7-15 business days; US not stated |
 | [Unitree Go2](https://shop.unitree.com/products/unitree-go2) | $1,600 (Air) to $2,800 (Pro), without controller | "A new creature of embodied AI" (the maker's words) | not stated | 8,000 mAh (15,000 mAh optional) | not stated | not stated | Not stated; ships within a month, $399 to $1,000 shipping paid by the buyer |
 | [Unitree R1](https://shop.unitree.com/products/unitree-r1) | $4,900 (R1 Air); $5,900 (R1) | A humanoid robot | 20 to 26 degrees of freedom | not stated | not stated | about 29 kg (64 lb) | not stated |
-| [Unitree G1](https://shop.unitree.com/products/unitree-g1) | $13,500 (G1) (read December 31); $21,500 (G1 Pro) | A humanoid robot | 23 to 43 joints | not stated | not stated | not stated | not stated |
+| [Unitree G1](https://shop.unitree.com/products/unitree-g1) | $13,500 (G1) (read December 31); $21,500 (G1 Pro) (read November 10, not found there on December 31) | A humanoid robot | 23 to 43 joints | not stated | not stated | not stated | not stated |
 
 ## Not buyable yet
 
 On the maker's page, these could not be ordered for delivery on the day we read it.
 
-- [1X NEO](https://www.1x.tech/order): Humanoid home robot. Pre-order only: $200 refundable deposit; $20,000 early-access ownership or $499 a month. The page says US deliveries start 2026. Read 2026-11-10 22:23. Read again December 30, 2026: deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.html).
+- [1X NEO](https://www.1x.tech/order): Humanoid home robot. Pre-order only: $200 refundable deposit; $20,000 early-access ownership or $499 a month. The page says US deliveries start 2026. Read 2026-11-10 22:23. Read again December 30, 2026: deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.md).
 - [UFACTORY Lite 6](https://www.ufactory.us/product/lite-6): 6-axis desktop arm, 600 g payload. Out of stock on the maker's US store. The page lists it at $3,500; in another place it says “starting at $3,349”. Read 2026-11-10 22:24. Read again December 31, 2026.
 - [Enabot EBO X](https://store.enabot.com/products/ebo-x-familybot): Home-monitoring robot with a camera. Out of stock on the maker's store. Listed at $999. Read 2026-11-10 22:24.
 
@@ -56,9 +56,9 @@ We saved each maker's page as we read it. The notes say which version of a robot
 
 ## More comparisons
 
-[Robot lawn mowers](https://nizbot.com/mowers.html) [Robot vacuums](https://nizbot.com/vacuums.html) [Robot kits for beginners](https://nizbot.com/kits.html) [E-bikes](https://nizbot.com/ebikes.html) [Humanoids and robot dogs](https://nizbot.com/humanoids.html) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.html)
+[Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [E-bikes](https://nizbot.com/ebikes.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.html)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/robots.html. This is the same text for programs, made from it.

@@ -1,6 +1,6 @@
 # Play your own .gba, .gb, .nes files on your phone
 
-[NizBot.](https://nizbot.com/)
+[NizBot.](https://nizbot.com/index.md)
 
 This is our own free program. We don’t earn anything from the links on this page.
 
@@ -50,7 +50,7 @@ Save a copy, in the menu, puts all your saves and the places where Continue goes
 
 The part that runs the games is free software by others: EmulatorJS with mGBA, Nestopia, SMS Plus GX and ClownMDEmu. The shelf, the keys and the looks are ours. All of it is open: [the source and every license](https://github.com/NotYourAverageAutomaton/nizbot-pocket). Found a fault? Open an issue there.
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.html)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/play.html. This is the same text for programs, made from it.

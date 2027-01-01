@@ -1,6 +1,6 @@
 # Robot kits and a robot mower, with prices · NizBot Shop
 
-[NizBot](https://nizbot.com/)
+[NizBot](https://nizbot.com/index.md)
 
 ## NizBot Shop.
 

@@ -1,6 +1,6 @@
 # Is the 1X NEO shipping? Who gets one, and when
 
-[NizBot.](https://nizbot.com/)
+[NizBot.](https://nizbot.com/index.md)
 
 ## Is the 1X NEO shipping yet?
 
@@ -10,7 +10,7 @@ So far only friends and family of the team who hold a pre‑order. Developers co
 
 We don’t earn anything from the links on this page. We haven’t seen or used a NEO.
 
-Its maker, 1X, wrote on December 29, 2026: “The first deliveries are going to Friends & Family of the 1X team who hold pre-orders.” (1X, Delivery Update) Developers come next, from 2027. For everyone else there is no date: “Timeline to be shared” (1X, Delivery Update)
+Its maker, 1X, wrote on December 29, 2026: “The first deliveries are going to Friends & Family of the 1X team who hold pre-orders.” (1X, Delivery Update) For everyone else it says “Timeline to be shared”. (1X, Delivery Update)
 
 Everything here is from 1X’s own pages, read on December 31, 2026. A maker’s plan can change.
 
@@ -46,9 +46,9 @@ The order page asks “$20,000” for “Ownership with 3-Year Warranty”, or �
 
 ## More comparisons
 
-[Robot lawn mowers](https://nizbot.com/mowers.html) [Humanoids and robot dogs](https://nizbot.com/humanoids.html) [Robots](https://nizbot.com/robots.html) [Robot kits for beginners](https://nizbot.com/kits.html) [Robot vacuums](https://nizbot.com/vacuums.html) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.html)
+[Robot lawn mowers](https://nizbot.com/mowers.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Robots](https://nizbot.com/robots.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.html)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/neo.html. This is the same text for programs, made from it.

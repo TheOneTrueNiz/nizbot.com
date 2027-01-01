@@ -1,6 +1,6 @@
 # Will my robot vacuum still get updates? What the FCC says
 
-[NizBot.](https://nizbot.com/)
+[NizBot.](https://nizbot.com/index.md)
 
 ## Will my robot vacuum still get updates?
 
@@ -69,9 +69,9 @@ Looking up a model. A device with a radio sold in the US usually carries an FCC 
 
 ## More comparisons
 
-[Robot lawn mowers](https://nizbot.com/mowers.html) [Robot vacuums](https://nizbot.com/vacuums.html) [Robot kits for beginners](https://nizbot.com/kits.html) [Robots](https://nizbot.com/robots.html) [E-bikes](https://nizbot.com/ebikes.html) [Humanoids and robot dogs](https://nizbot.com/humanoids.html)
+[Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robots](https://nizbot.com/robots.md) [E-bikes](https://nizbot.com/ebikes.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.html)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/fcc.html. This is the same text for programs, made from it.

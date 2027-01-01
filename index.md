@@ -2,17 +2,17 @@
 
 Know your machine.
 
-Robots Would you let one in the house? [Shop Some of it comes in pieces.](https://nizbot.com/shop/) Made by us Go ahead, try one.
+Robots Would you let one in the house? [Shop Some of it comes in pieces.](https://nizbot.com/shop/index.md) Made by us Go ahead, try one.
 
-[Mowers](https://nizbot.com/mowers.html)
+[Mowers](https://nizbot.com/mowers.md)
 
-[E-bikes](https://nizbot.com/ebikes.html)
+[E-bikes](https://nizbot.com/ebikes.md)
 
-[Kits](https://nizbot.com/kits.html)
+[Kits](https://nizbot.com/kits.md)
 
-[Desk pets and humanoids](https://nizbot.com/robots.html)
+[Desk pets and humanoids](https://nizbot.com/robots.md)
 
-[Vacuums](https://nizbot.com/vacuums.html)
+[Vacuums](https://nizbot.com/vacuums.md)
 
 [Pocket Your old games, on the phone you’ve already got. Free, no account. You bring the game files.](https://nizbot.com/pocket/)
 
