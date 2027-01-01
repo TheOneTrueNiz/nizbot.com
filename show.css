@@ -75,4 +75,4 @@
 html:has(.vac),.vac{overflow-x:clip}
 @media (min-width:761px){.show:not(.bikes) .hero .wish{margin-top:1vw;font-weight:500;text-shadow:0 0 .35em #ffe3cfcc,0 0 1em #ffe3cf99,0 0 2em #ffe3cf66}}
 .load .mows .askfirst.out{order:1;grid-column:1/-1;margin:1.5rem 0 0;font-weight:600}.load .mows .askfirst.out[hidden]{display:none}
-.load .scene h1{font-size:4.2vw}.load .scene>div{top:max(66px,5.4vw)}@media (max-width:760px){.load .scene h1{font-size:clamp(1.9rem,9.4vw,3.6rem)}.load .scene h1 br{display:none}.load .scene>div{padding-top:78px}}
+@media (min-width:761px) and (max-width:1040px){.load .scene .small1{max-width:17em}}.load .scene h1{font-size:4.2vw}.load .scene>div{top:max(66px,5.4vw)}@media (max-width:760px){.load .scene h1{font-size:clamp(1.9rem,9.4vw,3.6rem)}.load .scene h1 br{display:none}.load .scene>div{padding-top:78px}}

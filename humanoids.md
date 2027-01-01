@@ -14,17 +14,11 @@ We don’t earn anything from the links on this page.
 
 That’s the Unitree G1 Pro at Toborlife, read on December 31, 2026: 12-month warranty, in stock. On November 10, a G1 Pro cost $21,500 in Unitree’s own shop. On December 31, its main website didn’t name one. Ask both before you pay.
 
+Of the four humanoids, you can program only the most expensive one, says the store. These are one store’s prices. The maker’s own shop can be cheaper, so look there, too.
+
 ## What does a humanoid robot cost in the US?
 
 At the one US seller we read, from $8,990 (Unitree R1 Basic) to $42,300 (Unitree G1 Comp), on December 31, 2026. The maker’s own page starts lower: $4,900 for the Unitree R1 Air and $13,500 for the G1, read on November 10; both stand in [our list of robots](https://nizbot.com/robots.md).
-
-Humanoid robots and robot dogs with a price on a US seller’s own listing, read on December 31, 2026. All six were listed as in stock that day. Sorted by price, nothing else. We have not used them.
-
-This first version shows six models from one seller, Toborlife. Every whole robot in the part of its catalog we read is a Unitree model. A second US seller’s prices are not in this version. The warranty column copies each listing’s own words; where a listing states none, it says so.
-
-Every row is the kind of robot the FCC’s July 2026 notice describes. Whether a given model is affected depends on where it is made and when it was authorized, which we could not check.
-
-Of the four humanoids, you can program only the most expensive one, says the store. These are one store’s prices. The maker’s own shop can be cheaper, so look there, too.
 
 | Model | Kind | Seller | Listed price | Can you program it? | Warranty, as the seller states it | FCC notice |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,6 +28,12 @@ Of the four humanoids, you can program only the most expensive one, says the sto
 | [Unitree A2](https://toborlife.ai/a2/) | Robot dog | Toborlife | $31,900 | Yes | “A 12-month warranty is included.” | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
 | [Unitree H2 Basic](https://toborlife.ai/h2/) | Humanoid | Toborlife | $39,900 | No | 8-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
 | [Unitree G1 Comp](https://toborlife.ai/g1-comp-athletic-robotic-humanoid/) | Humanoid | Toborlife | $42,300 | Yes | 18-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
+
+Humanoid robots and robot dogs with a price on a US seller’s own listing, read on December 31, 2026. All six were listed as in stock that day. Sorted by price, nothing else. We have not used them.
+
+This first version shows six models from one seller, Toborlife. Every whole robot in the part of its catalog we read is a Unitree model. A second US seller’s prices are not in this version. The warranty column copies each listing’s own words; where a listing states none, it says so.
+
+Every row is the kind of robot the FCC’s July 2026 notice describes. Whether a given model is affected depends on where it is made and when it was authorized, which we could not check.
 
 ## Pre-order only
 
