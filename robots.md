@@ -1,22 +1,22 @@
-# Robots you can buy, from $149.99 up
+# Robots you can buy, from $139.99 up
 
 [NizBot.](https://nizbot.com/index.md)
 
 ## Who’s at the door?
 
-Eleven robots, from $149.99 up.
+Twelve robots, from $139.99 up.
 
 (Picture: A front porch at night. Our small white robot stands at a closed door and looks at the glowing doorbell. Light comes from under the door.)
 
 Our drawing, not a product.
 
-One of these eleven pays us if you buy through our link: the Seeed arm. It doesn’t change the order.
+Links marked Paid link pay us. Buy through one, and the store pays us a small share. That doesn’t change what we list or the order.
 
 ## Which robots can you buy?
 
-Eleven of them, from the Makeblock mBot2 coding kit, on sale at $149.99, to the Unitree G1 humanoid at $13,500. A desktop robot arm is $299 (Seeed SO-ARM101 Pro), a robot dog you build and program in Python $270.99 on sale (Petoi Bittle X). Prices read on November 10, 2026, six of them again on December 31; those say so in the table.
+Twelve of them, from Eilik, a small desk robot, at $139.99, to the Unitree G1 humanoid at $13,500. A desktop robot arm is $299 (Seeed SO-ARM101 Pro), a robot dog you build and program in Python $270.99 on sale (Petoi Bittle X). Prices read on November 10, 2026, seven of them on December 31; those say so in the table.
 
-Eleven robots you can order today: robot dogs, humanoids, desktop arms, coding kits and home companions. Every figure is copied from the maker's own page, read on November 10, 2026, except where a price carries a later date. Sorted by price, nothing else. We have not used them.
+Twelve robots you can order today: robot dogs, humanoids, desktop arms, coding kits and home companions. Every figure is copied from the maker's own page, read on November 10, 2026, except where a price carries a later date. Sorted by price, nothing else. We have not used them.
 
 Robots like these, if made outside the US, can fall under a July 28, 2026 FCC notice: new models can’t get FCC authorization without a conditional approval. What it says and doesn’t: [the notice in plain words](https://nizbot.com/fcc.md).
 
@@ -26,6 +26,7 @@ Prices change. These were read on November 10, 2026, except where a price carrie
 
 | Robot | Price | What it is | Joints / payload | Battery, runtime | Programmable | Weight | Ships to the US |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Energize Lab Eilik (paid link, on the page). Opens the store’s front page. | $139.99 (read December 31). Import duties can come on top | A desk robot with moods. It reacts when you touch it, shake it or pick it up, and it dances | 4 motors | 1.5 hours; charges in 1 hour by USB-C | not stated | 8 oz, 5.2 inches tall | Yes, free to the US mainland |
 | [Makeblock mBot2](https://www.makeblock.com/products/buy-mbot2) | $149.99 (sale; regular $177.99) | A coding robot kit for learners | not stated | 2,500 mAh; about 5 hours | Yes: blocks or Python | not stated | Yes, contiguous US |
 | [Sphero BOLT+](https://sphero.com/products/sphero-bolt-plus) | $199 (single robot) | A programmable robot ball with a screen | not stated | "all-day battery life" | Yes: drawing, blocks, JavaScript, Python; SDK | not stated | not stated |
 | [Digital Dream Labs Vector 2.0](https://anki.bot/products/vector-robot) | $249.99 (new, black); plus a paid subscription (read December 31) | A small AI companion robot | not stated | Not stated (30% longer runtime than before) | An open-source kit version is sold | not stated | not stated |
@@ -50,6 +51,7 @@ On the maker's page, these could not be ordered for delivery on the day we read 
 
 We saved each maker's page as we read it. The notes say which version of a robot each row shows, and how any figure was worked out.
 
+- Energize Lab Eilik: [the maker’s page](https://www.energizelab.com/eilik/) for size, weight, motors and battery, [its shipping page](https://www.energizelab.com/shipping/), [its store](https://store.energizelab.com/products/eilik) for the price, read December 31, 2026. Blue and pink were in stock that day, silver was sold out. You can send it back within 14 days of getting it, unused, in its packaging. Ask the store first.
 - Makeblock mBot2: [the product page](https://www.makeblock.com/products/buy-mbot2), read 2026-11-10 22:24. Price: one robot.
 - Sphero BOLT+: [the product page](https://sphero.com/products/sphero-bolt-plus), read 2026-11-10 22:24. Price: classroom packs of 15 are listed from $3,499; Battery, runtime: the maker's words; no hours given.
 - Digital Dream Labs Vector 2.0: [the product page](https://anki.bot/products/vector-robot), read 2026-11-10 22:24. Price: the subscription is $11.99 a month or $99.99 a year; open-box units $209.99; Battery, runtime: the 600 mAh figure on the page belongs to a spare-battery accessory, not this robot. Read again December 31, 2026.
