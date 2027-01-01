@@ -96,7 +96,7 @@ Know this first: Vacuum Wars says it “consistently missed some things, like pe
 
 - Navigation: dToF laser (the description says LiDAR)
 
-[the product page](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-t50-max-pro-omni), read November 11, 2026. Price: $480.00 on the page is the T50 with an accessory bundle; Battery, runtime: runtime is listed per mode, from 159 to 206 min; What the dock does: the spec table. We read the price again on December 30, 2026. Height read on December 31, 2026. Height: 98 mm on the page. And the price once more on December 31, 2026.
+[the product page](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-t50-max-pro-omni), read November 11, 2026. Price: $480.00 on the page is the T50 with an accessory bundle; Battery, runtime: runtime is listed per mode, from 159 to 206 min; What the dock does: the spec table. We read the price again on December 30, 2026. Height read on December 31, 2026. Height: 98 mm on the page. Price read again on December 31, 2026.
 
 (Picture: A long dark hallway, a robot vacuum small at the far end.)
 
@@ -144,11 +144,11 @@ Know this first: at Vacuum Wars it got lost and had trouble getting back to its 
 
 - Navigation: dToF laser (the description says LiDAR)
 
-[the product page](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x9-pro-omni), read November 11, 2026. Battery, runtime: runtime not stated; What the dock does: the spec table; no water hookup (Auto Refill and Drain No). We read the price again on December 30, 2026. Height read on December 31, 2026. Height: 98 mm in the page’s table; for a couch take the largest. And the price once more on December 31, 2026. After Vacuum Wars had restarted it and mapped the house again, 15 runs went well. Once it stopped at a table leg.
+[the product page](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x9-pro-omni), read November 11, 2026. Battery, runtime: runtime not stated; What the dock does: the spec table; no water hookup (Auto Refill and Drain No). We read the price again on December 30, 2026. Height read on December 31, 2026. Height: 98 mm in the page’s table; for a couch take the largest. Price read again on December 31, 2026. After Vacuum Wars had restarted it and mapped the house again, 15 runs went well. Once it stopped at a table leg.
 
 (Picture: A robot vacuum at the foot of a staircase.)
 
-It stays downstairs.
+It doesn’t do stairs.
 
 ### Ecovacs DEEBOT X9S Pro Omni
 
@@ -170,7 +170,7 @@ Know this first: we found no test of it.
 
 - Navigation: Mini-ToF
 
-[the product page](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x9s-pro-omni), read November 11, 2026. Navigation: the spec table; the page does not say LiDAR for the X9S; What the dock does: the spec table; no water hookup (Auto Refill and Drain No). We read the price and the battery again on December 30, 2026. Height read on December 31, 2026. Height: the page gives 95 mm, we converted. And the price once more on December 31, 2026.
+[the product page](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x9s-pro-omni), read November 11, 2026. Navigation: the spec table; the page does not say LiDAR for the X9S; What the dock does: the spec table; no water hookup (Auto Refill and Drain No). We read the price and the battery again on December 30, 2026. Height read on December 31, 2026. Height: the page gives 95 mm, we converted. Price read again on December 31, 2026.
 
 (Picture: A robot vacuum in front of a couch that’s too low for it.)
 
@@ -194,7 +194,7 @@ Know this first: it’s the tallest of the eight. eufy says to block off anythin
 
 - Navigation: LiDAR
 
-[the product page](https://www.eufy.com/products/robot-vacuum-omni-e25), read November 11, 2026. Price: the buy box and offer data say $999.99; the page's comparison table shows the E25 at $899.99. $1,099.99 in the page data belongs to a security camera; Suction: 35,000 Pa on the page is a menu link to another model; Battery, runtime: the E25's own block in the page's comparison table; the 140 min nearby is another model's; Navigation: the spec table. Height read on December 31, 2026. Height: 4.40 inches in the page’s table, with its tower; the manual says 111 mm. The 116 mm stand in the questions on the page. We read the price again on December 31, 2026.
+[the product page](https://www.eufy.com/products/robot-vacuum-omni-e25), read November 11, 2026. Price: the buy box and offer data say $999.99; the page's comparison table shows the E25 at $899.99. $1,099.99 in the page data belongs to a security camera; Suction: 35,000 Pa on the page is a menu link to another model; Battery, runtime: the E25's own block in the page's comparison table; the 140 min nearby is another model's; Navigation: the spec table. Height read on December 31, 2026. Height: 4.40 inches in the page’s table, with its tower; the manual says 111 mm. In its questions and answers, eufy says 116 mm. We read the price again on December 31, 2026.
 
 (Picture: A big shaggy dog asleep with its chin on a cushion. A robot vacuum waits beside it.)
 

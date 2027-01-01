@@ -16,7 +16,7 @@ This is our own free program. We don’t earn anything from the links on this pa
 
 ## Play your own game files on your phone.
 
-NizBot Pocket plays your own old games, right on your phone. It is a free web page for the older handheld and console games you already have as files. Nothing to install, no account, no ads. Once a game of a kind has run, that kind also works without a network.
+NizBot Pocket plays your own old games, right on your phone. It is a free web page for the older handheld and console games you already have as files. Nothing to install, no account, no ads. Play a game online once, and every game of that kind works offline, too.
 
 [Open Pocket](https://nizbot.com/pocket/)
 
@@ -33,7 +33,7 @@ No game comes with it. We do not supply games and cannot help you find any. Use 
 ## How to start
 
 - Open [Pocket](https://nizbot.com/pocket/) on your phone.
-- On an iPhone, before anything else: tap Share, then Add to Home Screen, and open it from there. It has a shelf of its own there. On Android: open it in Chrome and use Add to Home screen in the menu.
+- On an iPhone, before anything else: tap Share, then Add to Home Screen, and open it from there. Add your games there, not in Safari. What you add in Safari doesn’t show up there. On Android: open it in Chrome and use Add to Home screen in the menu.
 - Tap Add your first game, choose your file, tap Play.
 
 ## Where your games and saves are

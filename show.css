@@ -77,3 +77,4 @@ html:has(.vac),.vac{overflow-x:clip}
 .load .mows .askfirst.out{order:1;grid-column:1/-1;margin:1.5rem 0 0;font-weight:600}.load .mows .askfirst.out[hidden]{display:none}
 @media (min-width:761px) and (max-width:1040px){.load .scene .small1{max-width:17em}}.load .scene h1{font-size:4.2vw}.load .scene>div{top:max(66px,5.4vw)}@media (max-width:760px){.load .scene h1{font-size:clamp(1.9rem,9.4vw,3.6rem)}.load .scene h1 br{display:none}.load .scene>div{padding-top:78px}}
 .vac .mow:has(.room){border-top:0;padding-top:0}.vac .under{margin:-.5rem 0 1.1rem;color:var(--muted)}.vac .room{display:block;width:100%;height:auto;margin-bottom:1.1rem}.scene .start a{display:inline-block;min-height:44px;line-height:44px;color:#f3efe8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.34em}.scene .start a:focus-visible{outline:2px solid #f3efe8;outline-offset:4px}
+.hero .go,.scene .go,.wish+p .go{text-shadow:0 0 .5em #000b,0 0 .15em #0009}

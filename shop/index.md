@@ -36,13 +36,13 @@ Turn the crank, and 10 marbles go down a big funnel. Difficulty 4 of 6. Built, i
 
 - It tells the time. ROKR Owl Clock $42.99 · Age 14+ · About 4 hours to build See it at Robotime (paid link, on the page)
 
-The clock runs on a battery. You wind up the pendulum. It has a timer that rings, up to 30 minutes. 161 pieces, difficulty 4 of 6. Built, it’s 8.1 by 5 by 10.4 inches.
+The clock needs a battery, the store doesn’t say which. You wind up the pendulum. It has a timer that rings, up to 30 minutes. 161 pieces, difficulty 4 of 6. Built, it’s 8.1 by 5 by 10.4 inches.
 
 - The planets turn. ROKR Starry Night Orrery $32.99 · Age 14+ · About 2.5 hours to build See it at Robotime (paid link, on the page)
 
 Wind it up, and it plays music too. Many gears and small parts. 84 pieces, difficulty 4 of 6. Built, it’s 5.3 by 5.3 by 6.1 inches.
 
-All eight are from Robotime. ROKR is the brand. Seven are wood, the telegraph is plastic. How hard each one is, the store says. We don’t stock or ship anything, the store does that.
+All eight are from Robotime’s own store, robotimeonline.com. ROKR is the brand. The quickest takes about an hour to build, the longest about ten. Seven are wood, the telegraph is plastic. How hard each one is, the store says. We don’t stock or ship anything, the store does that.
 
 ### Shipping, returns and repairs
 

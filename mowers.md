@@ -168,7 +168,7 @@ $999.00
 
 - Heat: Don’t run or charge it above 104 °F
 
-Know this first: the signal is free, but it comes over the mobile network, and that’s free for one year. Then it’s $32.90 a year. Ask if it mows without it.
+Know this first: the mobile data it uses is free for a year, then it’s $32.90 a year. Ask if it mows without it.
 
 First year on top: no fee where the signal is supported. Blades are $24 for 12, new ones every 1 to 2 months.
 
