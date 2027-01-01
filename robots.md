@@ -10,7 +10,7 @@ Eleven robots, from $149.99 up.
 
 Our drawing, not a product.
 
-We don’t earn anything from the links on this page.
+One of these eleven pays us if you buy through our link: the Seeed arm. It doesn’t change the order.
 
 ## Which robots can you buy?
 
@@ -31,7 +31,7 @@ Prices change. These were read on November 10, 2026, except where a price carrie
 | [Digital Dream Labs Vector 2.0](https://anki.bot/products/vector-robot) | $249.99 (new, black); plus a paid subscription (read December 31) | A small AI companion robot | not stated | Not stated (30% longer runtime than before) | An open-source kit version is sold | not stated | not stated |
 | [Petoi Bittle X](https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled) | $270.99 (sale; regular $339.00) (read December 31) | A coding robot dog you build | 9 joints; carries 1 lb | not stated | Yes: open source, Python | not stated | Yes |
 | [LivingAI EMO](https://living.ai/product/emo/) | $279 (read December 31) | A desktop pet robot | not stated | not stated | not stated | not stated | not stated |
-| [Seeed SO-ARM101 Pro (assembled)](https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html?__vid=A_261105) | $299 (read December 31) | An open-source desktop robot arm, assembled | 6 axes | Not battery-powered: not stated | Yes: open source (LeRobot) | not stated | Yes, from a US warehouse |
+| Seeed SO-ARM101 Pro (assembled) (paid link, on the page) | $299 (read December 31) | An open-source desktop robot arm, assembled | 6 axes | Not battery-powered: not stated | Yes: open source (LeRobot) | not stated | Yes, from a US warehouse |
 | [KEYi Loona (Premium)](https://keyirobot.com/products/petbot) | $429.00; the page also shows $529.00 (read December 31) | A pet-like home robot | not stated | 1,350 mAh; about 2 hours of play | not stated | 2.42 lb | Not stated (page says free shipping) |
 | [Elephant Robotics myCobot 280 Pi (bundle)](https://shop.elephantrobotics.com/products/holiday-mycobot-pi-raspberry-pi-powered-6-dof-collaborative-robot) | $1,489.57 (sale; regular $1,567.97) | A 6-axis desktop arm with a built-in Raspberry Pi | 6 axes; 250 g payload | Not battery-powered: not stated | Yes: Python, C++, C#, Arduino; ROS | not stated | Ships from a China warehouse in 7-15 business days; US not stated |
 | [Unitree Go2](https://shop.unitree.com/products/unitree-go2) | $1,600 (Air) to $2,800 (Pro), without controller | "A new creature of embodied AI" (the maker's words) | not stated | 8,000 mAh (15,000 mAh optional) | not stated | not stated | Not stated; ships within a month, $399 to $1,000 shipping paid by the buyer |
@@ -43,7 +43,7 @@ Prices change. These were read on November 10, 2026, except where a price carrie
 On the maker's page, these could not be ordered for delivery on the day we read it.
 
 - [1X NEO](https://www.1x.tech/order): Humanoid home robot. Pre-order only: $200 refundable deposit; $20,000 early-access ownership or $499 a month. Read December 31, 2026. Deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.md).
-- [UFACTORY Lite 6](https://www.ufactory.us/product/lite-6): 6-axis desktop arm, 600 g payload. Out of stock on the maker's US store. The page lists it at $3,500; in another place it says “starting at $3,349”. Read 2026-11-10 22:24. Read again December 31, 2026.
+- [UFACTORY Lite 6](https://www.ufactory.us/product/lite-6): 6-axis desktop arm, 600 g payload. Out of stock on the maker's US store. The page lists it at $3,500; in another place it says “starting at $3,349”. Read 2026-11-10 22:24. Read again December 31, 2026. Ships for a flat $100, to the 48 connected states.
 - [Enabot EBO X](https://store.enabot.com/products/ebo-x-familybot): Home-monitoring robot with a camera. Out of stock on the maker's store. Listed at $999. Read 2026-11-10 22:24.
 
 ## Where each figure comes from
@@ -54,7 +54,7 @@ We saved each maker's page as we read it. The notes say which version of a robot
 - Sphero BOLT+: [the product page](https://sphero.com/products/sphero-bolt-plus), read 2026-11-10 22:24. Price: classroom packs of 15 are listed from $3,499; Battery, runtime: the maker's words; no hours given.
 - Digital Dream Labs Vector 2.0: [the product page](https://anki.bot/products/vector-robot), read 2026-11-10 22:24. Price: the subscription is $11.99 a month or $99.99 a year; open-box units $209.99; Battery, runtime: the 600 mAh figure on the page belongs to a spare-battery accessory, not this robot. Read again December 31, 2026.
 - LivingAI EMO: [the product page](https://living.ai/product/emo/), read 2026-11-10 22:24. Price: the white version is $289; What it is: the captured page holds little text; most fields are not stated there. Read again December 31, 2026.
-- Seeed SO-ARM101 Pro (assembled): [the product page](https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html?__vid=A_261105), read 2026-11-10 22:23. Joints / payload: payload not stated. Read again December 31, 2026.
+- Seeed SO-ARM101 Pro (assembled): [the product page](https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html), read 2026-11-10 22:23. Joints / payload: payload not stated. Read again December 31, 2026.
 - Petoi Bittle X: [the product page](https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled), read 2026-11-10 22:23. Price: the page names several packages, built or as a kit, and gives them no prices of their own. Read again December 31, 2026.
 - KEYi Loona (Premium): [the product page](https://keyirobot.com/products/petbot), read 2026-11-10 22:24. Ships to the US: the page does not name a country. Read again December 31, 2026. The page does not say what the second price is.
 - Elephant Robotics myCobot 280 Pi (bundle): [the product page](https://shop.elephantrobotics.com/products/holiday-mycobot-pi-raspberry-pi-powered-6-dof-collaborative-robot), read 2026-11-10 22:24. Price: the bundle: the arm with an AI kit, an adaptive gripper, a flat base and a G-shape base; Programmable: the page spells it 'Arduion'.
@@ -69,4 +69,4 @@ We saved each maker's page as we read it. The notes say which version of a robot
 nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
-The page itself: https://nizbot.com/robots.html. This is the same text for programs, made from it.
+The page itself: https://nizbot.com/robots.html. This is the same text for programs, made from it. Some links on that page pay us; they are marked there and left out here.
