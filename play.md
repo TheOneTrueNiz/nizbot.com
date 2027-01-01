@@ -2,6 +2,16 @@
 
 [NizBot.](https://nizbot.com/index.md)
 
+## Your old games. The phone in your pocket.
+
+Free, no account, no ads. You bring the game files, we don’t have any.
+
+[Open Pocket](https://nizbot.com/pocket/)
+
+(Picture: A dark room at night, the moon in the window. A handheld with a small green game leans on two books. Our robot watches, green from its light.)
+
+Our drawing, not a product.
+
 This is our own free program. We don’t earn anything from the links on this page.
 
 ## Play your own game files on your phone.
