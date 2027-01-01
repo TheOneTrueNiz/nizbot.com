@@ -12,7 +12,11 @@ Our drawing, not a product.
 
 We don’t earn anything from the links on this page.
 
-## All eleven, the strongest first
+## All eleven, highest limit first
+
+Four of these bikes stop at 300 pounds all together, and one at 275. If that’s about what you weigh, nothing is left for a bag.
+
+Only two of the eleven come with a limit for the rider alone, as far as we found: the XP Lite 2.0 and the XPedition 2.0.
 
 ### Lectric XPedition 2.0 (single battery)
 
@@ -70,7 +74,7 @@ Know this first: the company says 440 lb, but that includes the bike itself. Tha
 
 ### Where it says that
 
-The owner’s manual, page 77: “The total maximum weight limit or payload capacity of the eBike, including the weight of the eBike, rider, passenger, clothing, cargo, accessories, and so on, is 440 lbs (200 kg).” The bike weighs 63. Velotric keeps the manual on [its help site](https://velotric.zendesk.com/hc/en-us/article_attachments/28865298836507). Read December 31, 2026.
+The owner’s manual, page 77: “The total maximum weight limit or payload capacity of the eBike, including the weight of the eBike, rider, passenger, clothing, cargo, accessories, and so on, is 440 lbs (200 kg).” The bike itself weighs 63 pounds. Velotric keeps the manual on [its help site](https://velotric.zendesk.com/hc/en-us/article_attachments/28865298836507). Read December 31, 2026.
 
 ### Lectric XP4 (500W, standard battery)
 
@@ -104,7 +108,7 @@ Know this first: 330 lb all together, no more than 66 on the rack.
 
 ### Ride1Up Portola 02 (10 Ah)
 
-Know this first: 300 lb in the manual, 342 on the website. We count with 300. Rear rack: 125 in the manual, 150 on the website.
+Know this first: 300 lb in the manual, 342 on the website. We use 300, the lower one. Rear rack: 125 in the manual, 150 on the website.
 
 - It can carry: 300 lb
 
@@ -120,7 +124,7 @@ Know this first: 300 lb in the manual, 342 on the website. We count with 300. Re
 
 ### Ride1Up Roadster V3 (chain)
 
-Know this first: 300 lb on the website, 350 in the manual. We count with 300.
+Know this first: 300 lb on the website, 350 in the manual. We use 300, the lower one.
 
 - It can carry: 300 lb
 
@@ -184,7 +188,7 @@ Close to the limit? Ask the company before you buy. We haven’t loaded or ridde
 
 [Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robots](https://nizbot.com/robots.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/ebike-load.html. This is the same text for programs, made from it.

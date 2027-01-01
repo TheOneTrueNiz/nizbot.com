@@ -4,13 +4,13 @@
 
 ## NizBot Shop.
 
-Links here pay us. Buy through one, and the store pays us a small share. That never changes what stands in our lists, or in what order.
+Links here pay us. Buy through one, and the store pays us a small share. That doesn’t change what we list or the order.
 
 We have not built or tried any of these. What we say about them is what the makers say.
 
 ## Elecrow
 
-Taxes and import duties are not included. You pay them. The store does not say where it ships from. Air mail takes 7 to 25 days, from $3.18, for parcels up to 2 kg (4.4 pounds).
+Taxes and import duties are not included. You pay them. The store does not say where it ships from. Air mail takes 7 to 25 days, from $3.18, for parcels up to 2 kg (4.4 pounds). Before you pay, look at the store's page for returns and warranty. We haven't read those yet.
 
 - Crowbits Explorer Kit $59.90 (paid link, on the page)
 
@@ -34,7 +34,7 @@ A small robot car to put together yourself. The simplest version costs this, oth
 
 ## Robotime
 
-Wooden kits you build yourself, and then they work. They have small parts. The store says tax is included and shipping is free from $65. The one we looked at ships from the US. We found no age given.
+Wooden kits you build yourself, and then they work. They have small parts. The store says tax is included and shipping is free from $65. The one we looked at ships from the US. We found no age given. Before you pay, look at the store's page for returns and warranty. We haven't read those yet.
 
 - ROKR Morse Telegraph $23.99 (paid link, on the page)
 
@@ -76,7 +76,9 @@ A big buy, so look twice. The store says shipping is free and you have 30 days t
 
 Make sure it says 1500H at the store. That’s the one we describe. Only the high version is in stock right now. It leaves the grass 2.2 to 4 inches tall, so it’s not for a short lawn. A robot that mows the lawn by itself, for yards up to 0.37 acre. It needs no wire in the ground: it finds its way with laser and cameras. The maker gives a 3-year warranty. This is a sale price, the regular one is $1,999.00. Keep children and pets off the lawn while it mows.
 
-Prices read on December 31, 2026. They can change. The store's page is right. A click goes through Awin or Impact, services that count it for us. This page itself counts nothing.
+Prices read on December 31, 2026. They can change. Check the store page for the current price. A click goes through Awin or Impact, services that count it for us. This page itself counts nothing.
+
+We write these pages. We don't stock or ship anything on this page, the store does that.
 
 No visitor counts and no logs of our own. Write to us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A person reads this. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Letters](https://nizbot.com/front/OFL.txt)
 

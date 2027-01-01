@@ -330,7 +330,7 @@ Ride1Up, Lectric and Heybike send you the part under warranty, but putting it in
 
 [How much can an e-bike carry?](https://nizbot.com/ebike-load.md) [Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robots](https://nizbot.com/robots.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/ebikes.html. This is the same text for programs, made from it.

@@ -9,3 +9,4 @@
 @media print{.scene,.scene.up{aspect-ratio:auto;height:auto;min-height:0}.scene picture,.scene .mine{display:none}.scene>div{position:static}.scene h1,.scene .small1{color:#000}}
 .scene .last{white-space:nowrap}
 @media (max-width:760px){.guide td[data-col$="?"]::before{content:attr(data-col) " "}}
+.guide tr.sub th{padding-top:2em;font-weight:400;color:var(--muted)}

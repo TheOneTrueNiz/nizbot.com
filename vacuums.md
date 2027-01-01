@@ -22,9 +22,9 @@ Pets
 
 $999.99 robot only (regular $1,099.99) (read December 30)
 
-In Vacuum Wars’ tests, no long hair stayed on its brush, and none of the other six they tested from our list avoided more things.
+In Vacuum Wars’ tests, no long hair stayed on its brush, and it avoided 23 of 24 things, more than any of the others they tested from our list.
 
-The catch: Four others picked up more pet hair.
+The catch: Of the seven they tested, four picked up more pet hair: the Q10 S5+, the T50 Max Pro, the X9 Pro and the E25.
 
 See its card
 
@@ -34,7 +34,7 @@ Low couch
 
 ### Roborock Saros Z70
 
-Look at the store for the price. We last read it on November 11.
+$1,299.99 when we last read it, on November 11. Look at the store for today’s price.
 
 The flattest of the eight, 3.14 inches.
 
@@ -240,7 +240,7 @@ Vacuum Wars may earn money on its links.
 
 ## Got a low couch?
 
-Measure the gap before you buy. The flattest of the eight is 3.14 inches tall, the tallest one wants 4.57.
+Measure the gap before you buy. The flattest of the eight is 3.14 inches tall. The tallest is 4.40, and eufy says to block off anything lower than 4.57.
 
 ## Do you still need a regular vacuum?
 
@@ -267,7 +267,7 @@ Seven of these eight come with a dock that washes or cleans, by their makers’ 
 | Ecovacs DEEBOT X9S Pro Omni | $899.99 (read December 31) | 3.74 in | 30,000 Pa | 4,000 mAh (read December 30) | Mini-ToF | Empties the bin, refills the robot with hot water, cleans the mop |
 | eufy Omni E25 | $999.99 (read December 31) | 4.40 in; eufy says to block off anything lower than 4.57 in (116 mm) | 20,000 Pa | 216 min vacuum only; 125 min vacuum and mop | LiDAR | Empties the bin, refills water, washes and dries the mop |
 | Narwal Freo 20 | $999.99 robot only (regular $1,099.99) (read December 30) | 3.74 in | 31,000 Pa | not stated | not stated | Empties into a dust bag, washes the mop in 140°F water |
-| Roborock Saros Z70 | $1,299.99 (regular $2,599.99) | 3.14 in | 22,000 Pa | 6,400 mAh | 3D sensing (the maker's words) | Washes the mop in 80°C hot water; self-cleaning |
+| Roborock Saros Z70 | $1,299.99 (regular $2,599.99), read November 11 | 3.14 in | 22,000 Pa | 6,400 mAh | 3D sensing (the maker's words) | Washes the mop in 80°C hot water; self-cleaning |
 
 Eight robot vacuums you could order from the maker's own store when we read it. Every figure is copied from the maker's own page, read on November 11, 2026, unless a later date stands beside it. Sorted by price, nothing else. We have not used them.
 
@@ -323,7 +323,7 @@ Every iRobot Roomba page we read showed it out of stock, so none is in the table
 
 [Robot lawn mowers](https://nizbot.com/mowers.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robots](https://nizbot.com/robots.md) [E-bikes](https://nizbot.com/ebikes.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/vacuums.html. This is the same text for programs, made from it.

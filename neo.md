@@ -48,7 +48,7 @@ The order page asks “$20,000” for “Ownership with 3-Year Warranty”, or �
 
 [Robot lawn mowers](https://nizbot.com/mowers.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Robots](https://nizbot.com/robots.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/neo.html. This is the same text for programs, made from it.

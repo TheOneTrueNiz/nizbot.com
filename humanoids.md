@@ -22,14 +22,15 @@ At the one US seller we read, from $8,990 (Unitree R1 Basic) to $42,300 (Unitree
 
 | Model | Kind | Seller | Listed price | Can you program it? | Warranty, as the seller states it | FCC notice |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Unitree R1 Basic](https://toborlife.ai/r1-basic/) | Humanoid | Toborlife | $8,990. Unitree’s own shop front says “R1 From $4,900”. On November 10 its page had the R1 Air at $4,900 and the R1 at $5,900. If one of them is the same robot, we don’t know. Ask both. | No | 8-month warranty. On November 13 it was still a pre-order | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
-| [Unitree Go2 Edu Plus](https://toborlife.ai/go2-edu-plus/) | Robot dog | Toborlife | $13,205 | Yes | One-year warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
-| [Unitree G1 Pro](https://toborlife.ai/g1-pro/) | Humanoid | Toborlife | $28,950 | No | 12-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
-| [Unitree A2](https://toborlife.ai/a2/) | Robot dog | Toborlife | $31,900 | Yes | “A 12-month warranty is included.” | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
-| [Unitree H2 Basic](https://toborlife.ai/h2/) | Humanoid | Toborlife | $39,900 | No | 8-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
-| [Unitree G1 Comp](https://toborlife.ai/g1-comp-athletic-robotic-humanoid/) | Humanoid | Toborlife | $42,300 | Yes | 18-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). Authorization date not checked: the FCC database refuses our reader. |
+| [Unitree R1 Basic](https://toborlife.ai/r1-basic/) | Humanoid | Toborlife | $8,990. Unitree’s own shop front says “R1 From $4,900”. On November 10 its page had the R1 Air at $4,900 and the R1 at $5,900. If one of them is the same robot, we don’t know. Ask both. | No | 8-month warranty. On November 13 it was still a pre-order | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). We couldn’t look this one up at the FCC. |
+| [Unitree G1 Pro](https://toborlife.ai/g1-pro/) | Humanoid | Toborlife | $28,950 | No | 12-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). We couldn’t look this one up at the FCC. |
+| [Unitree H2 Basic](https://toborlife.ai/h2/) | Humanoid | Toborlife | $39,900 | No | 8-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). We couldn’t look this one up at the FCC. |
+| [Unitree G1 Comp](https://toborlife.ai/g1-comp-athletic-robotic-humanoid/) | Humanoid | Toborlife | $42,300 | Yes | 18-month warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). We couldn’t look this one up at the FCC. |
+| And two robot dogs from the same store |
+| [Unitree Go2 Edu Plus](https://toborlife.ai/go2-edu-plus/) | Robot dog | Toborlife | $13,205 | Yes | One-year warranty | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). We couldn’t look this one up at the FCC. |
+| [Unitree A2](https://toborlife.ai/a2/) | Robot dog | Toborlife | $31,900 | Yes | “A 12-month warranty is included.” | Class: [see our page on the FCC notice](https://nizbot.com/fcc.md). We couldn’t look this one up at the FCC. |
 
-Humanoid robots and robot dogs with a price on a US seller’s own listing, read on December 31, 2026. All six were listed as in stock that day. Sorted by price, nothing else. We have not used them.
+Humanoid robots and robot dogs with a price on a US seller’s own listing, read on December 31, 2026. All six were listed as in stock that day. Humanoids first, then the robot dogs, each sorted by price, nothing else. We have not used them.
 
 This first version shows six models from one seller, Toborlife. Every whole robot in the part of its catalog we read is a Unitree model. A second US seller’s prices are not in this version. The warranty column copies each listing’s own words; where a listing states none, it says so.
 
@@ -39,7 +40,7 @@ Every row is the kind of robot the FCC’s July 2026 notice describes. Whether a
 
 This one can be ordered, but so far only friends and family of the maker have it. So it isn’t in the table.
 
-- [1X NEO](https://www.1x.tech/order) (humanoid): ordered from 1X, on its own US order page: “$20,000” for “Ownership with 3-Year Warranty”, or “$499/mo”; “$200 Deposit Due Today”, “Fully Refundable”; “US Deliveries start 2026”. Read again December 30, 2026: deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.md).
+- [1X NEO](https://www.1x.tech/order) (humanoid): ordered from 1X, on its own US order page: “$20,000” for “Ownership with 3-Year Warranty”, or “$499/mo”; “$200 Deposit Due Today”, “Fully Refundable”. Read December 31, 2026. Deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.md).
 
 ## Where each figure comes from
 
@@ -49,13 +50,13 @@ This one can be ordered, but so far only friends and family of the maker have it
 - Unitree H2 Basic: [the seller’s listing](https://toborlife.ai/h2/) and its store data, read December 31, 2026.
 - Unitree G1 Comp: [the seller’s listing](https://toborlife.ai/g1-comp-athletic-robotic-humanoid/) and its store data, read December 31, 2026.
 - Unitree R1 Basic: [the seller’s listing](https://toborlife.ai/r1-basic/) and its store data, read December 31, 2026.
-- 1X NEO: [1X’s own order page](https://www.1x.tech/order), read November 13, 2026. It has no store data; every figure is quoted from the page.
+- 1X NEO: [1X’s own order page](https://www.1x.tech/order), read December 31, 2026. Every figure is quoted from that page.
 
 ## More comparisons
 
 [Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robots](https://nizbot.com/robots.md) [E-bikes](https://nizbot.com/ebikes.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/humanoids.html. This is the same text for programs, made from it.

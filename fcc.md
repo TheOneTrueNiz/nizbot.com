@@ -71,7 +71,7 @@ Looking up a model. A device with a radio sold in the US usually carries an FCC 
 
 [Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [Robots](https://nizbot.com/robots.md) [E-bikes](https://nizbot.com/ebikes.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/fcc.html. This is the same text for programs, made from it.

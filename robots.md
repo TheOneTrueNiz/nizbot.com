@@ -42,7 +42,7 @@ Prices change. These were read on November 10, 2026, except where a price carrie
 
 On the maker's page, these could not be ordered for delivery on the day we read it.
 
-- [1X NEO](https://www.1x.tech/order): Humanoid home robot. Pre-order only: $200 refundable deposit; $20,000 early-access ownership or $499 a month. The page says US deliveries start 2026. Read 2026-11-10 22:23. Read again December 30, 2026: deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.md).
+- [1X NEO](https://www.1x.tech/order): Humanoid home robot. Pre-order only: $200 refundable deposit; $20,000 early-access ownership or $499 a month. Read December 31, 2026. Deliveries have begun, so far to friends and family of the team. [Who gets one, and when](https://nizbot.com/neo.md).
 - [UFACTORY Lite 6](https://www.ufactory.us/product/lite-6): 6-axis desktop arm, 600 g payload. Out of stock on the maker's US store. The page lists it at $3,500; in another place it says “starting at $3,349”. Read 2026-11-10 22:24. Read again December 31, 2026.
 - [Enabot EBO X](https://store.enabot.com/products/ebo-x-familybot): Home-monitoring robot with a camera. Out of stock on the maker's store. Listed at $999. Read 2026-11-10 22:24.
 
@@ -66,7 +66,7 @@ We saved each maker's page as we read it. The notes say which version of a robot
 
 [Robot lawn mowers](https://nizbot.com/mowers.md) [Robot vacuums](https://nizbot.com/vacuums.md) [Robot kits for beginners](https://nizbot.com/kits.md) [E-bikes](https://nizbot.com/ebikes.md) [Humanoids and robot dogs](https://nizbot.com/humanoids.md) [Will my robot vacuum still get updates?](https://nizbot.com/fcc.md)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. Commercial use: ask us for terms. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/robots.html. This is the same text for programs, made from it.

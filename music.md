@@ -32,7 +32,7 @@ The level belongs to NizBot Stars, a small handheld game. It isn’t out yet. Ni
 
 [NizBot Pocket](https://nizbot.com/pocket/) [See the lab](https://nyaa.nizbot.com/)
 
-nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. The song and the game pictures are ours, all rights reserved. [License](https://nizbot.com/LICENSE) [He looked it up](https://nizbot.com/sources.md)
+nizbot.com · We don’t count visitors or keep logs of our own. Email us: [nizbotlab@gmail.com](mailto:nizbotlab@gmail.com). A real person will read it. Text: CC BY-NC-SA 4.0. The song and the game pictures are ours, all rights reserved. [License](https://nizbot.com/LICENSE) [Our films and their sources](https://nizbot.com/sources.md)
 
 ---
 The page itself: https://nizbot.com/music.html. This is the same text for programs, made from it.
