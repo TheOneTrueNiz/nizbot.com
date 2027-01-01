@@ -74,7 +74,7 @@ A big buy, so look twice. The store says shipping is free and you have 30 days t
 
 - LUBA mini 2 AWD from $1,699.00 (paid link, on the page)
 
-Only the high version is in stock right now. It leaves the grass 2.2 to 4 inches tall, so it’s not for a short lawn. A robot that mows the lawn by itself, for yards up to 0.37 acre. It needs no wire in the ground: it finds its way with laser and cameras. The maker gives a 3-year warranty. This is a sale price, the regular one is $1,999.00. Keep children and pets off the lawn while it mows.
+Make sure it says 1500H at the store. That’s the one we describe. Only the high version is in stock right now. It leaves the grass 2.2 to 4 inches tall, so it’s not for a short lawn. A robot that mows the lawn by itself, for yards up to 0.37 acre. It needs no wire in the ground: it finds its way with laser and cameras. The maker gives a 3-year warranty. This is a sale price, the regular one is $1,999.00. Keep children and pets off the lawn while it mows.
 
 Prices read on December 31, 2026. They can change. The store's page is right. A click goes through Awin or Impact, services that count it for us. This page itself counts nothing.
 

@@ -38,13 +38,14 @@
 @media print{.film{display:none}}
 
 /* eight cards, three questions */
-.mows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:3.2rem 4rem;margin-top:2.6rem}.mow{border-top:1px solid var(--line,#333);padding-top:1.3rem;transition:opacity .3s}.mow h3{font-size:1.5rem;font-weight:500;margin:0 0 .2rem}.mow .price{margin:0 0 1rem}
-.mow dl{margin:0 0 1.2rem}.mow dl>div{display:grid;grid-template-columns:7.2rem 1fr;gap:.2rem 1rem;padding:.4rem 0}.mow dt{color:var(--muted)}.mow dd{margin:0}.mow summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.3em}.mow .know,.mow .year{margin:0 0 .8rem}.mow b{font-weight:600}.mow .buy{margin-top:1.3rem}.mow .why-not{margin:0 0 .8rem;font-weight:600}.mow.no{order:1}.mow.no dl,.mow.no .buy,.mow.no .know,.mow.no .year,.mow.no details{display:none}.mow.no .price,.mow.no h3{color:var(--muted)}.mow.no .why-not{font-weight:400}
+.shade{margin-top:2.6rem;max-width:42rem}.mows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:3.2rem 4rem;margin-top:2.6rem}.mow{border-top:1px solid var(--line,#333);padding-top:1.3rem;transition:opacity .3s}.mow h3{font-size:1.5rem;font-weight:500;margin:0 0 .2rem}.mow .price{margin:0 0 1rem}
+.mow dl{margin:0 0 1.2rem}.mow dl>div{display:grid;grid-template-columns:7.2rem 1fr;gap:.2rem 1rem;padding:.4rem 0}.mow dt{color:var(--muted)}.mow dd{margin:0}.mow summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.3em}.mow .know,.mow .year{margin:0 0 .8rem}.mow b{font-weight:600}.mow .buy{margin-top:1.3rem}.mow .why-not{margin:0 0 .8rem;font-weight:600}.askfirst{grid-column:1/-1;order:1;margin:0 0 -1.6rem;font-size:1.25rem;font-weight:600}.askfirst.out{order:2;color:var(--muted)}.askfirst[hidden]{display:none}.mow.but{order:1}.mow.no{order:2}.mow.no dl,.mow.no .buy,.mow.no .know,.mow.no .year,.mow.no details{display:none}.mow.no .price,.mow.no h3{color:var(--muted)}.mow.no .why-not{font-weight:400}
 .ask3>.lede{margin-bottom:1.6rem}.ask3 fieldset{border:0;margin:0 0 1.1rem;padding:0;display:flex;flex-wrap:wrap;gap:0 1.75rem}.ask3 legend{padding:0;margin-bottom:.2rem;font-weight:600}
 .ask3 label{position:relative;min-height:44px;min-width:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted)}.ask3 input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .ask3 label span{padding:.35rem 0;border-bottom:2px solid transparent}.ask3 label:hover span{color:var(--text)}.ask3 input:checked+span{color:var(--text);border-color:currentColor}.ask3 input:focus-visible+span{outline:2px solid;outline-offset:4px}
 .ask3 button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}.ask3 .left{font-size:1.25rem;margin:.4rem 0}.ask3 .left:empty{margin:0}.ask3 button[hidden]{display:none}
 @media (max-width:760px){.tablewrap.wide{display:none}.mow dl>div{grid-template-columns:5.6rem 1fr}}
+@media (max-width:480px){.ask3 fieldset{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem}.ask3 legend{grid-column:1/-1}}
 @media print{.ask3{display:none}}
 
 /* the e-bikes: no scene yet = a quiet dark first screen */

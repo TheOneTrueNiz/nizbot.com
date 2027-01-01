@@ -4,7 +4,7 @@
 
 ## How much does your e-bike have to carry?
 
-You, your bag, the groceries and the lock all count. Here’s what eleven e-bikes can take.
+You, your bag and the groceries all count. Here’s what eleven e-bikes can take.
 
 (Picture: An e-bike with a bag, a trunk, a crate and groceries on it. A small robot looks at the saddle, where the groceries sit.)
 
