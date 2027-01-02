@@ -2,16 +2,16 @@
    Without this file every robot is a plain link to its line under "All the numbers". */
 (() => {
   const D = JSON.parse(document.getElementById("bots").textContent), box = document.querySelector(".one"), $ = s => box.querySelector(s), line = id => document.querySelector(`.bot[data-id="${id}"]`), nums = document.querySelector(".nums");
-  const calm = matchMedia("(prefers-reduced-motion:reduce)"); let at = -1;
-  const strip = $(".strip"); strip.append(...D.map(d => { const i = new Image(); i.src = d.small; i.alt = ""; i.style.cssText = `--w:${d.w};--h:${d.h}`; return i; }));
+  box.hidden = false; const calm = matchMedia("(prefers-reduced-motion:reduce)"); let at = -1;
+  const strip = $(".strip"), lay = () => strip.firstChild || strip.append(...D.map(d => { const i = new Image(); i.src = d.small; i.alt = ""; i.style.cssText = `--w:${d.w};--h:${d.h}`; return i; }));
   const big = d => { const i = new Image(); i.src = d.big; return i; };
   function fill(n) {
-    at = n; const d = D[n], pic = $(".stage img"); pic.src = d.small; pic.alt = d.alt; pic.style.viewTransitionName = "bot";
+    lay(); at = n; const d = D[n], pic = $(".stage img"); pic.src = d.small; pic.alt = d.alt; pic.style.viewTransitionName = "bot";
     if (d.big !== d.small) { const b = big(d); b.decode().then(() => { if (at === n) pic.src = d.big; }).catch(() => {}); }
     $("h2").textContent = d.say; $(".name").textContent = d.name; $(".price").textContent = d.price; $(".size").textContent = d.size;
-    $(".more").textContent = d.more; $(".more").hidden = !d.more;
-    const a = $(".buy a"); a.href = d.url || "#"; a.rel = d.paid ? "sponsored nofollow noopener" : "noopener"; $(".buy").hidden = !d.url; $(".buy span").textContent = d.paid ? "Paid link" : "";
-    $(".pays").hidden = !d.paid;
+    for (const [q, x] of [[".what", d.more], [".cost", d.cost]]) { $(q).textContent = x; $(q).hidden = !x; }
+    const a = $(".buy a"); a.textContent = d.go; a.href = d.url || "#"; a.rel = d.paid ? "sponsored nofollow noopener" : "noopener"; $(".buy").hidden = !d.url; $(".buy span").textContent = d.paid ? "Paid link" : "";
+    $(".pays").hidden = !d.paid; const u = $(".up"), v = u.firstChild; u.hidden = !d.up; v.textContent = d.up ? "What a US store asks, and its warranty" : ""; v.href = "#" + (d.up || "");
     $(".prev").disabled = false; [...strip.children].forEach((i, k) => i.classList.toggle("on", k === n));
   }
   const move = f => { if (!document.startViewTransition || calm.matches || document.hidden) { f(); return Promise.resolve(); } return document.startViewTransition(f).finished.catch(() => {}); };
@@ -24,6 +24,7 @@
   const leave = () => { if (history.state && history.state.bot) history.back(); else { history.replaceState(null, "", location.pathname); shut(); } };
   const step = k => { const n = (at + k + D.length) % D.length; history.replaceState(history.state, "", "#" + D[n].id); fill(n); const p = $(".stage img"); if (!calm.matches && p.animate) p.animate([{ transform: `translateX(${k * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" }); };
   document.querySelectorAll(".bot").forEach(a => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(D.findIndex(d => d.id === a.dataset.id), true); }));
+  $(".up a").onclick = e => { e.preventDefault(); const r = document.getElementById(D[at].up); history.replaceState(null, "", "#" + r.id); shut(); setTimeout(() => r.scrollIntoView({ block: "center" }), calm.matches ? 0 : 560); };      // the table further up on this page
   $(".prev").onclick = () => step(-1); $(".next").onclick = () => step(1); $(".all").onclick = leave;
   box.addEventListener("cancel", e => { e.preventDefault(); leave(); });
   box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });

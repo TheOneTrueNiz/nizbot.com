@@ -1,4 +1,4 @@
-/* The lists and small pages of nizbot.com: one look, dark for everybody (NIZ 12-29; LENS 12-30), the front page's colors and letters.
+/* The lists and small pages of nizbot.com: one look, dark for everybody (12-29), the front page's colors and letters.
    Asked for more contrast: pure white on pure black. Printed: black on white. */
 @font-face{font-family:Face;src:url(/front/face.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 :root{

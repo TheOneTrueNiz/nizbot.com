@@ -1,9 +1,7 @@
 /* Robots on one floor, drawn to scale. Every size on this page is inches times --u, so nobody can be drawn too big. */
-body.floor{background:#0b0b0b}
-.floor .ghead{max-width:none;padding:min(14px,1vw) 5.2vw 0}
 .hall{--u:min(.475vw,.93svh);position:relative;min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 5.2vw 18px;overflow:hidden;
   background:linear-gradient(#0b0b0b,#111 76%,#1b1a19 82%,#121211)}
-.hall h1{font:300 clamp(2.1rem,4.9vw,6rem)/1.06 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:11.5em}
+.hall h2{font:300 clamp(2.1rem,4.9vw,6rem)/1.06 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:11.5em}
 .hall .say{position:absolute;left:5.2vw;top:min(5vw,6svh);z-index:1;pointer-events:none}
 .hall .say p{margin:.7em 0 0;font-size:clamp(1.05rem,1.35vw,1.6rem);color:var(--muted)}
 .line{display:flex;align-items:flex-end;justify-content:space-between}
@@ -21,13 +19,13 @@ body.floor{background:#0b0b0b}
 /* phone, and a tablet held upright: four rows, still one scale */
 @media (max-width:999px) and (min-height:561px){
   .hall{--u:min(1.27vw,.72svh);padding:0 max(14px,3.4vw) 14px;min-height:0;background:linear-gradient(#0b0b0b,#111 46%,#1b1a19 58%,#121211)}
-  .hall .say{position:static;padding:10px max(6px,1.8vw) 0;margin-bottom:-4vw}.hall h1{font-size:clamp(1.95rem,8.3vw,4.4rem)}
+  .hall .say{position:static;padding:10px max(6px,1.8vw) 0;margin-bottom:-4vw}.hall h2{font-size:clamp(1.95rem,8.3vw,4.4rem)}
   .line{display:block}.grp{display:flex;align-items:flex-end;justify-content:space-between;gap:4px}.grp.mid{margin-top:12px}.grp.small{margin-top:4px}
-  .bot[data-id=unitree-h2]{order:2}.bot[data-id=ours]{order:1}.big{order:1}.mid{order:2}.small{order:3}.line{display:flex;flex-direction:column;align-items:stretch}
+  .bot[data-id=ours]{order:1}.big{order:1}.mid{order:2}.small{order:3}.line{display:flex;flex-direction:column;align-items:stretch}
   .bot .p,.still .p{margin-top:9px}.bot,.still{min-height:60px}
   .apart{padding-left:6px;margin-top:4px}.apart p{margin-bottom:1.9em}
 }
-@media (max-height:560px) and (min-width:560px){.hall{--u:min(.475vw,.8svh);min-height:0;padding-top:20px}.hall .say{top:8px;max-width:58vw}.hall h1{font-size:min(4.4vw,11svh)}.bot,.still{font-size:13px}.still{min-width:0}}
+@media (max-height:560px) and (min-width:560px){.hall{--u:min(.475vw,.8svh);min-height:0;padding-top:20px}.hall .say{top:8px;max-width:58vw}.hall h2{font-size:min(4.4vw,11svh)}.bot,.still{font-size:13px}.still{min-width:0}}
 @media (max-width:350px){.bot,.still{font-size:13px}}
 
 /* one robot, close up */
@@ -41,7 +39,7 @@ body.floor{background:#0b0b0b}
 .one .go{position:absolute;top:50%;margin-top:-22px;font-size:0}.one .go svg{width:20px;height:36px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle}.one .prev{left:0;text-align:left}.one .next{right:0;text-align:right}
 .one h2{margin:18px 0 0;font:300 clamp(1.75rem,3.6vw,3.2rem)/1.12 var(--display);letter-spacing:-.02em;text-wrap:balance;max-width:20em}
 .one .row{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;margin:12px 0 0;font-size:1.1rem}.one [hidden]{display:none!important}.one .row .end{color:var(--muted);font-size:1rem}
-.one .more{margin:8px 0 0;max-width:38em;color:var(--muted);font-size:1rem;min-height:0}
+.one .more{text-wrap:pretty;margin:8px 0 0;max-width:38em;color:var(--muted);font-size:1rem;min-height:0}
 .one .buy{display:flex;align-items:center;gap:18px;margin-top:6px}.one .buy a{display:inline-flex;align-items:center;min-height:44px;font-size:1.1rem}.one .buy span{margin-left:auto;color:var(--muted)}
 .strip{--u:min(.5vw,.98px);display:flex;align-items:flex-end;justify-content:space-between;gap:2px;margin-top:8px;height:72px}.strip img{opacity:.3;transition:opacity .3s}.strip img.on{opacity:1}
 @media (max-height:640px){.strip{display:none}.one .stage img{height:38svh}}
@@ -60,5 +58,11 @@ body.floor{background:#0b0b0b}
 .bot .p,.still .p{height:38px;min-height:0}.bot[data-id=ours] .p{width:0;min-width:calc(var(--w)*var(--u) + 8px);white-space:normal;text-wrap:balance;color:var(--muted);font-size:14px}
 @media (max-width:999px) and (min-height:561px){.bot .p,.still .p{height:19px}.big .p{height:38px}.bot[data-id=ours] .p{font-size:13px}}
 @media (max-height:560px) and (min-width:560px){.bot[data-id=ours] .p{font-size:12px;min-width:calc(var(--w)*var(--u) + 30px);margin-inline:-15px}}
-@media (max-width:500px) and (min-height:561px){.hall .say{margin-bottom:-8vw}}
+@media (max-width:500px) and (min-height:561px){.hall .say{margin-bottom:-15vw}.hall .say p{max-width:9.6em;line-height:1.38}}
 @media (max-width:350px){.hall .say{margin-bottom:6px}}
+/* the mug says why it stands there: two lines on a computer, one on a phone */
+.still .p{width:max-content;margin-inline:-40px;white-space:nowrap;font-size:14px}.still .p br.dk{display:block}@media (max-width:999px) and (min-height:561px){.still .p{font-size:13px}.still .p br.dk{display:none}}@media (max-height:560px) and (min-width:560px){.still .p{font-size:12px}}@media (max-width:350px){.still .p{font-size:12px}}
+/* inside another page: the floor is one part of it, not the whole first screen */
+.hall{min-height:min(calc(100svh - 60px),62vw);margin-top:48px;scroll-margin-top:0}.hall h2{margin:0}.nums{padding-bottom:10px}
+.srcs>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;list-style:none}.srcs>summary::-webkit-details-marker{display:none}
+.one .up{margin-top:0}.one .up a{font-size:1rem}

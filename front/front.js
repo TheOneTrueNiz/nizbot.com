@@ -52,7 +52,7 @@ vec3 shade(vec3 p,vec3 rd,float id){vec3 n=nor(p),r=reflect(rd,n);float a=ao(p,n
   float w=PX*TT*.75,v=9.;
   if(id>1.5){v=vz(q.xy);vec2 gv=normalize(vec2(vz(q.xy+vec2(.003,0.))-vz(q.xy-vec2(.003,0.)),vz(q.xy+vec2(0.,.003))-vz(q.xy-vec2(0.,.003)))+1e-5);
     float bv=smoothstep(.034,.0,v)*smoothstep(.10,.45,dot(n,-rd));vec3 m=n-vec3(gv,0.)*bv*.85;n=normalize(m);r=reflect(rd,n);}                                       // the head rolls softly into the opening
-  float kw=pow(clamp(dot(n,normalize(vec3(-.45,.85,.35)))*.62+.38,0.,1.),1.6),kf=clamp(dot(n,normalize(vec3(.85,-.10,.5)))*.6+.4,0.,1.);vec3 al=vec3(.74,.725,.70),c=al*((kw*.85+.06*max(n.y,0.)+.035)*a+vec3(.55,.72,1.)*.16*kf*kf*a);          // white (LENS 9828829b): the light wraps round him, a cool one answers from the right
+  float kw=pow(clamp(dot(n,normalize(vec3(-.45,.85,.35)))*.62+.38,0.,1.),1.6),kf=clamp(dot(n,normalize(vec3(.85,-.10,.5)))*.6+.4,0.,1.);vec3 al=vec3(.74,.725,.70),c=al*((kw*.85+.06*max(n.y,0.)+.035)*a+vec3(.55,.72,1.)*.16*kf*kf*a);          // white: the light wraps round him, a cool one answers from the right
   vec3 sp=env(r)*(.18+.82*fr)*.62;vec3 hf=normalize(l-rd);sp+=glow()*pow(max(dot(n,hf),0.),46.)*fc*.95/(d2+.3)*step(p.y,3.2);c+=sp*mix(.35,1.,a)+g*.30;
   if(id<1.5&&p.y>1.7&&p.y<2.4){float e=abs(p.y-1.98-.05*p.x*p.x),ww=max(.0075,PX*TT*.8);c*=1.-.80*smoothstep(ww+PX*TT,ww*.35,e);}               // one fine seam round the chest, never thinner than a point
 #ifdef BAKE
