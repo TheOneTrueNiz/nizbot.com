@@ -228,7 +228,7 @@ $1,299.99 (regular $2,599.99) (read November 11)
 
 - Height: 3.14 in
 
-- The dock: Washes the mop in 80°C hot water; self-cleaning
+- The dock: Empties the bin, washes the mop in 80°C hot water; self-cleaning (read January 2)
 
 Know this first: the company promises 0 percent tangling, from its own tests. In Vacuum Wars’ test it still had tangled hair.
 
@@ -242,7 +242,7 @@ Know this first: the company promises 0 percent tangling, from its own tests. In
 
 - Navigation: 3D sensing (the maker's words)
 
-[the product page](https://us.roborock.com/products/roborock-saros-z70), read November 11, 2026. Price: two listings, both $1,299.99; Battery, runtime: runtime not stated; Navigation: the page does not say LiDAR for the Z70; What the dock does: the Z70's own feature list; the page does not say the dock empties the bin. Hot-water mopping by the robot itself is a separate feature. Height read on December 31, 2026.
+[the product page](https://us.roborock.com/products/roborock-saros-z70), read November 11, 2026. Price: two listings, both $1,299.99; Battery, runtime: runtime not stated; Navigation: the page does not say LiDAR for the Z70; What the dock does: the Z70's own feature list; that the dock empties the bin stands on [its Z70 page](https://us.roborock.com/pages/roborock-saros-z70), read January 2, 2027. Hot-water mopping by the robot itself is a separate feature. Height read on December 31, 2026.
 
 ## Got a dog?
 
@@ -287,7 +287,7 @@ Seven of these eight come with a dock that washes or cleans, by their makers’ 
 | Ecovacs DEEBOT X9S Pro Omni | $899.99 (read December 31) | 3.74 in | 30,000 Pa | 4,000 mAh (read December 30) | Mini-ToF | Empties the bin, refills the robot with hot water, cleans the mop |
 | eufy Omni E25 | $999.99 (read December 31) | 4.40 in; eufy says to block off anything lower than 4.57 in (116 mm) | 20,000 Pa | 216 min vacuum only; 125 min vacuum and mop | LiDAR | Empties the bin, refills water, washes and dries the mop |
 | Narwal Freo 20 | $999.99 robot only (regular $1,099.99) (read December 30) | 3.74 in | 31,000 Pa | not stated | not stated | Empties into a dust bag, washes the mop in 140°F water |
-| Roborock Saros Z70 | $1,299.99 (regular $2,599.99), read November 11 | 3.14 in | 22,000 Pa | 6,400 mAh | 3D sensing (the maker's words) | Washes the mop in 80°C hot water; self-cleaning |
+| Roborock Saros Z70 | $1,299.99 (regular $2,599.99), read November 11 | 3.14 in | 22,000 Pa | 6,400 mAh | 3D sensing (the maker's words) | Empties the bin, washes the mop in 80°C hot water; self-cleaning (read January 2) |
 
 Eight robot vacuums you could order from the maker's own store when we read it. Every figure is copied from the maker's own page, read on November 11, 2026, unless a later date stands beside it. Sorted by price, nothing else. We have not used them.
 
